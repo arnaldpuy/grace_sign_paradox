@@ -1,0 +1,9 @@
+rule,n_wells,n_cells,p_loss,median_dtw_slope,eligible,evidence,Study_area,window,well_sign,role
+primary,187,37,0.7486631016042781,0.2742857142857143,True,clear_loss,Trans Gangetic Plain (Indo-Gangetic Plain),matched,-1,secondary window
+cell_balanced,187,37,0.792045342045342,0.2742857142857143,True,clear_loss,Trans Gangetic Plain (Indo-Gangetic Plain),matched,-1,secondary window
+strict,172,37,0.75,0.2754256854256854,True,clear_loss,Trans Gangetic Plain (Indo-Gangetic Plain),matched,-1,secondary window
+far_from_a2,162,36,0.7530864197530864,0.2673412698412698,True,clear_loss,Trans Gangetic Plain (Indo-Gangetic Plain),matched,-1,secondary window
+primary,188,37,0.7393617021276596,0.2633234126984127,True,clear_loss,Trans Gangetic Plain (Indo-Gangetic Plain),policy,-1,primary window
+cell_balanced,188,37,0.7894713394713395,0.2633234126984127,True,clear_loss,Trans Gangetic Plain (Indo-Gangetic Plain),policy,-1,primary window
+strict,173,37,0.7398843930635838,0.2603968253968254,True,clear_loss,Trans Gangetic Plain (Indo-Gangetic Plain),policy,-1,primary window
+far_from_a2,163,36,0.7423312883435583,0.2603968253968254,True,clear_loss,Trans Gangetic Plain (Indo-Gangetic Plain),policy,-1,primary window

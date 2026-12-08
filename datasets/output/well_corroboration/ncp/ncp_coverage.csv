@@ -1,0 +1,37 @@
+group,network,stratum,wells,cells,qualifying,qualifying_cells,median_valid_months
+Central Alluvial-Laucustrine Plain (North China Plain),old,all,131,25,89,23,111.0
+Central Alluvial-Laucustrine Plain (North China Plain),old,unconfined,79,24,65,23,152.0
+Central Alluvial-Laucustrine Plain (North China Plain),old,confined,52,16,24,13,74.0
+Central Alluvial-Laucustrine Plain (North China Plain),new,all,280,26,270,26,59.0
+Central Alluvial-Laucustrine Plain (North China Plain),new,unconfined,137,25,136,25,60.0
+Central Alluvial-Laucustrine Plain (North China Plain),new,confined,143,25,134,25,59.0
+Central Littoral Plain (North China Plain),old,all,116,10,32,7,65.0
+Central Littoral Plain (North China Plain),old,unconfined,33,8,21,7,86.0
+Central Littoral Plain (North China Plain),old,confined,83,7,11,3,56.0
+Central Littoral Plain (North China Plain),new,all,186,10,164,10,58.0
+Central Littoral Plain (North China Plain),new,unconfined,100,10,89,10,58.0
+Central Littoral Plain (North China Plain),new,confined,86,8,75,8,58.0
+Northcentral Piedmont Plain (North China Plain),old,all,65,15,53,14,138.0
+Northcentral Piedmont Plain (North China Plain),old,unconfined,46,14,41,13,154.0
+Northcentral Piedmont Plain (North China Plain),old,confined,19,10,12,8,110.0
+Northcentral Piedmont Plain (North China Plain),new,all,112,16,109,16,60.0
+Northcentral Piedmont Plain (North China Plain),new,unconfined,81,13,80,13,60.0
+Northcentral Piedmont Plain (North China Plain),new,confined,31,12,29,12,60.0
+Yellow River Alluvial Plain (North China Plain),old,all,217,23,175,23,86.0
+Yellow River Alluvial Plain (North China Plain),old,unconfined,201,23,171,23,86.0
+Yellow River Alluvial Plain (North China Plain),old,confined,16,8,4,2,30.5
+Yellow River Alluvial Plain (North China Plain),new,all,151,18,150,18,60.0
+Yellow River Alluvial Plain (North China Plain),new,unconfined,106,17,106,17,60.0
+Yellow River Alluvial Plain (North China Plain),new,confined,45,17,44,17,60.0
+North China Plain union (4 units),old,all,529,58,349,54,86.0
+North China Plain union (4 units),old,unconfined,359,56,298,54,86.0
+North China Plain union (4 units),old,confined,170,35,51,25,60.0
+North China Plain union (4 units),new,all,729,54,693,54,60.0
+North China Plain union (4 units),new,unconfined,424,51,411,51,60.0
+North China Plain union (4 units),new,confined,305,48,282,48,59.0
+Study domain (Long et al. 2025),old,all,832,73,560,71,86.0
+Study domain (Long et al. 2025),old,unconfined,579,71,475,70,132.0
+Study domain (Long et al. 2025),old,confined,253,48,85,38,67.0
+Study domain (Long et al. 2025),new,all,1195,71,1149,71,59.0
+Study domain (Long et al. 2025),new,unconfined,676,69,656,69,60.0
+Study domain (Long et al. 2025),new,confined,519,64,493,64,59.0

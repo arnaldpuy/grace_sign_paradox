@@ -1,5 +1,5 @@
 ---
-title: "One satellite record yields opposite groundwater trends"
+title: "One satellite record yields opposite groundwater trends in most of the world's largest aquifers"
 subtitle: "R code"
 author: "Arnald Puy"
 header-includes:
@@ -26,9 +26,10 @@ knitr::opts_chunk$set(echo = TRUE, dev = "pdf", cache = TRUE)
 This notebook reproduces every figure, table and in-text number of the
 manuscript (MS) and its Supplementary Materials (SM) from the datasets shipped
 in this repository. The closing section asserts each published value with
-`stopifnot()`: the notebook does not knit if any number drifts. Three SM
-figures (S1, S11, S12) are static diagrams and are embedded rather than
-recomputed here. The control-Earth figures are drawn from the banked outputs in
+`stopifnot()`: the notebook does not knit if any number drifts. Figures carry
+the numbers and the captions of the MS and the SM. Fig. 6 of the MS, the
+graphical abstract and three SM figures (S1, S10, S11) are static diagrams and
+are not drawn here. The control-Earth figures are drawn from the banked outputs in
 `control_earth/datasets/output/`, and every number behind them is asserted from
 the same tables.
 
@@ -71,6 +72,149 @@ output_dir <- here::here("datasets", "output")
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 ```
 
+```{r captions, cache=FALSE, echo=FALSE}
+
+# FIGURE CAPTIONS OF THE MS AND THE SM #############################################################
+
+fig_cap <- list(
+  "fig-paper-1-flip" = paste0(
+    "The pre-processing choice space. a) The pre-processing chain, from Level-2 ",
+    "spherical-harmonic coefficients to the production of equivalent water height (EWH) ",
+    "metrics. The product of the branching factors equals 1,920 recipes per month (Fig.\\ ",
+    "S1). b) Evolution of EWH in a single grid cell of the Indo-Gangetic Basin (24.12 N, ",
+    "76.62 E) when all $1{,}920$ recipes are considered. Green and red-colored lines ",
+    "denote recipes indicating increasing and decreasing EWH. The bold black line shows ",
+    "the cross-recipe median and the blue ribbon denotes the interquartile range. The ",
+    "$y$-axis is trimmed to the central 99\\% of recipe values to increase the ",
+    "readability of the trend. The gap between July 2017 to May 2018 reflects the ",
+    "interval between the end of GRACE and the launch of GRACE-FO. c) Vertical strip ",
+    "showing the distribution of the 1,920 trend slopes for the same cell. Each jittered ",
+    "point denotes a recipe. The horizontal bold line and the blue square respectively ",
+    "show the median slope and the interquartile range."),
+  "merge_sign_flip" = paste0(
+    "The sign paradox. a) Sign-paradoxical aquifers. Each dot represents one of the ",
+    "$1{,}920$ recipes. Colour encodes the sign (red = depleting, green = replenishing) ",
+    "and the solid black ticks show the recipe-median trend per aquifer. b) Bar plot ",
+    "binning aquifers by sign-flip fraction, from unanimous sign agreement (0\\%) to ",
+    "aquifers whose sign trend is inverted by between a quarter and half of the recipes ",
+    "(25\\%-50\\%). c) Sign-flip fraction by aquifer rank. d) Results of the leakage test ",
+    "after aggregating aquifers with extensions $\\geq 50{,}000$ km$^2$ (Tier 1) and ",
+    "aquifers with extensions $10{,}000$--$50{,}000$ km$^2$ (Tier 2). The plot shows the ",
+    "interquartile range of the $1{,}920$-recipe per-aquifer trend ensemble (cm ",
+    "yr$^{-1}$) against aquifer area, both in log scales. The dashed grey line is the ",
+    "slope $-0.5$ a pure sub-resolution leakage (perimeter-to-area boundary) effect would ",
+    "follow. The black line is the ordinary-least-squares fit ($-0.085$)."),
+  "full_first_figure2" = paste0(
+    "The global detectability boundary. a) Geographic distribution of aquifers whose area ",
+    "$\\geq 50{,}000$ km$^2$ ($n=73$), each coloured by its climate zone. Black and ",
+    "orange labels respectively highlight some sign-consensus aquifers (every recipe ",
+    "agrees on whether the aquifer is gaining or losing water) and sign-paradoxical ",
+    "aquifers (the recipes disagree). b) Global detectability boundary. Each point is one ",
+    "aquifer, the horizontal axis is the magnitude of its recipe-median trend and the ",
+    "vertical axis the pre-processing dominance $R = \\text{IQR}/|\\text{median}|$ across ",
+    "its recipe ensemble. The vertical orange and purple lines respectively mark the ",
+    "detectability boundary where the line of best fit crosses $R=1$ (0.35 cm yr$^{-1}$) ",
+    "and where 95\\% of the recipes agree on sign (0.46 cm yr$^{-1}$). The error bars ",
+    "show the 95\\% CI. c) Percentage of the 193 aquifers with $\\geq 10$ monitored wells ",
+    "(using data from Jasechko et al., 2024) whose trend agrees in sign with the ",
+    "recipe-median trend, above and below the detectability boundary. The dashed line is ",
+    "at 50\\%, expected from random sign assignment. d) Detectability boundary with 95\\% ",
+    "CI for the 73-aquifer cohort, three specific aquifer-size classes and the three mask ",
+    "footprints. e) Recipe-median trend by aridity class. Grey points are individual ",
+    "aquifers, the filled circle denote the mean of each class and the bar its 95\\% CI."),
+  "ce-fig4" = paste0(
+    "The control Earth experiments. a) Detectability boundary per synthetic planet ",
+    "against the real-Earth value (dotted line). Error bars are 95\\% confidence ",
+    "intervals. b) Median fraction of recipes with the correct total-storage sign against ",
+    "the true trend magnitude. Thin grey lines are the individual balanced planets. The ",
+    "dashed and dotted horizontal lines are at 0.5 and 0.9 respectively. c) Median ",
+    "fraction of recipes with the correct total-storage sign, and attenuation (recovered ",
+    "over true trend magnitude, aquifers above $0.5$ cm yr$^{-1}$) against the degree of ",
+    "sign interleaving. The leftmost point is the sign-imbalanced planet, where no ",
+    "aquifer has an opposite-signed neighbour. d) Fraction of the 73 aquifers whose ",
+    "groundwater sign was correctly recovered on the three balanced planets with the ",
+    "matched correction (GLDAS-Noah), the mismatched correction (ERA5-Land) and no ",
+    "correction."),
+  "fig-evidence-summary" = paste0(
+    "Bibliometric analysis and management cases. a) The 32 published claims by region. b) ",
+    "Four relevant policy cases. * = Below two thirds under alternative rules to select ",
+    "wells."),
+  "rolling-windows-top" = paste0(
+    "Rolling-window sign stability of the 73 aquifers whose extension $\\geq 50{,}000$ ",
+    "km$^2$, strongest-signal half (37 aquifers, ordered by the magnitude of the ",
+    "full-record recipe-median trend, strongest at the top; the weakest-signal half is ",
+    "Fig.\\ S8). Each row is one aquifer and each cell one 10-year window. The fill shows ",
+    "the fraction of the $1{,}920$ recipes whose trend in that window is positive, from ",
+    "full depletion consensus (dark red, 0) through an evenly split ensemble (white, 0.5) ",
+    "to full recovery consensus (dark green, 1). Saturated cells are windows the ensemble ",
+    "decides unanimously; pale cells are windows in which the verdict is ",
+    "recipe-dependent."),
+  "rolling-windows-bot" = paste0(
+    "Rolling-window sign stability of the 73 aquifers whose extension $\\geq 50{,}000$ ",
+    "km$^2$, weakest-signal half (the remaining 36 aquifers, continuing Fig.\\ S7). ",
+    "Construction, colour scale and labelling exactly as in Fig.\\ S7."),
+  "fig-tier2-size-check" = paste0(
+    "Results of the leakage test across aquifers whose extension $\\geq 50{,}000$ km$^2$ ",
+    "(Tier 1) and aquifers whose extension $10{,}000$-$50{,}000$ km$^2$ (Tier 2). a) ",
+    "Recipe spread (standard deviation, SD) from the axes that could leak (filter and ",
+    "truncation degree) against aquifer area. The dashed grey line is the slope $-0.5$ a ",
+    "perimeter-to-area leakage effect would in principle follow. The black line is the ",
+    "ordinary-least-squares fit. b) Same but for axes that cannot leak (processing ",
+    "centre, GIA model, $C_{20}$, $C_{30}$ and geocentre), with the filter and truncation ",
+    "fixed. c) Independent mask test on the share of sign-paradoxical aquifers across ",
+    "Tier 1 and 2 recomputed on the eroded interior (boundary cells removed), the ",
+    "original aquifer polygon and the buffered footprint ($+$ one cell ring)."),
+  "merge_global_t2" = paste0(
+    "The global detectability boundary. a) Geographic distribution of the 73 aquifers ",
+    "analysed in the main manuscript (Tier 1, area $\\geq 50{,}000$ km$^2$) jointly with ",
+    "the 203 additional aquifers included as a robustness test (Tier 2, $10{,}000$ km$^2$ ",
+    "$\\leq$ area $<$ $50{,}000$ km$^2$). b) Global detectability boundary. Circles and ",
+    "triangles denote Tier 1 and Tier 2 aquifers respectively, the horizontal axis is the ",
+    "magnitude of its recipe-median trend and the vertical axis the pre-processing ",
+    "dominance $R = \\text{IQR}/|\\text{median}|$ across its recipe ensemble. The ",
+    "vertical orange and purple lines respectively mark the detectability boundary where ",
+    "the line of best fit crosses $R=1$ (0.34 cm yr$^{-1}$) and where 95\\% of the ",
+    "recipes agree on sign (0.49 cm yr$^{-1}$). The error bars show the 95\\% CI."),
+  "fig-tier2-sign-flip" = paste0(
+    "The Tier 1 (area $\\geq 50{,}000$ km$^2$) and Tier 2 ($10{,}000$ km$^2$ $\\leq$ area ",
+    "$<$ $50{,}000$ km$^2$) sign-paradoxical aquifers. Each dot is one recipe's ",
+    "per-aquifer mean trend. The colour denotes the sign (red = depleting, green = ",
+    "replenishing), the solid black ticks show the recipe-median trend for each aquifer ",
+    "and the vertical dashed line is the sign-flip boundary."),
+  "fig-disagreement" = paste0(
+    "Decomposition of the variance. a) Decomposition of the variance of the trend into ",
+    "the seven pre-processing axes. b) Percentage of sign-reversals caused by each axis ",
+    "when the other axes are kept fixed (one-at-a-time approach). c) Mascons against the ",
+    "recipe ensemble. Each dot is one of the 56 aquifers whose $1{,}920$ recipe ensemble ",
+    "spans both signs. The dashed vertical line is at the detectability boundary $0.35$ ",
+    "cm yr$^{-1}$."),
+  "fig-policy-uptake" = paste0(
+    "Policy uptake of the GRACE-groundwater corpus (Altmetric Explorer). a) ",
+    "Policy-document citation links per bibliometric region (a paper serving more than ",
+    "one region is counted in each), annotated cited-papers/citations. b) The top citing ",
+    "publishers."),
+  "fig-consequences" = paste0(
+    "Policy uptake and time-window dependence. a) Bars count policy-document citations of ",
+    "the studies on each region. Colours mark citations that report a quantitative ",
+    "finding (evidentiary) or support a stated recommendation (recommendation-linked). ",
+    "The remainder are background citations. b) The Murray--Darling example. Trends of ",
+    "the same 1,920-recipe ensemble on the study window of Leblanc et al. (2009) and on ",
+    "the full 22-year record. Each point is one recipe, the black tick is the ensemble ",
+    "median and the dashed line marks zero."),
+  "ce-sm-figs" = paste0(
+    "Validation of the well validation on the control Earth (Text\\ S1.8). a) Sign ",
+    "agreement between the recipe-median trend and the synthetic wells, above and below ",
+    "each planet's own $R = 1$ boundary, against the assumed specific yield (points: ",
+    "Monte-Carlo mean; bars: 2.5--97.5\\% over 200 draws). The dashed lines mark the ",
+    "real-Earth values (68\\% above, 51\\% below the boundary). b) Error decomposition on ",
+    "the graded planet: when the recipe-median and the wells disagree, the recipe-median ",
+    "is usually the one that is right (purple); the well aggregate itself carries the ",
+    "wrong storage sign for a growing share of aquifers as the specific yield weakens the ",
+    "head signal (red); the recipe-median is almost never wrong when the wells agree with ",
+    "it (green).")
+)
+```
+
 # The pre-processing choice space
 
 Panel data for the Indo-Gangetic Plain example cell; the recipe-tree panel is the static input `figures/preprocessing_choice_space.pdf`.
@@ -93,14 +237,16 @@ flip_ts[, date := as.Date(date)]
 recipe_fam <- data.table::fread(
   file.path(section1_dir, "fig1_recipe_families.csv"))
 
-# Section 2's global-counts chunk reads Section 1's data window from `recipes`.
+# Monthly time axis of the record (272 months).
 recipes <- list(times = as.Date(sort(unique(flip_ts$date))))
 
 cat("Section-1 artefacts:", data.table::uniqueN(recipe_fam$recipe),
     "recipes,", length(recipes$times), "GRACE+GRACE-FO months.\n")
 ```
 
-```{r fig-paper-1-flip, dependson="load-section1", cache.extra=file.mtime(here::here("figures","preprocessing_choice_space.pdf")), fig.width=5.5, fig.height=2.9}
+\renewcommand{\thefigure}{1}
+
+```{r fig-paper-1-flip, dependson="load-section1", cache.extra=file.mtime(here::here("figures","preprocessing_choice_space.pdf")), fig.width=5.5, fig.height=2.9, fig.cap=fig_cap[["fig-paper-1-flip"]]}
 
 # FIG 1: ONE CELL, 1,920 RECIPES, COLOURED BY SIGN ############################
 
@@ -235,92 +381,10 @@ per_recipe_skill <- data.table::fread(
 per_recipe_trends <- data.table::fread(
   file.path(tier_a_dir, "jasechko_per_recipe_trends.csv.gz"))
 
-# Wells located inside the cohort polygons (one row per well).
-
-wells_in_cohort <- data.table::fread(
-  file.path(tier_a_dir, "wells_in_cohort.csv"))
-
-# Recipe-level well-skill (W1/W2) ---------------------------------------------
-
-well_skill <- data.table::fread(
-  file.path(tier_a_dir, "well_level_per_recipe_skill.csv"))
-
-# Pre-computed best-5 / worst-5 -----------------------------------------------
-
-global_top_bottom <- data.table::fread(
-  file.path(tier_a_dir, "global_top_bottom_recipes.csv"))
-well_top_bottom <- data.table::fread(
-  file.path(tier_a_dir, "well_level_global_best_worst.csv"))
-
-# Mascon comparator (Section 5 / Figure 5) -----------------------------------
-
-mascon_aquifer_metrics <- data.table::fread(
-  file.path(tier_a_dir, "mascon_aquifer_metrics.csv"))
-mascon_per_aquifer_trends <- data.table::fread(
-  file.path(tier_a_dir, "mascon_per_aquifer_trends.csv"))
-mascon_well_skill <- data.table::fread(
-  file.path(tier_a_dir, "mascon_well_level_skill.csv"))
-
 cat("Tier-A CSVs loaded.\n")
 ```
 
-```{r global-counts, dependson=c("load-tier-a","load-section1")}
-
-# GLOBAL COHORT COUNTS ########################################################
-
-n_aquifers <- nrow(cohort_full)
-n_centres <- data.table::uniqueN(aquifer_metrics$centre)
-n_recipes_total <- 1920L
-n_recipes_per_centre <- n_recipes_total / n_centres
-n_continents <- data.table::uniqueN(cohort_full$continent)
-n_climate <- data.table::uniqueN(cohort_full$climate_zone)
-n_wells_cohort <- sum(cohort_full$n_wells, na.rm = TRUE)
-n_wells_well_test <- well_skill[1L, n_wells_valid]
-total_area_km2 <- sum(cohort_full$area_km2, na.rm = TRUE)
-
-# Section 1 (example-cell figure) and Sections 2-5 (headline cohort analysis)
-# both run on the 272-month W-FULL GRACE+GRACE-FO record (2002-04 ->
-# 2025-12).
-section1_months <- length(recipes$times)
-section1_label <- sprintf("%.1f -- %.1f (W-FULL GRACE+GRACE-FO, %d months; Section 1 example cell)",
-                           min(recipes$times), max(recipes$times),
-                           section1_months)
-window_label <- switch(HEADLINE_WINDOW,
-  w_full = "2002-04 -- 2025-12 (W-FULL GRACE+GRACE-FO, 272 months)",
-  w_fo   = "2018-06 -- 2025-12 (W-FO GRACE-FO POC, 89 months)",
-  HEADLINE_WINDOW)
-
-cat("\n=== Cohort definition ===\n")
-cat(sprintf("  Aquifers (Jasechko 2024 >= 50,000 km^2): %d\n", n_aquifers))
-cat(sprintf("  Continents represented:                  %d\n",
-            n_continents))
-cat(sprintf("  Climate zones (CGIAR-CSI v3):            %d\n", n_climate))
-cat(sprintf("  Total cohort area:                       %.2f x 10^6 km^2\n",
-            total_area_km2 / 1e6))
-cat(sprintf("  Wells inside cohort polygons:            %d\n",
-            n_wells_cohort))
-cat(sprintf("  Wells passing W1 QC (annual, >= 3 yrs):  %d\n",
-            n_wells_well_test))
-
-cat("\n=== GRACE recipe ensemble ===\n")
-cat(sprintf("  Processing centres:    %d (CSR, JPL, GFZ)\n", n_centres))
-cat(sprintf("  Recipes per centre:    %d\n", n_recipes_per_centre))
-cat(sprintf("  Total recipes:         %d\n", n_recipes_total))
-cat(sprintf("  Headline window:       %s\n", window_label))
-cat(sprintf("  Section 1 (example cell): %s\n", section1_label))
-cat(sprintf("  Grid (global):         0.5 deg (340 lat x 720 lon)\n"))
-
-cat("\n=== Cohort by climate zone ===\n")
-climate_counts <- cohort_full[, .N, by = climate_zone]
-data.table::setorder(climate_counts, -N)
-print(climate_counts)
-cat("\n=== Cohort by continent ===\n")
-cont_counts <- cohort_full[, .N, by = continent]
-data.table::setorder(cont_counts, -N)
-print(cont_counts)
-```
-
-```{r fig-aquifer-map, dependson="load-tier-a", fig.width=6.5, fig.height=3.5}
+```{r fig-aquifer-map, dependson="load-tier-a"}
 
 # GLOBAL MAP OF THE STUDIED AQUIFERS ##########################################
 
@@ -395,8 +459,6 @@ p_aquifer_map <- ggplot() +
         legend.key.size = unit(0.34, "cm"),
         legend.text = element_text(size = 6),
         legend.title = element_text(size = 7))
-
-p_aquifer_map
 ```
 
 # The detectability boundary
@@ -405,7 +467,7 @@ Dominance gradient, the $R=1$ boundary (seed 71, 2,000 bootstrap resamples) and 
 
 ```{r global-gradient-stats, dependson="load-tier-a"}
 
-# GRADIENT REGRESSION + R DISTRIBUTION ########################################
+# GRADIENT: SPEARMAN RHO BETWEEN TREND MAGNITUDE AND R ##########################
 
 # Spearman rho(|GRACE recipe-median trend|, dominance R) with bootstrap 95% CI
 ok <- is.finite(gradient_data$abs_GRACE_trend) &
@@ -422,49 +484,10 @@ rho_boot <- replicate(n_boot, {
 })
 ci <- stats::quantile(rho_boot, c(0.025, 0.975), na.rm = TRUE)
 
-# Cross-modality with Jasechko's own Theil-Sen well trend
-rho_jas <- stats::cor(abs(gradient_data$abs_trend_m_yr[ok]),
-                        gradient_data$dominance_R[ok],
-                        method = "spearman")
-rho_cross <- stats::cor(gradient_data$abs_GRACE_trend[ok],
-                          abs(gradient_data$abs_trend_m_yr[ok]),
-                          method = "spearman")
-
-cat("\n=== Gradient (Pillar 1) ===\n")
+cat("\n=== Gradient ===\n")
 cat(sprintf("  Spearman rho(|GRACE trend|, R) = %+.3f  95%% CI [%+.3f, %+.3f]  n=%d\n",
             rho_obs, ci[1L], ci[2L], length(x_ok)))
-cat(sprintf("  Spearman rho(|Jasechko trend|, R) = %+.3f  (cross-modality)\n",
-            rho_jas))
-cat(sprintf("  Spearman rho(|GRACE|, |Jasechko|) = %+.3f  (aquifer-scale)\n",
-            rho_cross))
 
-# R distribution globally
-R_all <- gradient_data$dominance_R[ok]
-cat("\n=== Dominance R distribution (global) ===\n")
-cat(sprintf("  median R:        %.2f\n", stats::median(R_all)))
-cat(sprintf("  IQR R:           [%.2f, %.2f]\n",
-            stats::quantile(R_all, 0.25), stats::quantile(R_all, 0.75)))
-cat(sprintf("  frac R < 0.5:    %.1f%% (%d of %d)\n",
-            mean(R_all < 0.5) * 100,
-            sum(R_all < 0.5), length(R_all)))
-cat(sprintf("  frac R < 1.0:    %.1f%% (%d of %d)\n",
-            mean(R_all < 1) * 100,
-            sum(R_all < 1), length(R_all)))
-cat(sprintf("  frac R > 1.0:    %.1f%% (%d of %d)\n",
-            mean(R_all > 1) * 100,
-            sum(R_all > 1), length(R_all)))
-
-# By climate zone
-cat("\n=== R distribution by climate zone ===\n")
-zone_tab <- gradient_data[ok, .(
-  n = .N,
-  median_R = stats::median(dominance_R),
-  frac_R_lt_0p5 = mean(dominance_R < 0.5),
-  frac_R_lt_1 = mean(dominance_R < 1),
-  frac_R_gt_1 = mean(dominance_R > 1)),
-  by = climate_zone]
-data.table::setorder(zone_tab, median_R)
-print(zone_tab)
 ```
 
 ```{r boundary-ci, dependson="global-gradient-stats"}
@@ -487,11 +510,6 @@ r1_crossing_loess <- function(x, y, span = 0.75, grid_n = 400L) {
   i <- s[1L]
   10^(gx[i] + (0 - gy[i]) / (gy[i + 1L] - gy[i]) * (gx[i + 1L] - gx[i]))
 }
-r1_crossing_param <- function(x, y) {
-  ok <- is.finite(x) & is.finite(y) & x > 0 & y > 0
-  cf <- stats::coef(stats::lm(log10(y[ok]) ~ log10(x[ok])))
-  10^(-cf[[1L]] / cf[[2L]])
-}
 boot_crossing <- function(x, y, fn, n_boot = 2000L, seed = 71L) {
   ok <- is.finite(x) & is.finite(y) & x > 0 & y > 0
   x <- x[ok]; y <- y[ok]
@@ -508,32 +526,23 @@ boot_crossing <- function(x, y, fn, n_boot = 2000L, seed = 71L) {
 
 bnd_t1_loess <- boot_crossing(gradient_data$abs_GRACE_trend,
                               gradient_data$dominance_R, r1_crossing_loess)
-bnd_t1_param <- boot_crossing(gradient_data$abs_GRACE_trend,
-                              gradient_data$dominance_R, r1_crossing_param)
 
 gd_276_bnd <- data.table::fread(
   here::here("datasets", "output", .tier_a_276_subdir, "gradient_data_276.csv"))
 bnd_ta_loess <- boot_crossing(gd_276_bnd$abs_GRACE_trend,
                               gd_276_bnd$dominance_R, r1_crossing_loess)
-bnd_ta_param <- boot_crossing(gd_276_bnd$abs_GRACE_trend,
-                              gd_276_bnd$dominance_R, r1_crossing_param)
 
 cat("=== Detectability boundary: |trend| at dominance R = 1 (cm/yr EWH) ===\n")
 cat(sprintf("  Tier 1   (n=%d)  loess     : %.2f  95%% CI [%.2f, %.2f]\n",
             bnd_t1_loess$n, bnd_t1_loess$est, bnd_t1_loess$lo, bnd_t1_loess$hi))
-cat(sprintf("  Tier 1   (n=%d)  power-law : %.2f  95%% CI [%.2f, %.2f]\n",
-            bnd_t1_param$n, bnd_t1_param$est, bnd_t1_param$lo, bnd_t1_param$hi))
 cat(sprintf("  Tier 1+2 (n=%d) loess     : %.2f  95%% CI [%.2f, %.2f]\n",
             bnd_ta_loess$n, bnd_ta_loess$est, bnd_ta_loess$lo, bnd_ta_loess$hi))
-cat(sprintf("  Tier 1+2 (n=%d) power-law : %.2f  95%% CI [%.2f, %.2f]\n",
-            bnd_ta_param$n, bnd_ta_param$est, bnd_ta_param$lo, bnd_ta_param$hi))
 ```
 
 ```{r alt-metric-robustness, dependson=c("load-tier-a","global-gradient-stats")}
 
 # ALTERNATIVE-METRIC ROBUSTNESS CHECK ##########################################
-# Dominance R = IQR / |median| is the headline metric in Section 2 and the
-# y-axis of Figure 2.
+# Dominance R = IQR / |median| is the headline metric and the y-axis of MS Fig. 3b.
 
 alt_dt <- per_recipe_trends[!is.na(trend_cm_yr),
   .(abs_med  = abs(stats::median(trend_cm_yr)),
@@ -545,38 +554,13 @@ alt_dt <- per_recipe_trends[!is.na(trend_cm_yr),
 alt_dt[, sign_agree := pmax(n_pos, n_neg) / n]
 alt_dt[, dom_R := iqr / abs_med]
 
-# Range diagnostics for R at small |median|
-cat("=== R = IQR / |median| behaviour across Tier 1 ===\n")
-cat(sprintf("  |median| range: %.4f -- %.3f cm/yr\n",
-            min(alt_dt$abs_med, na.rm = TRUE),
-            max(alt_dt$abs_med, na.rm = TRUE)))
-cat(sprintf("  Dominance R range: %.2f -- %.1f\n",
-            min(alt_dt$dom_R, na.rm = TRUE),
-            max(alt_dt$dom_R, na.rm = TRUE)))
-cat(sprintf("  Aquifers with |median| < 0.05 cm/yr (R risks blowing up): %d\n",
-            sum(alt_dt$abs_med < 0.05, na.rm = TRUE)))
-cat(sprintf("  Aquifers with R > 10: %d   (extreme-R cases)\n",
-            sum(alt_dt$dom_R > 10, na.rm = TRUE)))
+# Sign agreement rises with |median| as strongly as R falls (SM: Spearman rho = 0.88).
+# `ok` is reused by fig-paper-2-gradient.
 
-# Spearman rho(|median|, alternative metric)
 ok <- is.finite(alt_dt$abs_med) & is.finite(alt_dt$iqr)
-cor_iqr  <- stats::cor(alt_dt$abs_med[ok], alt_dt$iqr[ok],   method = "spearman")
-cor_sd   <- stats::cor(alt_dt$abs_med[ok], alt_dt$sd_rec[ok],method = "spearman")
-cor_sa   <- stats::cor(alt_dt$abs_med[ok], alt_dt$sign_agree[ok],
-                       method = "spearman")
-cor_R    <- stats::cor(alt_dt$abs_med[ok], alt_dt$dom_R[ok], method = "spearman")
-cat("\n=== Spearman rho(|median|, metric) -- gradient under alternative metrics ===\n")
-cat(sprintf("  rho(|median|, sign_agreement) = %+.3f   (metric-independent; bounded)\n",
-            cor_sa))
-cat(sprintf("  rho(|median|, IQR alone)      = %+.3f   (no normalisation)\n", cor_iqr))
-cat(sprintf("  rho(|median|, SD alone)       = %+.3f   (no normalisation)\n", cor_sd))
-cat(sprintf("  rho(|median|, R = IQR/|med|)  = %+.3f   (headline metric)\n", cor_R))
-cat("\nSign-agreement and R recover the gradient in opposite directions\n")
-cat("(positive +0.88 vs negative -0.84) because high |median| <=> high\n")
-cat("sign-agreement <=> low R; the relationship is the same phenomenon.\n")
-cat("IQR alone is positively correlated with |median| (recipe spread\n")
-cat("grows with signal, but slower), which is consistent with R < 1\n")
-cat("dominating at the strong-signal end.\n")
+cor_sa <- stats::cor(alt_dt$abs_med[ok], alt_dt$sign_agree[ok], method = "spearman")
+cat(sprintf("rho(|median|, sign agreement) = %+.3f\n", cor_sa))
+stopifnot(sprintf("%.2f", cor_sa) == "0.88")
 ```
 
 ```{r sa-boundary-ci, dependson=c("boundary-ci","alt-metric-robustness")}
@@ -630,31 +614,6 @@ bnd_ta_sa095_loess <- boot_crossing(
   alt_dt_276$abs_med, alt_dt_276$sign_agree,
   function(x, y) sa_crossing_loess(x, y, threshold = 0.95))
 
-# (2) W-FO POC Tier-1 boundaries (both metrics) ------------------------------
-
-# Legacy GRACE-FO-only POC: 89-month window 2018-06 -> 2025-12, same
-# 73-aquifer Tier-1 cohort.
-wfo_grad <- data.table::fread(
-  here::here("datasets", "output", "tier_a", "fig_gradient_data.csv"))
-wfo_per_recipe <- data.table::fread(
-  here::here("datasets", "output", "tier_a",
-             "jasechko_per_recipe_trends.csv.gz"))
-
-# Recompute sign-agreement per aquifer on the W-FO ensemble (the legacy
-# fig_gradient_data.csv carries |median| and R but not sign_agree).
-alt_dt_wfo <- wfo_per_recipe[!is.na(trend_cm_yr),
-  .(abs_med = abs(stats::median(trend_cm_yr)),
-    n_pos   = sum(trend_cm_yr > 0),
-    n_neg   = sum(trend_cm_yr < 0),
-    n       = .N), by = Study_area]
-alt_dt_wfo[, sign_agree := pmax(n_pos, n_neg) / n]
-
-bnd_wfo_R_loess <- boot_crossing(
-  wfo_grad$abs_GRACE_trend, wfo_grad$dominance_R, r1_crossing_loess)
-bnd_wfo_sa095_loess <- boot_crossing(
-  alt_dt_wfo$abs_med, alt_dt_wfo$sign_agree,
-  function(x, y) sa_crossing_loess(x, y, threshold = 0.95))
-
 # Reporting ------------------------------------------------------------------
 
 cat("\n=== Detectability boundary -- parallel evidence from two metrics ===\n")
@@ -667,39 +626,12 @@ cat(sprintf("  W-FULL Tier-1 (n=%d)  SA= 0.95 loess: %.2f  95%% CI [%.2f, %.2f] 
 cat(sprintf("  W-FULL 1+2   (n=%d) SA= 0.95 loess: %.2f  95%% CI [%.2f, %.2f]  cm/yr EWH\n",
             bnd_ta_sa095_loess$n, bnd_ta_sa095_loess$est,
             bnd_ta_sa095_loess$lo, bnd_ta_sa095_loess$hi))
-cat(sprintf("  W-FO   Tier-1 (n=%d)  R = 1   loess: %.2f  95%% CI [%.2f, %.2f]  cm/yr EWH\n",
-            bnd_wfo_R_loess$n, bnd_wfo_R_loess$est,
-            bnd_wfo_R_loess$lo, bnd_wfo_R_loess$hi))
-cat(sprintf("  W-FO   Tier-1 (n=%d)  SA= 0.95 loess: %.2f  95%% CI [%.2f, %.2f]  cm/yr EWH\n",
-            bnd_wfo_sa095_loess$n, bnd_wfo_sa095_loess$est,
-            bnd_wfo_sa095_loess$lo, bnd_wfo_sa095_loess$hi))
 
-# Window-conditioning diagnostic --------------------------------------------
-# The boundary is window-conditional: W-FULL 0.35 vs W-FO ~0.50 differ
-# by more than the CI half-width; the boundary is reported as
-# window-conditional.
-hw_wfull <- 0.5 * (bnd_t1_loess$hi - bnd_t1_loess$lo)
-hw_wfo   <- 0.5 * (bnd_wfo_R_loess$hi - bnd_wfo_R_loess$lo)
-shift_R  <- bnd_wfo_R_loess$est - bnd_t1_loess$est
-shift_sa <- bnd_wfo_sa095_loess$est - bnd_t1_sa095_loess$est
-ci_touch <- !((bnd_t1_loess$hi   < bnd_wfo_R_loess$lo) |
-              (bnd_wfo_R_loess$hi < bnd_t1_loess$lo))
-cat(sprintf("\n  R=1 CI half-widths:   W-FULL %.2f, W-FO %.2f cm/yr\n",
-            hw_wfull, hw_wfo))
-cat(sprintf("  R=1 boundary shift (W-FO minus W-FULL):     %+.2f cm/yr\n",
-            shift_R))
-cat(sprintf("  SA=0.95 boundary shift (W-FO minus W-FULL): %+.2f cm/yr\n",
-            shift_sa))
-cat(sprintf("  W-FULL vs W-FO R=1 CIs %s (W-FULL upper %.2f vs W-FO lower %.2f).\n",
-            ifelse(ci_touch, "overlap", "are disjoint"),
-            bnd_t1_loess$hi, bnd_wfo_R_loess$lo))
-cat("  Both metrics shift in the same direction, so the boundary is\n")
-cat("  window-conditional (longer record -> weaker trends clear the floor).\n")
 ```
 
-```{r fig-paper-2-gradient, dependson=c("load-tier-a","global-gradient-stats","boundary-ci","sa-boundary-ci"), fig.width=3.5, fig.height=3.5}
+```{r fig-paper-2-gradient, dependson=c("load-tier-a","global-gradient-stats","boundary-ci","sa-boundary-ci")}
 
-# FIG 2: GLOBAL DETECTABILITY BOUNDARY #########################################
+# MS FIG. 3B: GLOBAL DETECTABILITY GRADIENT (PANEL) ###########################
 
 # Famous-aquifer labels -------------------------------------------------------
 
@@ -835,8 +767,6 @@ ggrepel::geom_label_repel(
         y = expression(paste("dominance R = IQR / |median| of recipe trends"))) +
   theme_AP() +
   theme(legend.position = c(0.8, 0.75))
-
-plot_gradient
 ```
 
 # The sign paradox
@@ -906,20 +836,6 @@ cat(sprintf("  # aquifers with sign-agreement < 0.75: %d\n",
 cat(sprintf("  # aquifers with sign-agreement < 0.55 (effective coin flip): %d\n",
               sum(sign_paradox$sign_agree < 0.55)))
 
-cat("\n--- Sign-agreement tracks dominance R ---\n")
-sp_R <- merge(sign_paradox,
-                gradient_data[, .(Study_area, dominance_R)],
-                by = "Study_area")
-rho_sa_R <- stats::cor(sp_R$sign_agree, sp_R$dominance_R,
-                          method = "spearman", use = "complete.obs")
-cat(sprintf("  Spearman rho(sign-agreement, dominance R) = %+.3f\n", rho_sa_R))
-cat(sprintf("  median R among sign-flippers (sign_agree < 0.95): %.2f\n",
-              stats::median(sp_R[sign_agree < 0.95, dominance_R],
-                              na.rm = TRUE)))
-cat(sprintf("  median R among sign-consensus (sign_agree >= 0.95): %.2f\n",
-              stats::median(sp_R[sign_agree >= 0.95, dominance_R],
-                              na.rm = TRUE)))
-
 cat("\n--- 15 most sign-paradoxical aquifers ---\n")
 data.table::setorder(sign_paradox, sign_agree)
 print(sign_paradox[1:15, .(Study_area,
@@ -931,7 +847,7 @@ print(sign_paradox[1:15, .(Study_area,
                               max_trend = round(max_trend, 3))])
 ```
 
-```{r fig-paper-sign-paradox, dependson=c("load-tier-a","sign-paradox-stats"), fig.width=5.5, fig.height=3}
+```{r fig-paper-sign-paradox, dependson=c("load-tier-a","sign-paradox-stats")}
 
 # FIG: SIGN PARADOX ##########################################################
 
@@ -984,11 +900,9 @@ plot_sign_flip <- ggplot(panel_sp,
         y = NULL) +
   theme_AP() +
   theme(axis.text.y = element_text(size = 6))
-
-plot_sign_flip
 ```
 
-```{r fig-paper-paradox-severity, dependson="sign-paradox-stats", fig.width=6.4, fig.height=3.0}
+```{r fig-paper-paradox-severity, dependson="sign-paradox-stats"}
 
 # FIG: PARADOX SEVERITY ##########################################################
 
@@ -1080,16 +994,13 @@ p_severity_rank <- ggplot(sev_dt, aes(x = rank, y = minority * 100)) +
        y = "% recipes flipping sign") +
   theme_AP() +
   theme(panel.grid.minor = element_blank())
-
-cowplot::plot_grid(p_severity_hist, p_severity_rank, ncol = 2L,
-                   rel_widths = c(0.42, 0.58),
-                   labels = c("a", "b"),
-                   align = "h", axis = "tb")
 ```
 
-```{r merge_sign_flip, dependson=c("fig-paper-paradox-severity", "fig-paper-sign-paradox"), cache.extra=file.mtime(here::here("datasets","output",.tier_a_276_subdir,"size_check_per_aquifer.csv")), fig.height=6.6, fig.width=5.5}
+\renewcommand{\thefigure}{2}
 
-# --- Panel (d): leakage rebuttal -- recipe spread vs aquifer area ------------
+```{r merge_sign_flip, dependson=c("fig-paper-paradox-severity", "fig-paper-sign-paradox"), cache.extra=file.mtime(here::here("datasets","output",.tier_a_276_subdir,"size_check_per_aquifer.csv")), fig.height=6.6, fig.width=5.5, fig.cap=fig_cap[["merge_sign_flip"]]}
+
+# --- Panel (d): leakage test -- recipe spread vs aquifer area ------------
 sc_d <- data.table::fread(here::here("datasets", "output", .tier_a_276_subdir,
                                      "size_check_per_aquifer.csv"))
 sc_d <- sc_d[is.finite(recipe_iqr) & recipe_iqr > 0 & area_km2 > 0]
@@ -1125,7 +1036,7 @@ plot_area_scaling <- ggplot(sc_d, aes(area_km2, recipe_iqr)) +
         legend.text = element_text(size = 6),
         legend.margin = margin(1, 2, 1, 2))
 
-# Bottom row: severity histogram (b), rank plot (c), leakage rebuttal (d).
+# Bottom row: severity histogram (b), rank plot (c), leakage test (d).
 bottom_row <- cowplot::plot_grid(p_severity_hist, p_severity_rank,
                                  plot_area_scaling, ncol = 3,
                                  rel_widths = c(0.30, 0.35, 0.35),
@@ -1136,14 +1047,9 @@ cowplot::plot_grid(plot_sign_flip, bottom_row, ncol = 1,
                    labels = c("a", ""))
 ```
 
-```{r merge_flip_change, dependson=c("fig-paper-sign-paradox", "fig-paper-2-gradient"), fig.height=5.8, fig.width=5}
+\renewcommand{\thefigure}{3}
 
-plot_presentation <- cowplot::plot_grid(plot_gradient, plot_sign_flip, ncol = 1, 
-                                        labels = "auto", rel_heights = c(0.55, 0.45))
-plot_presentation
-```
-
-```{r full_first_figure2, dependson=c("merge_flip_change", "fig-aquifer-map"), cache.extra=c(file.mtime(here::here("datasets","output","robustness","well_grace_sign_validation.csv")), file.mtime(here::here("datasets","output","tier_a_full","sign_paradox_276.csv")), file.mtime(here::here("datasets","output","tier_a_full","gradient_data_276.csv")), file.mtime(here::here("datasets","output","robustness","nested_recipe_space_summary.csv")), file.mtime(here::here("datasets","output","robustness","aquifer_size_bins.csv")), file.mtime(here::here("datasets","output","robustness","leakage_summary.csv"))), fig.width=5.5, fig.height=6.3}
+```{r full_first_figure2, dependson=c("fig-paper-2-gradient", "fig-aquifer-map"), cache.extra=c(file.mtime(here::here("datasets","output","robustness","well_grace_sign_validation.csv")), file.mtime(here::here("datasets","output","tier_a_full","sign_paradox_276.csv")), file.mtime(here::here("datasets","output","tier_a_full","gradient_data_276.csv")), file.mtime(here::here("datasets","output","robustness","nested_recipe_space_summary.csv")), file.mtime(here::here("datasets","output","robustness","aquifer_size_bins.csv")), file.mtime(here::here("datasets","output","robustness","leakage_summary.csv"))), fig.width=5.5, fig.height=6.3, fig.cap=fig_cap[["full_first_figure2"]]}
 
 # Four-panel detectability-boundary figure: (a) aquifer map; (b) detectability
 # gradient + dual boundary bands (existing objects); (c) external validation --
@@ -1295,23 +1201,8 @@ stopifnot(round(100 * .diff, 1) == 16.8, round(.ft$estimate, 2) == 2.01,
   stats::fisher.test(.wv[, table(abs_median >= cut, agree)])$p.value,
   numeric(1))
 stopifnot(round(range(.sweep), 3) == c(0.016, 0.267))
-.wv[, system := data.table::fifelse(grepl("\\(", Study_area),
-     sub(".*\\(([^)]+)\\).*", "\\1", Study_area), Study_area)]
-.sys <- unique(.wv$system)
-set.seed(71)
-.bd <- replicate(4000, {
-  b <- data.table::rbindlist(lapply(sample(.sys, replace = TRUE),
-                                    function(x) .wv[system == x]))
-  b[grace_detectable == TRUE, mean(agree)] -
-    b[grace_detectable == FALSE, mean(agree)]
-})
-.bd <- .bd[is.finite(.bd)]
-stopifnot(round(100 * stats::quantile(.bd, c(0.025, 0.975)), 0) == c(-5, 39),
-          round(mean(.bd <= 0), 2) == 0.06)
-cat(sprintf("direct contrast: %.1f pp, OR %.2f, Fisher p %.3f; sweep p %.3f-%.3f; cluster diff CI [%.0f, %.0f] pp, frac<=0 %.2f\n",
-            100 * .diff, .ft$estimate, .ft$p.value, min(.sweep), max(.sweep),
-            100 * stats::quantile(.bd, 0.025), 100 * stats::quantile(.bd, 0.975),
-            mean(.bd <= 0)))
+cat(sprintf("direct contrast: %.1f pp, OR %.2f, Fisher p %.3f; sweep p %.3f-%.3f\n",
+            100 * .diff, .ft$estimate, .ft$p.value, min(.sweep), max(.sweep)))
 ```
 
 # Stochastic trend error
@@ -1418,42 +1309,18 @@ cat(sprintf("  R = 1 boundary            : %.3f  95%% CI [%.2f, %.2f]\n",
 ```{r rolling-windows, dependson="load-tier-a", cache.extra=file.mtime(here::here("datasets","output","tier_a","rolling_window_signs.csv"))}
 
 # ROLLING-WINDOW SIGN STABILITY ##############################################
-# Per (aquifer, window): pooled positive fraction, median trend,
-# spans-both-signs.
+# Per (aquifer, window): fraction of recipes with a positive trend (SM figures).
 
 rw <- data.table::fread(here::here("datasets", "output", "tier_a",
                                    "rolling_window_signs.csv"))
 rw73 <- rw[Study_area %in% unique(per_recipe_trends$Study_area)]
 stopifnot(data.table::uniqueN(rw73$Study_area) == 73L)
 
-rw_aq <- rw73[, .(
-  n_win = .N,
-  win_flip = data.table::uniqueN(sign(med_trend_cmyr[med_trend_cmyr != 0])) > 1L,
-  frac_win_spans = mean(spans),
-  n_win_consensus = sum(!spans)), by = Study_area]
-rw_aq <- merge(rw_aq,
-               per_recipe_trends[!is.na(trend_cm_yr), .(
-                 spans_full = (min(trend_cm_yr) < 0) & (max(trend_cm_yr) > 0),
-                 abs_med_full = abs(stats::median(trend_cm_yr))),
-                 by = Study_area], by = "Study_area")
+# Full-record recipe-median magnitude orders the aquifers in the two figures.
 
-rw_both   <- rw_aq[win_flip & spans_full, .N]
-rw_winonly <- rw_aq[win_flip & !spans_full, .N]
-rw_reconly <- rw_aq[!win_flip & spans_full, .N]
-rw_stable <- rw_aq[!win_flip & !spans_full, .N]
-
-cat("=== Rolling-window sign stability (73 aquifers x 15 windows) ===\n")
-cat(sprintf("  median-sign reverses across windows (window-unstable): %d of 73\n",
-            rw_aq[win_flip == TRUE, .N]))
-cat(sprintf("  window-unstable AND recipe-paradoxical               : %d\n", rw_both))
-cat(sprintf("  window-unstable only (recipe-consensus, non-monotonic): %d\n", rw_winonly))
-cat(sprintf("  recipe-paradoxical only (window-stable)              : %d\n", rw_reconly))
-cat(sprintf("  stable under both                                     : %d\n", rw_stable))
-cat(sprintf("  median share of windows whose ensemble spans zero    : %.2f\n",
-            stats::median(rw_aq$frac_win_spans)))
-.murray <- rw73[grepl("Murray", Study_area)][order(win_start)]
-if (nrow(.murray)) cat(sprintf("  Murray sign by window: %s\n",
-  paste(ifelse(.murray$med_trend_cmyr > 0, "+", "-"), collapse = "")))
+rw_aq <- per_recipe_trends[!is.na(trend_cm_yr) & Study_area %in% rw73$Study_area,
+                           .(abs_med_full = abs(stats::median(trend_cm_yr))),
+                           by = Study_area]
 
 # Tile figure prep: aquifer x window, fill = fraction of recipes positive -----
 
@@ -1486,12 +1353,16 @@ build_rolling <- function(levs) {
 }
 ```
 
-```{r rolling-windows-top, dependson="rolling-windows", fig.width=5.5, fig.height=6.8}
+\renewcommand{\thefigure}{S7}
+
+```{r rolling-windows-top, dependson="rolling-windows", fig.width=5.5, fig.height=6.8, fig.cap=fig_cap[["rolling-windows-top"]]}
 
 build_rolling(rw_grp_strong)
 ```
 
-```{r rolling-windows-bot, dependson="rolling-windows", fig.width=5.5, fig.height=6.8}
+\renewcommand{\thefigure}{S8}
+
+```{r rolling-windows-bot, dependson="rolling-windows", fig.width=5.5, fig.height=6.8, fig.cap=fig_cap[["rolling-windows-bot"]]}
 
 build_rolling(rw_grp_weak)
 ```
@@ -1576,40 +1447,6 @@ cat(sprintf("  gradient rho (aquifer-mean)  full %+.2f [%+.2f,%+.2f] subset A %+
 cat(sprintf("  R = 1 boundary (cm/yr EWH)   full %.2f [%.2f,%.2f]  subset A %.2f [%.2f,%.2f]\n",
             rob_full$bnd, rob_full$bnd_lo, rob_full$bnd_hi,
             rob_subA$bnd, rob_subA$bnd_lo, rob_subA$bnd_hi))
-```
-
-```{r robustness-stripes, dependson=c("load-tier-a","robustness-subset-a"), cache.extra=file.mtime(here::here("datasets","output","tier_a","recipe_stripe_index.csv"))}
-
-# STRIPE-RESIDUAL CRITERION ##################################################
-# Per-recipe stripe index inherited from the recipe's (centre, truncation,
-# filter) damping combination; headline statistics on the recipes whose
-# index falls in the lower (cleaner) half.
-
-stripes <- data.table::fread(here::here("datasets", "output", "tier_a",
-                                        "recipe_stripe_index.csv"))
-.st <- merge(per_recipe_trends, stripes,
-             by = c("centre", "truncation", "filter"))
-stopifnot(nrow(.st) == nrow(per_recipe_trends))
-.cmb <- unique(stripes[, .(centre, truncation, filter, stripe_idx)])
-st_th50 <- stats::median(.cmb$stripe_idx)
-st_th25 <- stats::quantile(.cmb$stripe_idx, 0.25)
-rob_st50 <- headline_subset(.st[stripe_idx <= st_th50])
-rob_st25 <- headline_subset(.st[stripe_idx <= st_th25])
-
-cat("=== Stripe-residual criterion: cleanest-damping subsets ===\n")
-cat("  stripe index by filter (mean over centre x truncation):\n")
-print(.cmb[, .(stripe_idx = round(mean(stripe_idx), 3)),
-           keyby = filter][order(stripe_idx)])
-cat(sprintf("\n  cleanest half   : %d recipes/aquifer, paradox %d/%d (%.0f%%), boundary %.2f [%.2f, %.2f]\n",
-            rob_st50$n_rec, rob_st50$n_par, rob_st50$n_aq,
-            rob_st50$pct_par, rob_st50$bnd, rob_st50$bnd_lo,
-            rob_st50$bnd_hi))
-cat(sprintf("  cleanest quarter: %d recipes/aquifer, paradox %d/%d (%.0f%%), boundary %.2f [%.2f, %.2f]\n",
-            rob_st25$n_rec, rob_st25$n_par, rob_st25$n_aq,
-            rob_st25$pct_par, rob_st25$bnd, rob_st25$bnd_lo,
-            rob_st25$bnd_hi))
-cat(sprintf("  (full ensemble  : 1920 recipes/aquifer, paradox %d/%d (%.0f%%), boundary %.2f)\n",
-            rob_full$n_par, rob_full$n_aq, rob_full$pct_par, rob_full$bnd))
 ```
 
 ```{r robustness-lit-weights, dependson=c("load-tier-a","robustness-subset-a"), cache.extra=file.mtime(here::here("datasets","bibliometric","bibliometric_master_all.csv"))}
@@ -1735,44 +1572,12 @@ rob_gws_subA <- headline_subset(gws_trends[c20_treatment == "replaced" &
                                              geocenter == "GravIS" &
                                              gia_model != "none"])
 
-# Paradox-set turnover and sign-agreement shift -------------------------------
-
-.gws_sa_fun <- function(dt) dt[!is.na(trend_cm_yr), .(
-  spans = (min(trend_cm_yr) < 0) & (max(trend_cm_yr) > 0),
-  sa = max(mean(trend_cm_yr > 0), mean(trend_cm_yr < 0))), by = Study_area]
-.gws_sa <- merge(.gws_sa_fun(per_recipe_trends), .gws_sa_fun(gws_trends),
-                 by = "Study_area", suffixes = c("_tws", "_gws"))
-gws_enter <- .gws_sa[!spans_tws & spans_gws, Study_area]
-gws_leave <- .gws_sa[spans_tws & !spans_gws, Study_area]
-gws_med_sa_tws <- stats::median(.gws_sa$sa_tws)
-gws_med_sa     <- stats::median(.gws_sa$sa_gws)
-
-.aux1 <- gws_aux[Study_area %in% per_recipe_trends$Study_area,
-                 .(aux_trend_cmyr = mean(aux_trend_cmyr)), by = Study_area]
-
-cat("=== GWS robustness: the ensemble after the groundwater correction ===\n")
-cat(sprintf("  auxiliary trend (73 aquifers)   : median %+.3f cm/yr, IQR [%+.3f, %+.3f], range [%+.2f, %+.2f]\n",
-            stats::median(.aux1$aux_trend_cmyr),
-            stats::quantile(.aux1$aux_trend_cmyr, 0.25),
-            stats::quantile(.aux1$aux_trend_cmyr, 0.75),
-            min(.aux1$aux_trend_cmyr), max(.aux1$aux_trend_cmyr)))
-cat(sprintf("  IQR preservation (max abs diff) : %.2e cm/yr\n", .iqr_chk))
-cat(sprintf("  sign-paradoxical                : TWS %d/%d (%.1f%%)  GWS %d/%d (%.1f%%)\n",
-            rob_full$n_par, rob_full$n_aq, rob_full$pct_par,
-            rob_gws$n_par, rob_gws$n_aq, rob_gws$pct_par))
-cat(sprintf("  paradox-set turnover            : %d enter, %d leave\n",
-            length(gws_enter), length(gws_leave)))
-if (length(gws_enter)) cat("    enter:", paste(gws_enter, collapse = "; "), "\n")
-if (length(gws_leave)) cat("    leave:", paste(gws_leave, collapse = "; "), "\n")
-cat(sprintf("  median sign-agreement           : TWS %.3f  GWS %.3f (shift %+.3f)\n",
-            gws_med_sa_tws, gws_med_sa, gws_med_sa - gws_med_sa_tws))
-cat(sprintf("  R = 1 boundary (cm/yr)          : TWS %.2f [%.2f, %.2f]  GWS %.2f [%.2f, %.2f]\n",
-            rob_full$bnd, rob_full$bnd_lo, rob_full$bnd_hi,
-            rob_gws$bnd, rob_gws$bnd_lo, rob_gws$bnd_hi))
-cat(sprintf("  fully corrected (180) on GWS    : paradox %d/%d (%.1f%%), boundary %.2f [%.2f, %.2f]  (TWS: %d/%d, %.2f)\n",
-            rob_gws_subA$n_par, rob_gws_subA$n_aq, rob_gws_subA$pct_par,
-            rob_gws_subA$bnd, rob_gws_subA$bnd_lo, rob_gws_subA$bnd_hi,
-            rob_subA$n_par, rob_subA$n_aq, rob_subA$bnd))
+cat(sprintf(paste0("GLDAS-Noah: IQR preserved to %.1e cm/yr; paradox %d/%d (%.0f%%), ",
+                   "boundary %.2f [%.2f, %.2f]; fully corrected %d/%d, %.2f [%.2f, %.2f]\n"),
+            .iqr_chk, rob_gws$n_par, rob_gws$n_aq, rob_gws$pct_par,
+            rob_gws$bnd, rob_gws$bnd_lo, rob_gws$bnd_hi,
+            rob_gws_subA$n_par, rob_gws_subA$n_aq,
+            rob_gws_subA$bnd, rob_gws_subA$bnd_lo, rob_gws_subA$bnd_hi))
 
 # Second auxiliary -- ERA5-Land (ECMWF): auxiliary-model variance -------------
 # Same subtraction with an independent modelling system (ERA5-Land: swvl1-4 x
@@ -1789,36 +1594,9 @@ stopifnot(nrow(gws_trends_e5) == nrow(per_recipe_trends))
 gws_trends_e5[, trend_cm_yr := trend_cm_yr - aux_trend_cmyr]
 rob_gws_e5 <- headline_subset(gws_trends_e5)
 
-.aux2 <- era5_aux[Study_area %in% per_recipe_trends$Study_area,
-                  .(aux_trend_cmyr = mean(aux_trend_cmyr)),
-                  by = Study_area]
-aux_diff <- merge(
-  merge(.aux1[, .(Study_area, gldas = aux_trend_cmyr)],
-        .aux2[, .(Study_area, era5 = aux_trend_cmyr)], by = "Study_area"),
-  per_recipe_trends[!is.na(trend_cm_yr),
-                    .(iqr_tws = stats::IQR(trend_cm_yr)), by = Study_area],
-  by = "Study_area")
-aux_diff[, `:=`(d = era5 - gldas)]
-aux_mod_med   <- stats::median(abs(aux_diff$d))
-aux_mod_max   <- max(abs(aux_diff$d))
-aux_mod_rho   <- stats::cor(aux_diff$gldas, aux_diff$era5,
-                            method = "spearman")
-aux_mod_ratio <- stats::median(abs(aux_diff$d) / aux_diff$iqr_tws)
-
-cat("\n=== Second auxiliary: ERA5-Land (independent modelling system) ===\n")
-cat(sprintf("  ERA5-Land auxiliary trend       : median %+.3f cm/yr, range [%+.2f, %+.2f]\n",
-            stats::median(.aux2$aux_trend_cmyr),
-            min(.aux2$aux_trend_cmyr), max(.aux2$aux_trend_cmyr)))
-cat(sprintf("  sign-paradoxical (GWS, ERA5)    : %d/%d (%.1f%%)   (GLDAS %d/%d, %.1f%%)\n",
+cat(sprintf("ERA5-Land: paradox %d/%d (%.0f%%), boundary %.2f [%.2f, %.2f]\n",
             rob_gws_e5$n_par, rob_gws_e5$n_aq, rob_gws_e5$pct_par,
-            rob_gws$n_par, rob_gws$n_aq, rob_gws$pct_par))
-cat(sprintf("  R = 1 boundary (GWS, ERA5)      : %.2f [%.2f, %.2f]   (GLDAS %.2f [%.2f, %.2f])\n",
-            rob_gws_e5$bnd, rob_gws_e5$bnd_lo, rob_gws_e5$bnd_hi,
-            rob_gws$bnd, rob_gws$bnd_lo, rob_gws$bnd_hi))
-cat(sprintf("  auxiliary-model difference      : median |d| %.3f cm/yr, max %.2f, Spearman rho %.2f\n",
-            aux_mod_med, aux_mod_max, aux_mod_rho))
-cat(sprintf("  median |d| / recipe IQR         : %.2f (auxiliary-model variance ON TOP of the recipe spread)\n",
-            aux_mod_ratio))
+            rob_gws_e5$bnd, rob_gws_e5$bnd_lo, rob_gws_e5$bnd_hi))
 ```
 
 ```{r robustness-1deg-gain, dependson=c("load-tier-a","robustness-subset-a"), cache.extra=c(file.mtime(here::here("datasets","output","tier_a","sensitivity_1deg_per_recipe_trends.csv.gz")), file.mtime(here::here("datasets","output","tier_a","sensitivity_gain_per_recipe_trends.csv.gz")))}
@@ -1838,67 +1616,13 @@ stopifnot(nrow(deg1_trends) == nrow(per_recipe_trends),
 rob_d1 <- headline_subset(deg1_trends)
 rob_gn <- headline_subset(gain_trends)
 
-# Per-aquifer pooled-median shift under the 1-degree re-synthesis ------------
-
-.d1_med <- merge(
-  per_recipe_trends[!is.na(trend_cm_yr),
-                    .(med_05 = stats::median(trend_cm_yr)), by = Study_area],
-  deg1_trends[!is.na(trend_cm_yr),
-              .(med_10 = stats::median(trend_cm_yr)), by = Study_area],
-  by = "Study_area")
-.d1_med[, d := med_10 - med_05]
-d1_shift_med <- stats::median(abs(.d1_med$d))
-d1_shift_max <- max(abs(.d1_med$d))
-
-# Paradox-set turnover for both branches --------------------------------------
-
-.sb_fun <- function(dt) dt[!is.na(trend_cm_yr), .(
-  spans = (min(trend_cm_yr) < 0) & (max(trend_cm_yr) > 0)), by = Study_area]
-.sb_base <- .sb_fun(per_recipe_trends)
-.d1_sb <- merge(.sb_base, .sb_fun(deg1_trends), by = "Study_area",
-                suffixes = c("_b", "_v"))
-.gn_sb <- merge(.sb_base, .sb_fun(gain_trends), by = "Study_area",
-                suffixes = c("_b", "_v"))
-d1_enter <- .d1_sb[!spans_b & spans_v, Study_area]
-d1_leave <- .d1_sb[spans_b & !spans_v, Study_area]
-gn_enter <- .gn_sb[!spans_b & spans_v, Study_area]
-gn_leave <- .gn_sb[spans_b & !spans_v, Study_area]
-
-# Gain-grid coverage over the cohort cells ------------------------------------
-
-.gn_cov <- unique(gain_trends[, .(Study_area, n_cells_gain, n_cells)])
-gn_cov_pool <- .gn_cov[, sum(n_cells_gain) / sum(n_cells)]
-gn_cov_min  <- .gn_cov[, min(n_cells_gain / n_cells)]
-.n10 <- unique(deg1_trends[, .(Study_area, n_cells_1deg)])
-
-cat("=== 1-degree re-synthesis + cell-level gain factors ===\n")
-cat(sprintf("  1-deg cells per aquifer         : min %d, median %d, max %d\n",
-            min(.n10$n_cells_1deg), round(stats::median(.n10$n_cells_1deg)),
-            max(.n10$n_cells_1deg)))
-cat(sprintf("  pooled-median shift (1 deg)     : median |d| %.3f cm/yr, max %.3f\n",
-            d1_shift_med, d1_shift_max))
-cat(sprintf("  sign-paradoxical (1 deg)        : %d/%d (%.1f%%)   (headline %d/%d, %.1f%%)\n",
-            rob_d1$n_par, rob_d1$n_aq, rob_d1$pct_par,
-            rob_full$n_par, rob_full$n_aq, rob_full$pct_par))
-cat(sprintf("  paradox turnover (1 deg)        : %d enter, %d leave\n",
-            length(d1_enter), length(d1_leave)))
-if (length(d1_enter)) cat("    enter:", paste(d1_enter, collapse = "; "), "\n")
-if (length(d1_leave)) cat("    leave:", paste(d1_leave, collapse = "; "), "\n")
-cat(sprintf("  R = 1 boundary (1 deg)          : %.2f [%.2f, %.2f]   (headline %.2f)\n",
-            rob_d1$bnd, rob_d1$bnd_lo, rob_d1$bnd_hi, rob_full$bnd))
-cat(sprintf("  gain coverage (cohort cells)    : %.1f%% finite (worst aquifer %.0f%%)\n",
-            100 * gn_cov_pool, 100 * gn_cov_min))
-cat(sprintf("  sign-paradoxical (gain)         : %d/%d (%.1f%%)\n",
-            rob_gn$n_par, rob_gn$n_aq, rob_gn$pct_par))
-cat(sprintf("  paradox turnover (gain)         : %d enter, %d leave\n",
-            length(gn_enter), length(gn_leave)))
-if (length(gn_enter)) cat("    enter:", paste(gn_enter, collapse = "; "), "\n")
-if (length(gn_leave)) cat("    leave:", paste(gn_leave, collapse = "; "), "\n")
-cat(sprintf("  R = 1 boundary (gain)           : %.2f [%.2f, %.2f]\n",
-            rob_gn$bnd, rob_gn$bnd_lo, rob_gn$bnd_hi))
+cat(sprintf("1-degree grid: paradox %d/%d (%.0f%%), boundary %.2f [%.2f, %.2f]\n",
+            rob_d1$n_par, rob_d1$n_aq, rob_d1$pct_par, rob_d1$bnd, rob_d1$bnd_lo, rob_d1$bnd_hi))
+cat(sprintf("Gain factors: paradox %d/%d (%.0f%%), boundary %.2f [%.2f, %.2f]\n",
+            rob_gn$n_par, rob_gn$n_aq, rob_gn$pct_par, rob_gn$bnd, rob_gn$bnd_lo, rob_gn$bnd_hi))
 ```
 
-```{r gws-strata, dependson=c("robustness-subset-a","robustness-gws","robustness-stripes"), cache.extra=c(file.mtime(here::here("datasets","output","tier_a","gws_aux_trends.csv")), file.mtime(here::here("datasets","output","tier_a","gws_aux_trends_era5land.csv")), file.mtime(here::here("datasets","bibliometric","bibliometric_master_all.csv")))}
+```{r gws-strata, dependson=c("robustness-subset-a","robustness-gws"), cache.extra=c(file.mtime(here::here("datasets","output","tier_a","gws_aux_trends.csv")), file.mtime(here::here("datasets","output","tier_a","gws_aux_trends_era5land.csv")), file.mtime(here::here("datasets","bibliometric","bibliometric_master_all.csv")))}
 
 # GROUNDWATER-STRATIFIED PARADOX #############################################
 
@@ -1914,15 +1638,11 @@ gsx <- merge(gsx, era5_aux[, .(Study_area, centre, truncation,
              by = c("Study_area", "centre", "truncation"))
 gsx[, `:=`(gws_g = trend_cm_yr - g_aux, gws_e = trend_cm_yr - e_aux)]
 
-# Universe flags: fully corrected (180), cleanest-damping half, and the
+# Universe flags: fully corrected (180) and the
 # literature-attested space recomputed on the ADJUDICATED corpus (the level
 # is attested when >= 1 in-cohort own-SHM paper names it exactly).
 gsx[, fully := c20_treatment == "replaced" & c30_treatment == "replaced" &
                geocenter == "GravIS" & gia_model != "none"]
-.cmb <- unique(stripes[, .(centre, truncation, filter, stripe_idx)])
-gsx <- merge(gsx, .cmb, by = c("centre", "truncation", "filter"))
-gsx[, clean50 := stripe_idx <= stats::median(.cmb$stripe_idx)]
-gsx[, combo90 := fully & clean50]
 .own <- bib_strata <- data.table::fread(here::here(
   "datasets", "bibliometric", "bibliometric_master_all.csv"))[
   paper_category == "own-SHM" & as.character(in_cohort) %in% c("True", "TRUE")]
@@ -1986,10 +1706,9 @@ data.table::fwrite(attested_recipes, here::here(
   full_t  = list(n_rec = 1920L, bnd = as.numeric(bnd_t1_loess$est),
                  bnd_lo = bnd_t1_loess$lo, bnd_hi = bnd_t1_loess$hi),
   full_g  = rob_gws,     full_e = rob_gws_e5,
-  fully_t = rob_subA,  fully_g = rob_gws_subA,
-  clean50_t = rob_st50)
+  fully_t = rob_subA,  fully_g = rob_gws_subA)
 gws_strata_tab <- data.table::rbindlist(lapply(
-  c("full", "fully", "clean50", "attested", "combo90"), function(u) {
+  c("full", "fully", "attested"), function(u) {
     d <- if (u == "full") gsx else gsx[get(u) == TRUE]
     ht <- .published[[paste0(u, "_t")]]; if (is.null(ht)) ht <- .hsub(d, "trend_cm_yr")
     hg <- .published[[paste0(u, "_g")]]; if (is.null(hg)) hg <- .hsub(d, "gws_g")
@@ -2005,130 +1724,6 @@ gws_strata_tab <- data.table::rbindlist(lapply(
       bnd_g = hg$bnd, bnd_g_lo = hg$bnd_lo, bnd_g_hi = hg$bnd_hi,
       bnd_e = he$bnd, bnd_e_lo = he$bnd_lo, bnd_e_hi = he$bnd_hi)
   }))
-
-# Severity of the paradox: the minority-sign recipe share per aquifer, so the
-# intersections can be reported at >= 5% and >= 10% support thresholds rather
-# than the one-recipe zero-spanning criterion alone.
-gws_severity <- data.table::rbindlist(lapply(
-  c("full", "fully", "clean50", "attested", "combo90"), function(u) {
-    d <- if (u == "full") gsx else gsx[get(u) == TRUE]
-    m <- d[!is.na(gws_g) & !is.na(gws_e), .(
-      mt = min(mean(trend_cm_yr > 0), mean(trend_cm_yr < 0)),
-      mg = min(mean(gws_g > 0), mean(gws_g < 0)),
-      me = min(mean(gws_e > 0), mean(gws_e < 0))), by = Study_area]
-    data.table::data.table(universe = u,
-      X_any = m[mg > 0 & me > 0, .N],
-      s3_any = m[mt > 0 & mg > 0 & me > 0, .N],
-      X_05 = m[mg >= 0.05 & me >= 0.05, .N],
-      s3_05 = m[mt >= 0.05 & mg >= 0.05 & me >= 0.05, .N],
-      X_10 = m[mg >= 0.10 & me >= 0.10, .N],
-      s3_10 = m[mt >= 0.10 & mg >= 0.10 & me >= 0.10, .N])
-  }))
-```
-
-```{r tab-paradox-robustness, dependson=c("robustness-subset-a","robustness-lit-weights","robustness-gws","robustness-stripes","robustness-1deg-gain","gws-strata"), cache.extra=c(file.mtime(here::here("datasets","output","robustness","trend_window_sensitivity.csv")), file.mtime(here::here("datasets","output","robustness","trend_estimator_anchorcell.csv")), file.mtime(here::here("datasets","output","robustness","trend_estimator_global.csv.gz")))}
-
-# ROBUSTNESS SUMMARY TABLE ###################################################
-# One perturbation per row: paradox share + R = 1 boundary.
-.nq <- 73L
-.pc <- function(pct) sprintf("%d / %d (%.0f\\%%)", round(pct / 100 * .nq), .nq, pct)
-.ws  <- data.table::fread(here::here("datasets", "output", "robustness",
-                                     "trend_window_sensitivity.csv"))
-.ws1 <- .ws[tier == "Tier 1 (73)"]
-.go  <- .ws1[grepl("GRACE-only", window), spans_zero_pct]
-.gfo <- .ws1[grepl("GRACE-FO",   window), spans_zero_pct]
-.att <- gws_strata_tab[universe == "attested",
-  .(n_recipes = n_rec, spans_zero_pct = 100 * tws / 73, r1_est = bnd_t,
-    r1_lo = bnd_t_lo, r1_hi = bnd_t_hi)]
-.bndfmt <- function(est, lo, hi) sprintf("%.2f [%.2f, %.2f]", est, lo, hi)
-
-rob_tab <- data.table::data.table(
-  Variant = c("Headline (full factorial, OLS)",
-              "All null levels dropped",
-              "Literature-attested levels only",
-              "Literature-weighted ensemble",
-              "Groundwater-corrected (GLDAS)",
-              "Groundwater-corrected (ERA5-Land)",
-              "Groundwater-corrected, null levels dropped",
-              "Cleanest-damping half (stripe criterion)",
-              "Re-synthesised on a 1$^{\\circ}$ grid",
-              "Cell-level gain factors (TELLUS/CLM)",
-              "GRACE-only window",
-              "GRACE-FO window"),
-  `Recipes / window` = c("1,920 / 2002--2025", "180 / 2002--2025",
-                         sprintf("%d / 2002--2025", .att$n_recipes),
-                         "1,920 weighted / 2002--2025",
-                         "1,920 / 2002--2025", "1,920 / 2002--2025",
-                         "180 / 2002--2025",
-                         sprintf("%d / 2002--2025", rob_st50$n_rec),
-                         "1,920 / 2002--2025", "1,920 / 2002--2025",
-                         "1,920 / 2002--2017", "1,920 / 2018--2025"),
-  `Sign-paradoxical` = c(.pc(rob_full$pct_par), .pc(rob_subA$pct_par),
-                         .pc(.att$spans_zero_pct), .pc(lw_pct_par),
-                         .pc(rob_gws$pct_par), .pc(rob_gws_e5$pct_par),
-                         .pc(rob_gws_subA$pct_par), .pc(rob_st50$pct_par),
-                         .pc(rob_d1$pct_par), .pc(rob_gn$pct_par),
-                         .pc(.go), .pc(.gfo)),
-  `$R=1$ boundary (cm yr$^{-1}$)` = c(
-    .bndfmt(as.numeric(bnd_t1_loess$est), bnd_t1_loess$lo, bnd_t1_loess$hi),
-    .bndfmt(rob_subA$bnd, rob_subA$bnd_lo, rob_subA$bnd_hi),
-    .bndfmt(.att$r1_est, .att$r1_lo, .att$r1_hi),
-    .bndfmt(lw_bnd$est, lw_bnd$lo, lw_bnd$hi),
-    .bndfmt(rob_gws$bnd, rob_gws$bnd_lo, rob_gws$bnd_hi),
-    .bndfmt(rob_gws_e5$bnd, rob_gws_e5$bnd_lo, rob_gws_e5$bnd_hi),
-    .bndfmt(rob_gws_subA$bnd, rob_gws_subA$bnd_lo, rob_gws_subA$bnd_hi),
-    .bndfmt(rob_st50$bnd, rob_st50$bnd_lo, rob_st50$bnd_hi),
-    .bndfmt(rob_d1$bnd, rob_d1$bnd_lo, rob_d1$bnd_hi),
-    .bndfmt(rob_gn$bnd, rob_gn$bnd_lo, rob_gn$bnd_hi),
-    "--", "--"))
-
-# Estimator invariance at one IGP grid cell (1,920 recipes).
-.est <- data.table::fread(here::here("datasets", "output", "robustness",
-                                     "trend_estimator_anchorcell.csv"))
-.nflip <- .est[!((ols > 0) == (tsen > 0) & (ols > 0) == (seas > 0)), .N]
-.r_ts  <- stats::cor(.est$ols, .est$tsen)
-.mad   <- max(stats::median(abs(.est$ols - .est$tsen)),
-              stats::median(abs(.est$ols - .est$seas)))
-
-# Estimator invariance cohort-wide: every aquifer-recipe series refitted with
-# Theil-Sen and with a seasonal least-squares model (code/estimator_global.py,
-# run on the banked monthly series). The anchor cell shows no sign change at
-# all; the cohort does, so the paradox counts, not the individual trends, are
-# what the estimator leaves intact.
-.estg <- data.table::fread(here::here("datasets", "output", "robustness",
-                                      "trend_estimator_global.csv.gz"))
-.estg[, agree := sign(ols) == sign(theilsen) & sign(ols) == sign(seasonal)]
-est_glob <- list(
-  n = nrow(.estg), agree = .estg[, mean(agree)],
-  n_ts  = .estg[sign(ols) != sign(theilsen), .N],
-  n_sea = .estg[sign(ols) != sign(seasonal), .N],
-  par = vapply(c("ols", "theilsen", "seasonal"), function(e)
-    .estg[, .(sp = min(get(e)) < 0 & max(get(e)) > 0), by = Study_area][, sum(sp)],
-    integer(1)),
-  n_aq_any = .estg[, .(a = all(agree)), by = Study_area][, sum(!a)])
-cat(sprintf("Estimator invariance, cohort-wide: %s series, %.1f%% agree on sign; paradox %d (OLS) / %d (Theil-Sen) / %d (seasonal)\n",
-    format(est_glob$n, big.mark = ","), 100 * est_glob$agree,
-    est_glob$par[["ols"]], est_glob$par[["theilsen"]],
-    est_glob$par[["seasonal"]]))
-
-knitr::kable(rob_tab, booktabs = TRUE, escape = FALSE, align = "llcc",
-  caption = paste0("Robustness of the sign paradox and the detectability ",
-    "boundary under perturbations of the recipe space (variant definitions ",
-    "in the SM)."))
-```
-
-```{r span-sensitivity, dependson=c("load-tier-a","robustness-subset-a")}
-
-# LOESS SPAN SENSITIVITY OF THE R = 1 BOUNDARY ###############################
-
-.sp_aq <- per_recipe_trends[!is.na(trend_cm_yr),
-                            .(med = stats::median(trend_cm_yr),
-                              iqr = stats::IQR(trend_cm_yr)),
-                            by = Study_area]
-.sp_aq[, `:=`(x = abs(med), y = iqr / abs(med))]
-for (s in c(0.5, 0.6, 0.75, 0.9, 1.0))
-  cat(sprintf("  span %.2f: R = 1 boundary %.2f cm/yr\n",
-              s, r1_loess_local(.sp_aq$x, .sp_aq$y, span = s)))
 ```
 
 ```{r boundary-cluster, dependson=c("load-tier-a","robustness-subset-a")}
@@ -2163,10 +1758,9 @@ stopifnot(length(.ccl) == 38L, round(bnd_cluster$est, 2) == 0.35,
 
 # Groundwater-stratified paradox
 
-Model-stratified groundwater analysis: sign-paradox prevalence per land-surface
-correction, its intersection, the three-stage (TWS and both corrections)
-intersection, and the attribution of preprocessing spread vs auxiliary-model
-displacement -- across four recipe universes.
+Sign-paradox prevalence in total water storage and in the groundwater residuals of the two
+land models, and their intersections, across the three recipe universes of Table 1 of the main
+text; the surface-water screen; and the summary of the robustness variants (SM Table S1).
 
 ```{r gws-strata-report, dependson="gws-strata"}
 
@@ -2175,42 +1769,6 @@ print(gws_strata_tab[, .(universe, n_rec, tws, gldas, era5, X, s3,
   bnd_tws   = sprintf("%.2f [%.2f, %.2f]", bnd_t, bnd_t_lo, bnd_t_hi),
   bnd_gldas = sprintf("%.2f [%.2f, %.2f]", bnd_g, bnd_g_lo, bnd_g_hi),
   bnd_era5  = sprintf("%.2f [%.2f, %.2f]", bnd_e, bnd_e_lo, bnd_e_hi))])
-
-# Minority-sign support thresholds --------------------------------------------
-cat("\n")
-print(gws_severity)
-
-# Five-category stratification (full ensemble) -------------------------------
-.mst <- Reduce(function(a, b) merge(a, b, by = "Study_area"), list(
-  .spans(gsx, "gws_g")[, .(Study_area, g = sp)],
-  .spans(gsx, "gws_e")[, .(Study_area, e = sp)],
-  gsx[!is.na(gws_g), .(med_g = stats::median(gws_g),
-                       iqr_g = stats::IQR(gws_g)), by = Study_area],
-  gsx[!is.na(gws_e), .(med_e = stats::median(gws_e),
-                       iqr_e = stats::IQR(gws_e)), by = Study_area]))
-.mst[, cat := data.table::fcase(
-  g & e, "robust preprocessing paradox",
-  xor(g, e), "model-sensitive paradox",
-  !g & !e & sign(med_g) != sign(med_e), "auxiliary-model sign reversal",
-  !g & !e & (iqr_g < abs(med_g)) & (iqr_e < abs(med_e)), "robust sign consensus",
-  default = "weak consensus")]
-gws_categories <- .mst[, .N, keyby = cat]
-cat("\n")
-print(gws_categories)
-
-# Paired model-induced sign flips + attribution ------------------------------
-gws_pairflip <- gsx[!is.na(gws_g) & !is.na(gws_e),
-  .(flip = mean(sign(gws_g) != sign(gws_e))), by = Study_area]
-cat(sprintf("\nPaired GLDAS vs ERA5 recipe sign flips: median %.3f, range %.3f-%.3f; > 5%%: %d aquifers, > 10%%: %d\n",
-    stats::median(gws_pairflip$flip), min(gws_pairflip$flip),
-    max(gws_pairflip$flip), sum(gws_pairflip$flip > 0.05),
-    sum(gws_pairflip$flip > 0.10)))
-gws_attrib <- gsx[!is.na(gws_g) & !is.na(gws_e),
-  .(iqr_g = stats::IQR(gws_g), iqr_e = stats::IQR(gws_e),
-    disp = abs(stats::median(gws_g) - stats::median(gws_e))), by = Study_area]
-cat(sprintf("Attribution: median within-model IQR %.2f (GLDAS) / %.2f (ERA5) vs median between-model displacement %.2f cm/yr\n",
-    stats::median(gws_attrib$iqr_g), stats::median(gws_attrib$iqr_e),
-    stats::median(gws_attrib$disp)))
 ```
 
 ```{r gws-exposure, dependson="gws-strata", cache.extra=file.mtime(here::here("datasets","output","tier_a","surface_water_exposure.csv"))}
@@ -2220,35 +1778,16 @@ cat(sprintf("Attribution: median within-model IQR %.2f (GLDAS) / %.2f (ERA5) vs 
 gws_expo <- data.table::fread(here::here("datasets", "output", "tier_a",
                                          "surface_water_exposure.csv"))
 stopifnot(nrow(gws_expo) == 73L)
-cat(sprintf("Exposure bound: median %.2f cm/yr; >= 0.35: %d aquifers; >= 0.10: %d\n",
-    stats::median(gws_expo$bound_cmyr), gws_expo[bound_cmyr >= 0.35, .N],
-    gws_expo[bound_cmyr >= 0.10, .N]))
 
-.expo_aq <- function(d) d[!is.na(gws_g) & !is.na(gws_e), .(
+# Aquifers paradoxical in total water and in both groundwater residuals, and those
+# among them whose surface-water bound stays below the 0.35 cm/yr boundary.
+
+gws_screen <- gsx[!is.na(gws_g) & !is.na(gws_e), .(
   sp_t = min(trend_cm_yr) < 0 & max(trend_cm_yr) > 0,
   sp_g = min(gws_g) < 0 & max(gws_g) > 0,
-  sp_e = min(gws_e) < 0 & max(gws_e) > 0,
-  mar_t = min(-min(trend_cm_yr), max(trend_cm_yr)),
-  mar_g = min(-min(gws_g), max(gws_g)),
-  mar_e = min(-min(gws_e), max(gws_e)),
-  m05_t = min(-stats::quantile(trend_cm_yr, 0.05),
-              stats::quantile(trend_cm_yr, 0.95)),
-  m05_g = min(-stats::quantile(gws_g, 0.05), stats::quantile(gws_g, 0.95)),
-  m05_e = min(-stats::quantile(gws_e, 0.05), stats::quantile(gws_e, 0.95))),
-  by = Study_area]
-gws_screen <- data.table::rbindlist(lapply(c("full", "fully"), function(u) {
-  d <- if (u == "full") gsx else gsx[fully == TRUE]
-  m <- merge(.expo_aq(d), gws_expo[, .(Study_area, bound_cmyr)],
-             by = "Study_area")
-  X <- m[sp_g & sp_e]; s3 <- m[sp_t & sp_g & sp_e]
-  data.table::data.table(universe = u, X = nrow(X), s3 = nrow(s3),
-    X_low035 = X[bound_cmyr < 0.35, .N], s3_low035 = s3[bound_cmyr < 0.35, .N],
-    X_low010 = X[bound_cmyr < 0.10, .N], s3_low010 = s3[bound_cmyr < 0.10, .N],
-    X_immune = X[bound_cmyr < pmin(mar_g, mar_e), .N],
-    s3_immune = s3[bound_cmyr < pmin(mar_t, mar_g, mar_e), .N],
-    X_immune05 = X[bound_cmyr < pmin(m05_g, m05_e), .N],
-    s3_immune05 = s3[bound_cmyr < pmin(m05_t, m05_g, m05_e), .N])
-}))
+  sp_e = min(gws_e) < 0 & max(gws_e) > 0), by = Study_area]
+gws_screen <- merge(gws_screen, gws_expo[, .(Study_area, bound_cmyr)], by = "Study_area")
+gws_screen <- gws_screen[sp_t & sp_g & sp_e, .(s3 = .N, s3_low035 = sum(bound_cmyr < 0.35))]
 print(gws_screen)
 ```
 
@@ -2267,18 +1806,13 @@ per_recipe_trends[, .w := 1 / (data.table::uniqueN(filter) * 3), by = .fam]
   stats::approx(cumsum(w[o]) / sum(w), x[o], xout = p, rule = 2)$y
 }
 fam_agg <- per_recipe_trends[!is.na(trend_cm_yr), .(
-  med_u = stats::median(trend_cm_yr),
   med_w = .wq(trend_cm_yr, .w, 0.5),
-  iqr_w = .wq(trend_cm_yr, .w, 0.75) - .wq(trend_cm_yr, .w, 0.25),
-  min_w = pmin(sum(.w * (trend_cm_yr < 0)), sum(.w * (trend_cm_yr > 0))) /
-    sum(.w)), by = Study_area]
+  iqr_w = .wq(trend_cm_yr, .w, 0.75) - .wq(trend_cm_yr, .w, 0.25)), by = Study_area]
 bnd_fam <- detectability_boundary_fun(abs(fam_agg$med_w),
                                       fam_agg$iqr_w / abs(fam_agg$med_w))
 stopifnot(round(bnd_fam$est, 2) == 0.34, round(bnd_fam$lo, 2) == 0.28,
-          round(bnd_fam$hi, 2) == 0.41,
-          fam_agg[sign(med_w) != sign(med_u), .N] == 2L,
-          fam_agg[min_w >= 0.05, .N] == 48L)
-cat(sprintf("family-equal boundary %.2f [%.2f, %.2f]; median sign flips 2; >=5%% support 48\n",
+          round(bnd_fam$hi, 2) == 0.41)
+cat(sprintf("family-equal boundary %.2f [%.2f, %.2f]\n",
             bnd_fam$est, bnd_fam$lo, bnd_fam$hi))
 
 # Paradox share on the resolution-safe cohorts (>= 150k / >= 200k km2) --------
@@ -2290,6 +1824,93 @@ stopifnot(.spans[area_km2 >= 1.5e5, sum(spans)] == 11L,
           .spans[area_km2 >= 2.0e5, sum(spans)] == 8L,
           .spans[area_km2 >= 2.0e5, .N] == 11L)
 cat("paradox on resolution-safe cohorts: 11/15 (>=150k), 8/11 (>=200k)\n")
+```
+
+## Robustness variants of the sign paradox (SM Table S1)
+
+```{r tab-paradox-robustness, dependson=c("robustness-subset-a","robustness-lit-weights","robustness-gws","robustness-1deg-gain","gws-strata","common-months","revision-robustness"), cache.extra=c(file.mtime(here::here("datasets","output","robustness","trend_window_sensitivity.csv")), file.mtime(here::here("datasets","output","robustness","trend_estimator_global.csv.gz")))}
+
+# ROBUSTNESS SUMMARY TABLE ###################################################
+# One perturbation per row: paradox share + R = 1 boundary.
+.nq <- 73L
+.pc <- function(pct) sprintf("%d / %d (%.0f\\%%)", round(pct / 100 * .nq), .nq, pct)
+.ws  <- data.table::fread(here::here("datasets", "output", "robustness",
+                                     "trend_window_sensitivity.csv"))
+.ws1 <- .ws[tier == "Tier 1 (73)"]
+.go  <- .ws1[grepl("GRACE-only", window), spans_zero_pct]
+.gfo <- .ws1[grepl("GRACE-FO",   window), spans_zero_pct]
+.att <- gws_strata_tab[universe == "attested",
+  .(n_recipes = n_rec, spans_zero_pct = 100 * tws / 73, r1_est = bnd_t,
+    r1_lo = bnd_t_lo, r1_hi = bnd_t_hi)]
+.bndfmt <- function(est, lo, hi) sprintf("%.2f [%.2f, %.2f]", est, lo, hi)
+
+rob_tab <- data.table::data.table(
+  Variant = c("Headline (full factorial, OLS)",
+              "All null levels dropped",
+              "Literature-attested levels only",
+              "Literature-weighted ensemble",
+              "Filter families weighted equally",
+              "Groundwater-corrected (GLDAS)",
+              "Groundwater-corrected (ERA5-Land)",
+              "Groundwater-corrected, null levels dropped",
+              "Re-synthesised on a 1$^{\\circ}$ grid",
+              "Cell-level gain factors (TELLUS/CLM)",
+              sprintf("Common months only (%d of 272)", cm_n_months),
+              "GRACE-only window",
+              "GRACE-FO window"),
+  `Recipes / window` = c("1,920 / 2002--2025", "180 / 2002--2025",
+                         sprintf("%d / 2002--2025", .att$n_recipes),
+                         "1,920 weighted / 2002--2025",
+                         "1,920 weighted / 2002--2025",
+                         "1,920 / 2002--2025", "1,920 / 2002--2025",
+                         "180 / 2002--2025",
+                         "1,920 / 2002--2025", "1,920 / 2002--2025",
+                         "1,920 / 2002--2025",
+                         "1,920 / 2002--2017", "1,920 / 2018--2025"),
+  `Sign-paradoxical` = c(.pc(rob_full$pct_par), .pc(rob_subA$pct_par),
+                         .pc(.att$spans_zero_pct), .pc(lw_pct_par),
+                         .pc(rob_full$pct_par),
+                         .pc(rob_gws$pct_par), .pc(rob_gws_e5$pct_par),
+                         .pc(rob_gws_subA$pct_par),
+                         .pc(rob_d1$pct_par), .pc(rob_gn$pct_par),
+                         .pc(100 * cm_n_spans / .nq),
+                         .pc(.go), .pc(.gfo)),
+  `$R=1$ boundary (cm yr$^{-1}$)` = c(
+    .bndfmt(as.numeric(bnd_t1_loess$est), bnd_t1_loess$lo, bnd_t1_loess$hi),
+    .bndfmt(rob_subA$bnd, rob_subA$bnd_lo, rob_subA$bnd_hi),
+    .bndfmt(.att$r1_est, .att$r1_lo, .att$r1_hi),
+    .bndfmt(lw_bnd$est, lw_bnd$lo, lw_bnd$hi),
+    .bndfmt(bnd_fam$est, bnd_fam$lo, bnd_fam$hi),
+    .bndfmt(rob_gws$bnd, rob_gws$bnd_lo, rob_gws$bnd_hi),
+    .bndfmt(rob_gws_e5$bnd, rob_gws_e5$bnd_lo, rob_gws_e5$bnd_hi),
+    .bndfmt(rob_gws_subA$bnd, rob_gws_subA$bnd_lo, rob_gws_subA$bnd_hi),
+    .bndfmt(rob_d1$bnd, rob_d1$bnd_lo, rob_d1$bnd_hi),
+    .bndfmt(rob_gn$bnd, rob_gn$bnd_lo, rob_gn$bnd_hi),
+    .bndfmt(cm_bnd$est, cm_bnd$lo, cm_bnd$hi),
+    "--", "--"))
+
+# Estimator invariance cohort-wide: every aquifer-recipe series refitted with
+# Theil-Sen and with a seasonal least-squares model (code/estimator_global.py,
+# run on the banked monthly series).
+.estg <- data.table::fread(here::here("datasets", "output", "robustness",
+                                      "trend_estimator_global.csv.gz"))
+.estg[, agree := sign(ols) == sign(theilsen) & sign(ols) == sign(seasonal)]
+est_glob <- list(
+  n = nrow(.estg), agree = .estg[, mean(agree)],
+  n_ts  = .estg[sign(ols) != sign(theilsen), .N],
+  n_sea = .estg[sign(ols) != sign(seasonal), .N],
+  par = vapply(c("ols", "theilsen", "seasonal"), function(e)
+    .estg[, .(sp = min(get(e)) < 0 & max(get(e)) > 0), by = Study_area][, sum(sp)],
+    integer(1)))
+cat(sprintf("Estimator invariance, cohort-wide: %s series, %.1f%% agree on sign; paradox %d (OLS) / %d (Theil-Sen) / %d (seasonal)\n",
+    format(est_glob$n, big.mark = ","), 100 * est_glob$agree,
+    est_glob$par[["ols"]], est_glob$par[["theilsen"]],
+    est_glob$par[["seasonal"]]))
+
+knitr::kable(rob_tab, booktabs = TRUE, escape = FALSE, align = "llcc",
+  caption = paste0("Robustness of the sign paradox and the detectability ",
+    "boundary under perturbations of the recipe space (variant definitions ",
+    "in the SM)."))
 ```
 
 # The 276-aquifer cohort
@@ -2327,7 +1948,7 @@ cat(sprintf("Two-tier cohort loaded: %d aquifers (Tier 1 = %d, Tier 2 = %d)\n",
 
 # TWO-TIER COMPARISON STATISTICS ##############################################
 
-# Bootstrap Spearman helper -- seed and n_boot match the Section 2 gradient
+# Bootstrap Spearman helper -- seed and n_boot match the global-gradient-stats
 # chunk so the Tier-1 column reproduces the manuscript headline exactly.
 boot_rho_276 <- function(x, y, n_boot = 2000L, seed = 43L) {
   ok <- is.finite(x) & is.finite(y)
@@ -2372,18 +1993,6 @@ bfit_iqr <- .boot_b(size_check_276$recipe_iqr,      size_check_276$area_km2)
 bfit_fp  <- .boot_b(size_check_276$sd_footprint,    size_check_276$area_km2)
 bfit_nf  <- .boot_b(size_check_276$sd_nonfootprint, size_check_276$area_km2)
 b_iqr <- bfit_iqr$b; b_fp <- bfit_fp$b; b_nf <- bfit_nf$b
-iqr_t1 <- stats::median(size_check_276[tier == "tier1", recipe_iqr], na.rm = TRUE)
-iqr_t2 <- stats::median(size_check_276[tier == "tier2", recipe_iqr], na.rm = TRUE)
-mw_iqr <- suppressWarnings(stats::wilcox.test(
-  size_check_276[tier == "tier1", recipe_iqr],
-  size_check_276[tier == "tier2", recipe_iqr]))$p.value
-
-# (4) Variance decomposition -- mean per-aquifer main-effect fraction
-vd_main <- variance_decomp_276[term_type == "main"]
-vd_t1 <- vd_main[tier == "tier1", .(frac = mean(frac, na.rm = TRUE)), by = term]
-vd_ta <- vd_main[, .(frac = mean(frac, na.rm = TRUE)), by = term]
-data.table::setorder(vd_t1, -frac)
-data.table::setorder(vd_ta, -frac)
 
 cat("=== Two-tier comparison: Tier 1 (n=73) vs Tier 1+2 (n=276) ===\n")
 cat("\n(1) GRADIENT  Spearman rho(|GRACE trend|, dominance R)\n")
@@ -2405,18 +2014,12 @@ cat(sprintf("    footprint axes   : b = %+.3f  95%% CI [%+.3f, %+.3f]  (filter+t
             bfit_fp$b, bfit_fp$lo, bfit_fp$hi))
 cat(sprintf("    non-footprint SD : b = %+.3f  95%% CI [%+.3f, %+.3f]  (cannot leak by construction)\n",
             bfit_nf$b, bfit_nf$lo, bfit_nf$hi))
-cat(sprintf("    median recipe IQR: Tier 1 %.3f cm/yr, Tier 2 %.3f cm/yr;  Mann-Whitney p = %.3g\n",
-            iqr_t1, iqr_t2, mw_iqr))
-cat("\n(4) VARIANCE DECOMPOSITION  mean per-aquifer main-effect fraction\n")
-cat("    axis             Tier 1   Tier 1+2\n")
-for (trm in vd_t1$term)
-  cat(sprintf("    %-15s  %.3f    %.3f\n", trm,
-              vd_t1[term == trm, frac], vd_ta[term == trm, frac]))
-cat("\nThe Tier-1 column reproduces the Section 1-2 manuscript values;\n")
-cat("the Tier 1+2 column is the robustness layer.\n")
+
 ```
 
-```{r fig-tier2-size-check, dependson="load-tier-a-276", cache.extra=file.mtime(here::here("datasets","output","robustness","leakage_summary.csv")), fig.width=5.5, fig.height=2}
+\renewcommand{\thefigure}{S3}
+
+```{r fig-tier2-size-check, dependson="load-tier-a-276", cache.extra=file.mtime(here::here("datasets","output","robustness","leakage_summary.csv")), fig.width=5.5, fig.height=2, fig.cap=fig_cap[["fig-tier2-size-check"]]}
 
 # FIG T1: RECIPE VARIANCE VS AQUIFER SIZE -- THE LEAKAGE TEST #################
 
@@ -2500,8 +2103,7 @@ stopifnot(nrow(lmw73) == 73L)
 # Exterior ring per recipe (tier_a_leakage_ring.py): the mean per-cell slope
 # over the one-cell ring and over the original cells for every (centre,
 # aquifer, recipe). The contrast is summarised across the pooled 1,920
-# recipes per aquifer. (The earlier cell-count identity on the buffered and
-# original MEDIANS does not hold across recipes and is no longer used.)
+# recipes per aquifer.
 lrg <- data.table::fread(cmd = paste("gunzip -c", shQuote(here::here(
   "datasets", "output", "robustness", "leakage_ring_per_recipe.csv.gz"))))
 lrg73 <- lrg[Study_area %chin% unique(per_recipe_trends$Study_area) &
@@ -2516,27 +2118,14 @@ ring_aq <- lrg73[, .(n_recipes = .N, n_cells_ring = n_cells_ring[1L],
 stopifnot(nrow(ring_aq) == 73L, all(ring_aq$n_recipes == 1920L))
 lmw73 <- merge(lmw73, ring_aq, by = "Study_area")
 ring_med_abs   <- stats::median(abs(lmw73$ring_contrast))
-ring_med_iqr   <- stats::median(lmw73$ring_iqr)
-ring_sign_diff <- lmw73[sign(ring_trend) != sign(median_trend_original), .N]
 ring_same_90   <- lmw73[frac_ring_same_sign >= 0.9, .N]
 lmw73[, med_shift_int := median_trend_eroded - median_trend_original]
 lmw73[, sign_change_int := is.finite(median_trend_eroded) &
         sign(median_trend_eroded) != sign(median_trend_original)]
 
-.exemplars <- c("Jiangsu Coastal Plain (Huaihe River Basin)",
-                "Southern Riverine Plains (Murray Basin)",
-                "Eastside Lower Indus Valley (Indus Basin)",
-                "Eastside Middle Indus Plain (Indus Basin)",
-                "Trans Gangetic Plain (Indo-Gangetic Plain)",
-                "Lower Liaohe River Plain (Liaohe River Basin)")
-
 cat("=== Leakage of the median: exterior-ring diagnostic (73 aquifers) ===\n")
 cat(sprintf("  median |ring contrast| (per-recipe medians): %.3f cm/yr\n",
             ring_med_abs))
-cat(sprintf("  median across-recipe IQR of the contrast   : %.3f cm/yr\n",
-            ring_med_iqr))
-cat(sprintf("  ring median sign != interior median sign   : %d of 73\n",
-            ring_sign_diff))
 cat(sprintf("  aquifers with ring sign == interior sign in >= 90%% of recipes: %d of 73\n",
             ring_same_90))
 cat(sprintf("  median |interior shift| (eroded)  : %.3f cm/yr\n",
@@ -2546,24 +2135,10 @@ cat(sprintf("  verdict changes eroded vs original: %d of 73\n",
 if (any(lmw73$sign_change_int, na.rm = TRUE))
   cat("    ", paste(lmw73[sign_change_int == TRUE, Study_area],
                     collapse = "; "), "\n")
-cat("\n  top-8 paradoxical aquifers by |ring contrast|:\n")
-print(lmw73[spans_zero_original == TRUE][
-  order(-abs(ring_contrast))][1:8, .(
-    Study_area = substr(Study_area, 1, 48),
-    t_int = round(median_trend_original, 2),
-    t_ring = round(ring_trend, 2),
-    contrast = round(ring_contrast, 2))])
-cat("\n  named coastal / glacier-adjacent exemplars:\n")
-print(lmw73[Study_area %in% .exemplars, .(
-  Study_area = substr(Study_area, 1, 48),
-  t_int = round(median_trend_original, 2),
-  t_ring = round(ring_trend, 2),
-  contrast = round(ring_contrast, 2),
-  rank = rank(-abs(lmw73$ring_contrast))[match(Study_area,
-                                               lmw73$Study_area)])])
+
 ```
 
-```{r fig-tier2-gradient, dependson=c("load-tier-a-276","tier2-stats","boundary-ci","sa-boundary-ci"), fig.width=5.4, fig.height=3.7}
+```{r fig-tier2-gradient, dependson=c("load-tier-a-276","tier2-stats","boundary-ci","sa-boundary-ci")}
 
 # FIG T2: DETECTABILITY GRADIENT ACROSS THE TWO-TIER COHORT ###################
 
@@ -2696,48 +2271,9 @@ plot_gradient_t2 <- ggplot(gdt, aes(abs_GRACE_trend, dominance_R)) +
        y = expression(paste("R = IQR / |median|"))) +
   theme_AP() +
   theme(legend.position = "right")
-
-plot_gradient_t2
 ```
 
-```{r fig-tier2-sign-paradox, dependson=c("load-tier-a-276","tier2-stats"), fig.width=5.5, fig.height=1.8}
-
-# FIG T3: THE SIGN PARADOX ACROSS THE TWO-TIER COHORT #########################
-
-sp276 <- data.table::copy(sign_paradox_276)
-
-pT3a <- ggplot(sp276, aes(sign_agree, fill = tier_lab)) +
-  geom_histogram(binwidth = 0.025, boundary = 0.5,
-                 position = "identity", alpha = 0.6, colour = NA) +
-  geom_vline(xintercept = 1, linetype = "dotted", linewidth = 0.3,
-             colour = "grey45") +
-  scale_fill_manual(values = unname(tier_cols_t2), name = NULL) +
-  labs(x = "recipe sign-agreement (majority-sign vote share)",
-       y = "number of aquifers") +
-  theme_AP() +
-  theme(legend.position = c(0.22, 0.78))
-
-para_bars <- data.table::data.table(
-  grp = factor(c("Tier 1", "Tier 2", "Tier 1+2"),
-               levels = c("Tier 1", "Tier 2", "Tier 1+2")),
-  frac = c(frac_para_t1, frac_para_t2, frac_para_ta),
-  n = c(n_para_t1, n_para_t2, n_para_ta),
-  tot = c(nrow(sp_t1), nrow(sp_t2), nrow(sign_paradox_276)))
-pT3b <- ggplot(para_bars, aes(grp, frac, fill = grp)) +
-  geom_col(width = 0.62) +
-  geom_text(aes(label = sprintf("%d / %d", n, tot)),
-            vjust = -0.4, size = 2.2) +
-  scale_fill_manual(values = c("Tier 1" = "#3a78c2", "Tier 2" = "#d98d30",
-                               "Tier 1+2" = "#6b6b6b"), guide = "none") +
-  scale_y_continuous(labels = scales::percent_format(accuracy = 1),
-                     expand = expansion(mult = c(0, 0.14))) +
-  labs(x = NULL, y = "aquifers spanning both signs") +
-  theme_AP()
-
-cowplot::plot_grid(pT3a, pT3b, nrow = 1, rel_widths = c(0.6, 0.4))
-```
-
-```{r fig-tier2-map, dependson="load-tier-a-276", fig.width=6.6, fig.height=3.8}
+```{r fig-tier2-map, dependson="load-tier-a-276"}
 
 # FIG T4: GLOBAL MAP OF THE TWO-TIER COHORT ###################################
 
@@ -2816,11 +2352,11 @@ p_aquifer_map_t2 <- ggplot() +
         legend.key.size = unit(0.34, "cm"),
         legend.text = element_text(size = 6),
         legend.title = element_text(size = 7))
-
-p_aquifer_map_t2
 ```
 
-```{r merge_global_t2, dependson=c("fig-tier2-map", "fig-tier2-gradient"), fig.width=5.5, fig.height=5}
+\renewcommand{\thefigure}{S4}
+
+```{r merge_global_t2, dependson=c("fig-tier2-map", "fig-tier2-gradient"), fig.width=5.5, fig.height=5, fig.cap=fig_cap[["merge_global_t2"]]}
 
 # Stacked a/b composite matching the cohort detectability figure
 # (full_first_figure2 panels a/b).
@@ -2835,7 +2371,9 @@ cowplot::plot_grid(p_map_t2_compact, p_grad_t2_compact, ncol = 1,
 
 ```
 
-```{r fig-tier2-sign-flip, dependson="load-tier-a-276", cache.extra=file.mtime(here::here("datasets","output",.tier_a_276_subdir,"jasechko_per_recipe_trends.csv.gz")), dev="png", dpi=300, fig.width=5.6, fig.height=6.7}
+\renewcommand{\thefigure}{S2}
+
+```{r fig-tier2-sign-flip, dependson="load-tier-a-276", cache.extra=file.mtime(here::here("datasets","output",.tier_a_276_subdir,"jasechko_per_recipe_trends.csv.gz")), dev="png", dpi=300, fig.width=5.6, fig.height=6.7, fig.cap=fig_cap[["fig-tier2-sign-flip"]]}
 
 # FIG T5: PER-AQUIFER SIGN-FLIP CENSUS, TWO-TIER COHORT #######################
 
@@ -2885,28 +2423,6 @@ p_sign_flip_t2
 # Origin of the disagreement
 
 Variance decomposition, one-axis-at-a-time reversals and the mascon comparison.
-
-```{r mechanism-axis-summary, dependson="load-tier-a"}
-
-# PER-AXIS MARGINAL SKILL #####################################################
-
-# For each preprocessing axis, mean aquifer-trend skill (skill = -rho_raw,
-# higher = better) and IQR across all recipes at every level.
-axis_cols <- c("centre", "truncation", "filter", "gia_model",
-                "c20_treatment", "c30_treatment", "geocenter")
-
-cat("\n=== Per-axis marginal aquifer-trend skill (-Spearman rho vs Jasechko) ===\n")
-for (ax in axis_cols) {
-  tab <- per_recipe_skill[, .(
-    mean_skill = mean(skill_score, na.rm = TRUE),
-    iqr_skill = stats::IQR(skill_score, na.rm = TRUE),
-    n = .N),
-    by = ax]
-  data.table::setorder(tab, -mean_skill)
-  cat(sprintf("\n-- axis: %s --\n", ax))
-  print(tab)
-}
-```
 
 ```{r aquifer-decomp, dependson="load-tier-a"}
 
@@ -2973,7 +2489,9 @@ cat("\n=== Block sign-flip rate per axis ===\n")
 print(block_tab_73)
 ```
 
-```{r fig-disagreement, dependson=c("prelim","load-tier-a","aquifer-decomp"), cache.extra=file.mtime(here::here("datasets","output","robustness","mascon_vs_recipe_ensemble.csv")), fig.width=5.5, fig.height=1.5}
+\renewcommand{\thefigure}{S5}
+
+```{r fig-disagreement, dependson=c("prelim","load-tier-a","aquifer-decomp"), cache.extra=file.mtime(here::here("datasets","output","robustness","mascon_vs_recipe_ensemble.csv")), fig.width=5.5, fig.height=1.5, fig.cap=fig_cap[["fig-disagreement"]]}
 
 # COMPOSITE: WHERE THE DISAGREEMENT COMES FROM (73-aquifer Tier-1 cohort) ######
 # Panels (a) and (b) read the objects the assertion block pins, so the figure
@@ -3070,57 +2588,6 @@ ab <- cowplot::plot_grid(p_var, p_flip, ncol = 2,
                          label_size = 11)
 cowplot::plot_grid(ab, p_masc, ncol = 2, rel_widths = c(0.52, 0.48),
                    labels = c("", "c"), label_size = 11)
-```
-
-```{r mascon-stats, dependson="load-tier-a"}
-
-# MASCON COMPARATOR HEADLINE STATS ############################################
-
-# Per-mascon W1 alignment against wells, alongside SHM ensemble distribution.
-cat("\n=== Per-mascon W1 Pearson r (W1 = annual, 16,053 wells, sign-flipped) ===\n")
-print(mascon_well_skill[, .(product = paste0(product, "-M"),
-                              mean_r = round(mean_r, 3),
-                              median_r = round(median_r, 3),
-                              n_wells_valid)])
-
-# Where do the mascons sit in the SHM W1 distribution?
-shm_q <- stats::ecdf(well_skill$recipe_median_r)
-mascon_well_skill[, shm_quantile := round(shm_q(median_r) * 100, 1)]
-cat("\nSHM W1 quantile of each mascon (e.g. 75 = better than 75% of SHM recipes):\n")
-print(mascon_well_skill[, .(product = paste0(product, "-M"),
-                              median_r = round(median_r, 3),
-                              shm_quantile)])
-
-# Mascon-internal gradient: do mascons inherit the SHM detectability gradient?
-gd_m <- mascon_aquifer_metrics[is.finite(dominance_R_mascon) &
-                                  is.finite(aquifer_median_trend_cmyr)]
-gd_m[, mascon_abs := abs(aquifer_median_trend_cmyr)]
-rho_mascon_grad <- stats::cor(gd_m$mascon_abs,
-                                gd_m$dominance_R_mascon,
-                                method = "spearman")
-cat(sprintf(
-  "\nMascon-internal gradient Spearman rho(|trend|, R_mascon) = %+.3f (n=%d)\n",
-  rho_mascon_grad, nrow(gd_m)))
-cat(sprintf("Compare to SHM-internal gradient rho = %+.3f\n", rho_obs))
-
-# Cross-modality: do mascons and SHM agree on aquifer trend ranking?
-xmod <- merge(
-  gradient_data[, .(Study_area, shm_abs = abs_GRACE_trend)],
-  mascon_aquifer_metrics[, .(Study_area,
-                               mascon_abs = abs(aquifer_median_trend_cmyr))],
-  by = "Study_area")
-xmod <- xmod[is.finite(shm_abs) & shm_abs > 0 &
-               is.finite(mascon_abs) & mascon_abs > 0]
-rho_xmod <- stats::cor(xmod$shm_abs, xmod$mascon_abs, method = "spearman")
-cat(sprintf(
-  "Cross-modality Spearman rho(SHM |trend|, mascon |trend|) = %+.3f (n=%d)\n",
-  rho_xmod, nrow(xmod)))
-
-# How many aquifers does the 3-mascon cohort itself disagree on?
-cat(sprintf(
-  "\nAquifers where the 3 mascons themselves spread R > 1: %.1f%% (%d of %d)\n",
-  mean(gd_m$dominance_R_mascon > 1) * 100,
-  sum(gd_m$dominance_R_mascon > 1), nrow(gd_m)))
 ```
 
 # Bibliometric arm
@@ -3479,93 +2946,13 @@ print(sign_flip_per_paper[!is.na(worst_risk), .(
   frac_above_25pct = round(mean(worst_risk >= 0.25), 2)),
   keyby = region_label])
 
-cat("\n=== Top-12 most-cited in-cohort papers, window-matched sign-flip risk ===\n")
-data.table::setorder(sign_flip_per_paper, -citations)
-print(sign_flip_per_paper[1:12, .(region_label, first_author, year,
-                                     citations, data_window, n_matched,
-                                     claim_sign,
-                                     risk = round(worst_risk, 3),
-                                     minority = round(worst_minority, 3))])
-
-# Citation-weighted mean sign-flip risk per region (directional claims).
-cw_risk <- sign_flip_per_paper[citations > 0 & !is.na(worst_risk), .(
-  cit_weighted_risk = round(sum(worst_risk * citations) / sum(citations), 3),
-  n_papers = .N), keyby = region_label]
-cat("\n=== Citation-weighted mean sign-flip risk per region ===\n")
-print(cw_risk)
-
-# Corpus scalars surfaced for inline references.
-pct_own_proc  <- round(100 * bib_all[paper_category == "own-SHM",
-                                       data.table::uniqueN(oa_id)] / n_bib_unique)
-pct_inherited <- round(100 * bib_all[paper_category %chin%
-                          c("mascon", "downstream-use"),
-                          data.table::uniqueN(oa_id)] / n_bib_unique)
-cwr <- function(r) sprintf("%.2f", cw_risk[.(r), cit_weighted_risk])
-```
-
-```{r charitable-matching, dependson="literature-stats"}
-
-# CHARITABLE RE-MATCHING -- UNSTATED CORRECTION = CORRECTION APPLIED ##########
-# Per paper, an axis is "free" iff its matched recipe set spans more than
-# one level of that axis (a stated value pins the axis, so a free axis is an
-# unstated one).
-
-.cm <- merge(matches, recipe_grid, by = "recipe_idx")
-.free <- .cm[, .(
-  c20_free = data.table::uniqueN(c20_treatment) > 1L,
-  c30_free = data.table::uniqueN(c30_treatment) > 1L,
-  geo_free = data.table::uniqueN(geocenter) > 1L,
-  gia_free = any(gia_model == "none") & any(gia_model != "none")),
-  by = paper_id]
-.cm <- merge(.cm, .free, by = "paper_id")
-matches_char <- .cm[(!c20_free | c20_treatment == "replaced") &
-                      (!c30_free | c30_treatment == "replaced") &
-                      (!geo_free | geocenter == "GravIS") &
-                      (!gia_free | gia_model != "none")]
-matches_char[, n_matched := .N, by = paper_id]
-
-cat("=== Charitable re-matching: unstated correction axes -> corrected ===\n")
-cat(sprintf("  papers re-matched                  : %d\n",
-            data.table::uniqueN(matches_char$paper_id)))
-cat(sprintf("  median compatible recipes per paper: %d -> %d\n",
-            as.integer(stats::median(unique(matches,
-              by = "paper_id")$n_matched)),
-            as.integer(stats::median(unique(matches_char,
-              by = "paper_id")$n_matched))))
-
-sign_flip_char <- own_footprint_flip_fun(matches_char, fp_by_region,
-                                         trends_by_win)
-sf_char_pp <- sign_flip_char[, .(
-  worst_risk = if (all(is.na(sign_flip_risk))) NA_real_ else
-    max(sign_flip_risk, na.rm = TRUE)),
-  by = .(paper_id, region_label)]
-
-.risk_cmp <- merge(
-  sign_flip_per_paper[, .(paper_id, region_label, risk_orig = worst_risk)],
-  sf_char_pp[, .(paper_id, region_label, risk_char = worst_risk)],
-  by = c("paper_id", "region_label"))[!is.na(risk_orig) & !is.na(risk_char)]
-cat(sprintf("\n  median worst-case sign-flip risk   : %.3f -> %.3f (charitable)\n",
-            stats::median(.risk_cmp$risk_orig),
-            stats::median(.risk_cmp$risk_char)))
-cat(sprintf("  papers with risk >= 0.25           : %d -> %d (of %d)\n",
-            sum(.risk_cmp$risk_orig >= 0.25),
-            sum(.risk_cmp$risk_char >= 0.25), nrow(.risk_cmp)))
-cat("\n  median worst-case risk by region (original -> charitable):\n")
-print(.risk_cmp[, .(orig = round(stats::median(risk_orig), 3),
-                    char = round(stats::median(risk_char), 3),
-                    n = .N), keyby = region_label])
-
-cat(sprintf("  footprints spanning both signs     : %d -> %d\n",
-            sum(sign_flip_all$spans_zero, na.rm = TRUE),
-            sum(sign_flip_char$spans_zero, na.rm = TRUE)))
 ```
 
 ```{r claims-gws, dependson="literature-stats", cache.extra=file.mtime(here::here("datasets","output","tier_a","gws_aux_window_trends_gldas.csv"))}
 
-# CLAIM SCORING IN GROUNDWATER SPACE #########################################
-# The risk statistic compares a groundwater claim against total-storage
-# ensembles. This chunk repeats it after subtracting the GLDAS auxiliary on
-# each paper's own window and months, so that both sides are groundwater.
+# CLAIM ENSEMBLES IN GROUNDWATER SPACE #######################################
+# Per-window recipe trends after subtracting the GLDAS auxiliary on each paper's own
+# window and months; published-findings-audit scores the groundwater check on them.
 
 aux_win <- data.table::fread(here::here("datasets", "output", "tier_a",
                                         "gws_aux_window_trends_gldas.csv"))
@@ -3583,24 +2970,6 @@ trends_by_win_gws <- stats::setNames(lapply(names(trends_by_win),
 stopifnot(all(sapply(names(trends_by_win), function(w)
   nrow(trends_by_win_gws[[w]]) == nrow(trends_by_win[[w]]))))
 
-sign_flip_gws <- own_footprint_flip_fun(matches, fp_by_region,
-                                        trends_by_win_gws)
-sign_flip_gws <- merge(sign_flip_gws, bib_in[, .(paper_id, method_supported)],
-                       by = "paper_id", all.x = TRUE)
-gws_matched <- sign_flip_gws[method_supported == TRUE & !is.na(sign_flip_risk)]
-gws_n <- nrow(gws_matched)
-gws_max <- max(gws_matched$sign_flip_risk)
-gws_n25 <- sum(gws_matched$sign_flip_risk >= 0.25)
-gws_spans <- sum(sign_flip_gws[method_supported == TRUE]$spans_zero, na.rm = TRUE)
-
-cat("=== Claim scoring in groundwater space (GLDAS auxiliary) ===\n")
-cat(sprintf(paste0("  %d matched claims; median risk %.3f, largest %.3f, ",
-                   "%d at or above 0.25; %d footprints span both signs\n"),
-            gws_n, stats::median(gws_matched$sign_flip_risk), gws_max,
-            gws_n25, gws_spans))
-print(gws_matched[, .(n = .N, median = round(stats::median(sign_flip_risk), 3),
-                      max = round(max(sign_flip_risk), 3)),
-                  keyby = region_label])
 ```
 
 ```{r policy-uptake-stats, dependson="literature-stats"}
@@ -3683,76 +3052,11 @@ print(pcx[recommendation_linked == "yes",
               number = substr(number_quote, 1, 32))])
 ```
 
-```{r policy-triangulation-direct, dependson="policy-context-stats", cache.extra=file.mtime(here::here("datasets","bibliometric","policy_triangulation_direct.csv"))}
+\renewcommand{\thefigure}{S6}
 
-# DIRECT POLICY TRIANGULATION (beyond Altmetric) ############################
-# Verbatim, page-referenced GRACE-derived claims in the four canonical IGO
-# flagship report families.
+```{r fig-policy-uptake, dependson="policy-uptake-stats", fig.width=6.6, fig.height=2.8, fig.cap=fig_cap[["fig-policy-uptake"]]}
 
-tri <- data.table::fread(here::here("datasets", "bibliometric",
-                                    "policy_triangulation_direct.csv"))
-n_tri        <- nrow(tri)
-n_fam_tri    <- length(unique(tri$report_short))
-n_corpus_tri <- sum(!grepl("n\\.c\\.|non-corpus", tri$paper_short))
-n_unc_tri    <- sum(tri$context_class == "uncertainty")
-n_new_tri    <- sum(tri$altmetric_link == "no")
-
-cat("=== Direct policy triangulation (beyond Altmetric) ===\n")
-cat(sprintf("Flagship report families directly retrieved: %d\n", n_fam_tri))
-cat(sprintf("Verbatim GRACE-derived passages:             %d\n", n_tri))
-cat(sprintf("  pinned to a corpus paper:                  %d\n", n_corpus_tri))
-cat(sprintf("  reproducing a GRACE/methods uncertainty:   %d\n", n_unc_tri))
-cat(sprintf("  link Altmetric missed entirely:            %d\n", n_new_tri))
-
-knitr::kable(
-  tri[, .(report_short, year, paper_short, fig_short, context_class, altmetric_link)],
-  booktabs = TRUE,
-  caption = paste0("GRACE-derived groundwater claims retrieved directly from ",
-    "flagship intergovernmental reports (full quotes and pages in ",
-    "\\texttt{policy\\_triangulation\\_direct.csv})."),
-  col.names = c("flagship report", "yr", "corpus paper", "GRACE figure",
-                "context", "Altmetric"))
-```
-
-```{r fig-paper-6-literature, dependson=c("load-tier-a","literature-stats"), fig.width=4.5, fig.height=1.6}
-
-# FIG S6: THE BIBLIOMETRIC CORPUS BY REGION AND PAPER CATEGORY ##################
-
-# Paper category by region ---------------------------------------------------
-
-# Five LLM-assigned GRACE-role categories plus the no-text residual.
-cat_levels <- c("own-SHM", "mascon", "downstream-use", "review",
-                "non-GRACE", "extraction-error")
-cat_cols <- c("own-SHM" = "#3a78c2", "mascon" = "#e08214",
-              "downstream-use" = "#9aa0a6", "review" = "#c6c9cd",
-              "non-GRACE" = "#6b6f73", "extraction-error" = "#e8e8e8")
-
-bib_cat <- bib_all[, .N, by = .(region_label, paper_category)]
-data.table::setnames(bib_cat, "N", "n_papers")
-bib_cat[, paper_category := factor(paper_category, levels = rev(cat_levels))]
-reg_order <- bib_cat[, .(tot = sum(n_papers)), by = region_label][
-  order(tot), region_label]
-bib_cat[, region_label := factor(region_label, levels = reg_order)]
-
-p_a_lit <- ggplot(bib_cat, aes(x = n_papers, y = region_label,
-                                 fill = paper_category)) +
-  geom_col(width = 0.74, colour = "grey30", linewidth = 0.12) +
-  scale_fill_manual("paper category", values = cat_cols,
-                      breaks = cat_levels) +
-  scale_x_continuous(expand = expansion(mult = c(0, 0.04))) +
-  labs(x = "number of papers", y = NULL) +
-  theme_AP() +
-  theme(legend.position = c(0.8, 0.45),
-        legend.key.size = unit(0.32, "cm"))
-
-# Single panel: the old panels (b) and (c) are dropped; the height is the
-# 0.4 share of the former 4-inch composite, so the panel keeps its size.
-p_a_lit
-```
-
-```{r fig-policy-uptake, dependson="policy-uptake-stats", fig.width=6.6, fig.height=2.8}
-
-# FIG S7: POLICY UPTAKE (FULL CORPUS) ########################################
+# SM FIG. S6: POLICY UPTAKE (FULL CORPUS) #####################################
 
 rdisp <- c(igp = "Indo-Gangetic Plain", central_valley = "Central Valley",
            arabian = "Arabian", high_plains = "High Plains",
@@ -3858,7 +3162,9 @@ cat(sprintf("Published claim (Leblanc 2009): %s -> %s\n",
             we_leb$depletion_claim, we_leb$claim_sign))
 ```
 
-```{r fig-consequences, dependson=c("literature-stats","prelim","worked-example-murray"), cache.extra=c(file.mtime(here::here("datasets","bibliometric","policy_fullcorpus_by_region.csv")), file.mtime(here::here("datasets","bibliometric","policy_context_final_classification.csv")), file.mtime(here::here("datasets","bibliometric","paper_study_windows.csv"))), fig.width=4, fig.height=1.75}
+\renewcommand{\thefigure}{S9}
+
+```{r fig-consequences, dependson=c("literature-stats","prelim","worked-example-murray"), cache.extra=c(file.mtime(here::here("datasets","bibliometric","policy_fullcorpus_by_region.csv")), file.mtime(here::here("datasets","bibliometric","policy_context_final_classification.csv")), file.mtime(here::here("datasets","bibliometric","paper_study_windows.csv"))), fig.width=4, fig.height=1.75, fig.cap=fig_cap[["fig-consequences"]]}
 
 # FIG: CONSEQUENCES FOR THE LITERATURE AND POLICY (composite) #################
 
@@ -3949,15 +3255,120 @@ cowplot::plot_grid(
   label_x = c(0, 0), hjust = c(-0.2, -0.2))
 ```
 
-# Decision matrix
+## Audit of published findings
 
-```{r aquifer-regimes, dependson=c("load-tier-a","sign-paradox-stats","boundary-ci","literature-stats")}
+Each directional published claim with a cohort footprint, under its disclosed method, across the full ensemble on its own window, in groundwater storage and over the full record.
 
-# AQUIFER DECISION MATRIX -- FOUR REGIMES ######################################
-# Per-aquifer policy verdict.
+```{r published-findings-audit, dependson=c("literature-stats","claims-gws"), cache.extra=file.mtime(here::here("datasets","output",.tier_a_276_subdir,"jasechko_per_recipe_trends.csv.gz"))}
 
-boundary  <- bnd_t1_loess$est
-R_thresh  <- 1.0
+# PUBLISHED FINDINGS AUDIT #####################################################
+
+# Directional claims with a cohort footprint -------------------------------------
+
+au <- bib_in[claim_sign %chin% c("depleting", "recovering") & !is.na(fp_key),
+             .(paper_id, first_author, year, citations, region_label, claim_sign,
+               fp_key, data_window, method_supported)]
+au_out <- bib_in[claim_sign %chin% c("depleting", "recovering") & is.na(fp_key),
+                 .(paper_id, first_author, year, region_label, claim_sign)]
+au[, s_claim := fifelse(claim_sign == "depleting", -1, 1)]
+au[, n_polygons := fp_members[, .N, by = fp_key][au, on = "fp_key", N]]
+
+# Share of recipes returning the claimed sign on the paper's footprint ----------
+
+au_share <- function(tbw, win, fp, s) {
+  tr <- tbw[[win]][Study_area == fp & is.finite(trend), trend]
+  c(n = length(tr), share = mean(sign(tr) == s))
+}
+
+# (1) Under the paper's disclosed method: the compatible recipes ----------------
+
+au <- merge(au, sign_flip_all[, .(paper_id, n_matched, sign_flip_risk)],
+            by = "paper_id", all.x = TRUE)
+au[method_supported == FALSE, n_matched := NA_integer_]
+au[, disclosed_share := fifelse(method_supported, 1 - sign_flip_risk, NA_real_)]
+
+# (2) Across the full 1,920-recipe ensemble, same footprint and window ----------
+
+au[, c("full_n", "full_share") := as.list(au_share(trends_by_win, data_window, fp_key,
+                                                   s_claim)), by = paper_id]
+au[, c("gws_n", "gws_share") := as.list(au_share(trends_by_win_gws, data_window, fp_key,
+                                                 s_claim)), by = paper_id]
+
+# (3) Applicability to the full record (2002-2025), same footprint ---------------
+
+au_full <- data.table::fread(cmd = paste("gunzip -c", shQuote(here::here(
+  "datasets", "output", .tier_a_276_subdir, "jasechko_per_recipe_trends.csv.gz"))))
+au_full <- merge(au_full[is.finite(trend_cm_yr)], merge(fp_members, cell_w, by = "Study_area"),
+                 by = "Study_area", allow.cartesian = TRUE)
+au_full <- au_full[, .(trend = sum(n_cells * trend_cm_yr) / sum(n_cells)),
+                   by = .(fp_key, centre, recipe_idx_per_centre)]
+au_rec <- au_full[, .(record_n = .N, share_pos = mean(trend > 0), share_neg = mean(trend < 0)),
+                  by = fp_key]
+au <- merge(au, au_rec, by = "fp_key", all.x = TRUE)
+au[, record_share := fifelse(s_claim < 0, share_neg, share_pos)]
+stopifnot(au[, all(full_n == 1920 & gws_n == 1920 & record_n == 1920)])
+
+# Robustness outcome (threshold 0.95, the consensus rule of the paper) -----------
+
+au[, scope := fifelse(method_supported, "disclosed method representable",
+                      "disclosed method not representable")]
+au[, outcome := fcase(
+  full_share >= 0.95 & gws_share >= 0.95, "robust across the full ensemble",
+  full_share >= 0.95, "robust in total storage, conditional in groundwater",
+  method_supported & disclosed_share >= 0.95, "robust under the disclosed method only",
+  default = "conditional")]
+au[, period := fcase(record_share >= 0.95, "holds over 2002-2025",
+                     record_share < 0.5, "majority opposite over 2002-2025",
+                     default = "not settled over 2002-2025")]
+setorder(au, -method_supported, region_label, year)
+au[, label := sprintf("%s %d", gsub("[^A-Za-z-]", "", iconv(sub(".* ", "", first_author),
+                                                            from = "UTF-8",
+                                                            to = "ASCII//TRANSLIT")),
+                      year)]
+data.table::fwrite(au[, .(paper_id, first_author, year, citations, region = region_label,
+                          claim = claim_sign, footprint = fp_key, n_polygons,
+                          window = data_window, scope, n_matched, disclosed_share,
+                          full_share, gws_share, record_share, outcome, period)],
+                   here::here("datasets", "output", "robustness",
+                              "published_findings_audit.csv"))
+print(au[, .(label, region = region_label, claim = claim_sign, window = data_window,
+             n_matched, disclosed = round(disclosed_share, 3), full = round(full_share, 3),
+             gws = round(gws_share, 3), record = round(record_share, 3), outcome, period)])
+au_tab <- au[, .N, by = .(scope, outcome)]
+print(au_tab)
+print(au[, .N, by = .(scope, period)])
+cat("Directional claims outside the cohort (not audited):\n")
+print(au_out)
+
+# Numbers reported -------------------------------------------------------------------
+
+au_n <- function(sc, oc) au_tab[scope == sc & outcome == oc, sum(N)]
+.rep <- "disclosed method representable"; .nrep <- "disclosed method not representable"
+stopifnot(nrow(au) == 32L, au[, sum(method_supported)] == 12L, nrow(au_out) == 4L,
+          au[method_supported == TRUE, all(claim_sign == "depleting")],
+          au[method_supported == TRUE, sum(disclosed_share == 1)] == 11L,
+          sprintf("%.3f", au[method_supported == TRUE, min(disclosed_share)]) == "0.997",
+          au_n(.rep, "robust across the full ensemble") == 9L,
+          au_n(.rep, "robust in total storage, conditional in groundwater") == 1L,
+          au_n(.rep, "robust under the disclosed method only") == 2L,
+          au_n(.nrep, "robust across the full ensemble") == 16L,
+          au_n(.nrep, "robust in total storage, conditional in groundwater") == 1L,
+          au_n(.nrep, "conditional") == 3L,
+          au[outcome == "conditional", all(region_label == "Indus")],
+          sprintf("%.2f", au[outcome == "conditional", range(full_share)]) == c("0.72", "0.83"),
+          au[region_label == "Murray", .N] == 5L,
+          au[region_label == "Murray", all(full_share == 1 & period ==
+                                                "majority opposite over 2002-2025")],
+          sprintf("%.2f", au[region_label == "Murray", range(record_share)]) == c("0.24", "0.26"))
+```
+
+# Sign-paradoxical aquifers without GRACE studies
+
+Aquifers whose recipes disagree on the sign and that no GRACE groundwater paper of the corpus studies (MS Fig. 6: one in three aquifers).
+
+```{r aquifer-regimes, dependson=c("load-tier-a","sign-paradox-stats","literature-stats")}
+
+# SIGN-PARADOXICAL AQUIFERS WITHOUT GRACE STUDIES ##############################
 
 # Per-aquifer assembly
 aq_reg <- merge(
@@ -3982,8 +3393,8 @@ aq_reg <- merge(aq_reg,
                 by = "Study_area", all.x = TRUE)
 aq_reg[is.na(n_lit_papers), n_lit_papers := 0L]
 
-# Dedicated-paper evidence (datasets/bibliometric/option_b/) moves eight
-# umbrellas from regime D to regime B.
+# Dedicated-paper evidence (datasets/bibliometric/option_b/) credits eight
+# umbrellas with at least one GRACE study.
 .opt_b_path <- here::here("datasets", "bibliometric", "option_b",
                            "d_regime_reclassification.csv")
 .opt_b_drg  <- here::here("datasets", "bibliometric", "option_b",
@@ -4015,237 +3426,18 @@ if (file.exists(.opt_b_path) && file.exists(.opt_b_drg)) {
   aq_reg[, n_ob_dedicated := 0L]
 }
 
-# Regime assignment.
-aq_reg[, regime := data.table::fcase(
-  !spans_zero & dominance_R <  R_thresh, "A: policy-grade",
-  !spans_zero & dominance_R >= R_thresh, "C: magnitude unresolved",
-  spans_zero  & n_lit_papers == 0L,      "D: latent hazard",
-  spans_zero  & n_lit_papers >  0L,      "B: cannot adjudicate sign")]
+# Sign-paradoxical aquifers with no GRACE groundwater paper ---------------------
 
-# Surface counts as variables (referenced inline below).
-n_A <- sum(aq_reg$regime == "A: policy-grade")
-n_B <- sum(aq_reg$regime == "B: cannot adjudicate sign")
-n_C <- sum(aq_reg$regime == "C: magnitude unresolved")
-n_D <- sum(aq_reg$regime == "D: latent hazard")
-N_tier1 <- nrow(aq_reg)
-stopifnot(n_A + n_B + n_C + n_D == N_tier1)
-
-# Summary table
-regime_summary <- aq_reg[, .(
-  n_aquifers     = .N,
-  area_Mkm2      = round(sum(area_km2, na.rm = TRUE) / 1e6, 2),
-  area_pct       = sprintf("%.0f%%",
-                            100 * sum(area_km2, na.rm = TRUE)
-                            / sum(aq_reg$area_km2, na.rm = TRUE)),
-  median_R       = round(stats::median(dominance_R, na.rm = TRUE), 2),
-  median_trend   = round(stats::median(abs_GRACE_trend, na.rm = TRUE), 2),
-  median_lit_papers = as.numeric(stats::median(n_lit_papers))),
-  keyby = regime]
-
-cat("=== Tier 1 aquifer regimes (W-FULL 22-year record) ===\n")
-cat(sprintf("Detectability boundary used: %.2f cm/yr  (Tier-1 loess R = 1 crossing)\n",
-            boundary))
-cat(sprintf("R threshold for 'magnitude unresolved': %.2f\n\n", R_thresh))
-print(regime_summary)
-cat(sprintf("\nN_tier1 = %d aquifers; A+B+C+D = %d\n",
-            N_tier1, n_A + n_B + n_C + n_D))
-
-# Latent-hazard list (regime D), sorted by sign-agreement
-latent <- aq_reg[regime == "D: latent hazard",
-                 .(Study_area, climate_zone,
-                   area_kkm2  = round(area_km2 / 1000, 1),
-                   sign_agree = round(sign_agree, 3),
-                   abs_trend  = round(abs_GRACE_trend, 3),
-                   R          = round(dominance_R, 2))]
-data.table::setorder(latent, sign_agree)
-
-cat(sprintf("\n=== Latent hazards (regime D): %d aquifers, %.2f Mkm^2 ===\n",
-            nrow(latent), sum(latent$area_kkm2) / 1000))
-cat("(sign-paradox AND no published GRACE-groundwater paper in the bibliometric corpus)\n\n")
-print(latent[1:min(20L, nrow(latent))])
-
-# B regime (sign-paradox with literature) -- the exposed published claims
-exposed <- aq_reg[regime == "B: cannot adjudicate sign",
-                  .(Study_area, climate_zone,
-                    n_lit_papers,
-                    sign_agree = round(sign_agree, 3),
-                    abs_trend  = round(abs_GRACE_trend, 3))]
-data.table::setorder(exposed, sign_agree)
-cat(sprintf("\n=== Sign-paradox aquifers WITH literature exposure (regime B): %d ===\n",
-            nrow(exposed)))
-print(exposed)
-
-# Save the per-aquifer regime classification for downstream use
+aq_reg[, no_study := spans_zero & n_lit_papers == 0L]
+n_D <- aq_reg[, sum(no_study)]
+print(aq_reg[no_study == TRUE, .(Study_area, climate_zone,
+                                 area_kkm2 = round(area_km2 / 1000, 1),
+                                 sign_agree = round(sign_agree, 3))][order(sign_agree)])
+cat(sprintf("Sign-paradoxical aquifers without GRACE studies: %d of %d (%.0f%%)\n",
+            n_D, nrow(aq_reg), 100 * n_D / nrow(aq_reg)))
 data.table::fwrite(
-  aq_reg[, .(Study_area, climate_zone, area_km2,
-             abs_GRACE_trend, dominance_R, sign_agree, spans_zero,
-             n_lit_papers, regime)],
+  aq_reg[, .(Study_area, climate_zone, area_km2, spans_zero, n_lit_papers, no_study)],
   file.path(tier_a_dir, "aquifer_regimes.csv"))
-cat(sprintf("\nWrote %d-row regime table to %s/aquifer_regimes.csv\n",
-            nrow(aq_reg), .tier_a_subdir))
-```
-
-```{r fig-decision-matrix, dependson="aquifer-regimes", fig.width=5.8, fig.height=4.2}
-
-# FIG 7: DECISION MATRIX -- FOUR-REGIME SCATTER ################################
-
-regime_levels <- c("A: policy-grade",
-                   "C: magnitude unresolved",
-                   "B: cannot adjudicate sign",
-                   "D: latent hazard")
-regime_cols <- c("A: policy-grade"          = "#1a9850",
-                 "C: magnitude unresolved"  = "#fdae61",
-                 "B: cannot adjudicate sign"= "#d73027",
-                 "D: latent hazard"         = "#7e2a9c")
-aq_reg[, regime_factor := factor(regime, levels = regime_levels)]
-
-label_set <- aq_reg[
-  (regime == "D: latent hazard" & sign_agree < 0.60) |
-  (regime == "B: cannot adjudicate sign" & sign_agree < 0.75) |
-  Study_area %in% c("Middle Gangetic Plain (Indo-Gangetic Plain)",
-                    "Northern High Plains (High Plains)")]
-.trim_terminal <- function(x)
-  sub("\\s+(Basin|Plain|Valley|Plateau|Upland|Aquifer System|Aquifer|System|Embayment|Depocenter|Syncline)$",
-      "", x)
-label_set[, short_lab := vapply(Study_area, function(s) {
-  m <- regmatches(s, regexec("^(.*?)\\s*\\((.*)\\)\\s*$", s))[[1L]]
-  raw <- if (length(m) == 3L) m[2L] else s
-  .trim_terminal(raw)
-}, character(1L))]
-
-y_lo <- 10^floor(log10(min(aq_reg$dominance_R[aq_reg$dominance_R > 0],
-                            na.rm = TRUE)))
-y_hi <- 10^ceiling(log10(max(aq_reg$dominance_R, na.rm = TRUE)))
-
-p_dm <- ggplot(aq_reg, aes(abs_GRACE_trend, dominance_R,
-                            fill = regime_factor)) +
-  annotate("rect", xmin = boundary, xmax = Inf,
-            ymin = y_lo, ymax = R_thresh,
-            fill = regime_cols[["A: policy-grade"]], alpha = 0.05) +
-  annotate("rect", xmin = boundary, xmax = Inf,
-            ymin = R_thresh, ymax = y_hi,
-            fill = regime_cols[["C: magnitude unresolved"]], alpha = 0.05) +
-  geom_vline(xintercept = boundary, linetype = "dashed", linewidth = 0.4,
-              colour = "grey30") +
-  geom_hline(yintercept = R_thresh, linetype = "dashed", linewidth = 0.35,
-              colour = "grey35") +
-  geom_point(shape = 21, size = 2.6, colour = "grey20", stroke = 0.3,
-              alpha = 0.92) +
-  ggrepel::geom_label_repel(
-    data = label_set,
-    aes(label = short_lab),
-    size = 2.1, label.size = 0, label.padding = unit(0.08, "cm"),
-    fill = scales::alpha("white", 0.78), colour = "grey15",
-    segment.size = 0.25, segment.colour = "grey45",
-    min.segment.length = 0, box.padding = 0.4, max.overlaps = Inf) +
-  scale_x_log10() +
-  scale_y_log10() +
-  scale_fill_manual(NULL, values = regime_cols, drop = TRUE,
-                      breaks = regime_levels[1:4]) +
-  guides(fill = guide_legend(override.aes = list(size = 3))) +
-  labs(x = expression(paste("|recipe-median trend|  (cm yr"^-1, " EWH, log)")),
-        y = expression(paste("dominance R = IQR / |median|  (log)"))) +
-  theme_AP() +
-  theme(legend.position = c(0.02, 0.02),
-        legend.justification = c(0, 0),
-        legend.background = element_rect(
-          fill = scales::alpha("white", 0.78), colour = NA),
-        legend.key.size = unit(0.34, "cm"),
-        legend.text = element_text(size = 6.5))
-
-p_dm
-```
-
-```{r policy-synthesis-table, dependson=c("aquifer-regimes","policy-uptake-stats","literature-stats"), cache.extra=file.mtime(here::here("datasets","bibliometric","bibliometric_master_all.csv"))}
-
-# REGIONAL POLICY UPTAKE x SIGN-FLIP RISK #####################################
-# Per region: policy_uptake = sum of flagship policy-document citations;
-# sign_flip_risk = median Tier-1 minority-sign share.
-
-# Policy uptake per region (full corpus) --------------------------------------
-# pol_reg = policy_fullcorpus_by_region.csv; a paper serving several regions
-# is counted in each, so per-region citations sum above the total.
-policy_by_region <- data.table::copy(pol_reg)[, .(
-  region,
-  policy_uptake = n_policy_citations,
-  n_flagships   = n_policy_cited_papers,
-  n_cited       = n_policy_cited_papers
-)]
-
-# In-cohort own-SHM paper count per region (for the corpus flow in panel a) --
-master_bib <- data.table::fread(
-  here::here("datasets", "bibliometric", "bibliometric_master_all.csv"))
-own_shm_by_region <- master_bib[
-  in_cohort == TRUE & grace_role == "processes-L2-SHM",
-  .(n_own_shm = .N), by = region]
-
-# Regional sign-flip risk: median over Tier-1 aquifers in the region of the
-# minority-sign share.
-region_norm <- c(
-  "IGP"         = "igp",
-  "High Plains" = "high_plains",
-  "Indus"       = "indus",
-  "Guarani"     = "guarani",
-  "Murray"      = "murray",
-  "Arabian"     = "arabian",
-  "Mississippi" = "mississippi")
-aq_to_region_norm <- data.table::copy(aq_to_region)
-aq_to_region_norm[, region := region_norm[region]]
-
-risk_by_region <- merge(
-  aq_reg[, .(Study_area, sign_flip = 1 - sign_agree)],
-  aq_to_region_norm[, .(Study_area, region)],
-  by = "Study_area")
-risk_by_region <- risk_by_region[, .(
-  sign_flip_risk    = stats::median(sign_flip, na.rm = TRUE),
-  n_tier1_aquifers  = .N
-), by = region]
-
-# Master regional table (full outer join: regions appear if any of policy
-# uptake / Tier-1 aquifers / own-SHM papers > 0).
-region_table <- merge(policy_by_region,
-                      risk_by_region,
-                      by = "region", all = TRUE)
-region_table <- merge(region_table,
-                      own_shm_by_region,
-                      by = "region", all.x = TRUE)
-for (col in c("policy_uptake", "n_flagships", "n_cited",
-              "n_tier1_aquifers", "n_own_shm")) {
-  region_table[is.na(get(col)), (col) := 0L]
-}
-# Keep only regions with any signal in either stream.
-region_table <- region_table[policy_uptake > 0 | n_tier1_aquifers > 0]
-
-region_table[, region_label := c(
-  "igp"               = "IGP",
-  "central_valley"    = "Central Valley",
-  "mississippi"       = "Mississippi",
-  "high_plains"       = "High Plains",
-  "arabian"           = "Arabian",
-  "indus"             = "Indus",
-  "murray"            = "Murray",
-  "guarani"           = "Guarani",
-  "north_china_plain" = "North China Plain",
-  "murray-darling"    = "Murray-Darling"
-)[region]]
-region_table[is.na(region_label), region_label := region]
-
-cat("\n=== Regional policy uptake x sign-flip risk ===\n")
-data.table::setorder(region_table, -policy_uptake)
-print(region_table)
-
-# Corpus-flow counts for panel (a) -------------------------------------------
-# The funnel keeps the flagship narrative (top-5 / region); the full-corpus
-# uptake (33 papers, 160 citations) is shown per-region in panel (b).
-n_corpus    <- nrow(master_bib)                                    # 404
-n_incohort  <- nrow(master_bib[in_cohort == TRUE])                 # 278
-n_ownshm    <- nrow(master_bib[in_cohort == TRUE &
-                                grace_role == "processes-L2-SHM"]) # 79
-n_flagships <- sum(pol$flagship == 1, na.rm = TRUE)                # 39 unique (top-5/region; Voss seed-corrected into Arabian, displaces Othman 2018)
-n_polcited  <- sum(pol$flagship == 1 & pol$n_policy_documents > 0,
-                   na.rm = TRUE)                                   # flagship papers cited (18)
-cat(sprintf("\nCorpus funnel: %d records -> %d in-cohort -> %d own-SHM -> %d flagships -> %d flagship policy-cited\n",
-            n_corpus, n_incohort, n_ownshm, n_flagships, n_polcited))
 ```
 
 # The control Earth
@@ -4265,17 +3457,11 @@ ce_planets <- list(
   pilot  = data.table::fread(file.path(ce_dir, "score_pilot_uniform_depletion_v2.csv")),
   graded2 = data.table::fread(file.path(ce_dir, "score_graded_floor_v2.csv")),
   graded3 = ce_score)
-ce_roll  <- data.table::fread(file.path(ce_dir, "rolling_null", "rolling_null_summary.csv"))
 ce_vvmc  <- data.table::fread(file.path(ce_dir, "val_of_val", "val_of_val_mc_numeric.csv"))
 ce_vvaq  <- data.table::fread(file.path(ce_dir, "val_of_val",
                                         "val_of_val_aquifer_graded_floor_v3.csv"))
 ce_skill <- data.table::fread(file.path(ce_dir, "recipe_skill",
                                         "per_recipe_skill_graded_floor_v3.csv"))
-ce_split <- data.table::fread(file.path(ce_dir, "recipe_skill",
-                                        "split_half_replication.csv"))
-ce_gws <- data.table::fread(file.path(ce_dir, "score_gws_crossed_era5_v1.csv"))
-ce_gwk <- data.table::fread(file.path(ce_dir,
-                                      "truth_gw_aux_trends_crossed_era5_v1.csv"))
 ce_rcv <- data.table::fread(file.path(ce_dir, "recipe_skill",
                                       "repeated_cv_summary.csv"))
 
@@ -4291,26 +3477,31 @@ bal3 <- c("graded_balanced_v1", "graded_balanced_v2", "graded_balanced_v3")
 ## Boundary on the three original planets, by the same estimator as the real
 ## Earth. Computed once here; used by the figure and by the assertions.
 
-ce_bnd <- vapply(ce_planets, function(d) {
+ce_bnd_ci <- vapply(ce_planets, function(d) {
   d <- data.table::copy(d)[, `:=`(abs_med = abs(median_rec),
                                   R = (q75 - q25) / abs(median_rec))]
-  as.numeric(detectability_boundary_fun(d$abs_med, d$R, seed = 71,
-                                        n_boot = 2000)$est)
-}, numeric(1))
+  unlist(detectability_boundary_fun(d$abs_med, d$R, seed = 71,
+                                    n_boot = 2000)[c("est", "lo", "hi")])
+}, numeric(3))
+rownames(ce_bnd_ci) <- c("est", "lo", "hi")
+ce_bnd <- ce_bnd_ci["est", ]
+
+## Per-aquifer scores of the third balanced planet, where no boundary exists.
+
+ce_bal3 <- data.table::fread(file.path(ce_dir, "score_graded_balanced_v3.csv"))
 ce_gate
 ```
 
-**MS Fig. 4.** Detectability boundary per planet; sign recovery by magnitude
-band; recovery and attenuation against sign interleaving; groundwater
-subtraction under a matched, a mismatched and no auxiliary.
+\renewcommand{\thefigure}{4}
 
-```{r ce-fig4, dependson="ce-load", fig.width=5.2, fig.height=3.35}
+```{r ce-fig4, dependson=c("ce-load","boundary-ci"), fig.width=5.2, fig.height=3.35, fig.cap=fig_cap[["ce-fig4"]]}
 
 # MS FIG. 4 -- CONTROL EARTH ##################################################
 
 # Panel a: boundary per planet ------------------------------------------------
 
-b_real_ce <- c(est = 0.347, lo = 0.286, hi = 0.423)
+b_real_ce <- c(est = as.numeric(bnd_t1_loess$est), lo = bnd_t1_loess$lo,
+               hi = bnd_t1_loess$hi)
 lab_bal <- c(graded_balanced_v1 = "Balanced signs 1",
              graded_balanced_v2 = "Balanced signs 2",
              graded_balanced_v3 = "Balanced signs 3")
@@ -4318,11 +3509,14 @@ ovl <- data.table::rbindlist(list(
   data.table::data.table(planet = "Real Earth", est = b_real_ce[["est"]],
                          lo = b_real_ce[["lo"]], hi = b_real_ce[["hi"]]),
   data.table::data.table(planet = "Uniform depletion", est = ce_bnd[["pilot"]],
-                         lo = 0.263, hi = 0.408),
+                         lo = ce_bnd_ci[["lo", "pilot"]],
+                         hi = ce_bnd_ci[["hi", "pilot"]]),
   data.table::data.table(planet = "Mixed signs", est = ce_bnd[["graded2"]],
-                         lo = 0.270, hi = 0.685),
+                         lo = ce_bnd_ci[["lo", "graded2"]],
+                         hi = ce_bnd_ci[["hi", "graded2"]]),
   data.table::data.table(planet = "Graded magnitudes", est = ce_bnd[["graded3"]],
-                         lo = 0.254, hi = 0.342),
+                         lo = ce_bnd_ci[["lo", "graded3"]],
+                         hi = ce_bnd_ci[["hi", "graded3"]]),
   ce_bal[planet %in% names(lab_bal),
          .(planet = lab_bal[planet], est = boundary,
            lo = boundary_lo, hi = boundary_hi)]))
@@ -4453,13 +3647,11 @@ cowplot::plot_grid(p_bnd, p_bin, p_int, p_aux, ncol = 2L,
                    labels = "auto")
 ```
 
-**SM Fig. S14.** Validation of the well validation: GRACE-well sign agreement
-above and below the boundary against the assumed specific yield, and the error
-decomposition on the graded planet.
+\renewcommand{\thefigure}{S12}
 
-```{r ce-sm-figs, dependson="ce-load", fig.width=5.5, fig.height=2.9}
+```{r ce-sm-figs, dependson="ce-load", fig.width=5.5, fig.height=2.9, fig.cap=fig_cap[["ce-sm-figs"]]}
 
-# SM FIG. S14 -- VALIDATION OF THE WELL VALIDATION ############################
+# SM FIG. S12 -- VALIDATION OF THE WELL VALIDATION ############################
 
 pd_a <- ce_vvmc[metric %in% c("agree_above_pct", "agree_below_pct")]
 pd_a[, side := data.table::fifelse(metric == "agree_above_pct",
@@ -4511,32 +3703,773 @@ cowplot::plot_grid(p_agree, p_err, ncol = 2L, rel_widths = c(0.62, 0.38),
                    labels = "auto")
 ```
 
-```{r ce-rolling-attribution, dependson="ce-load"}
+\newpage
 
-# ROLLING-WINDOW FLIPS SCORED AGAINST THE TRUTH (D061) ########################
-# Every 10-year window of every planet is scored against the truth of that
-# window; on the noise-replicate pair, wrong-sign windows shared by both
-# replicates are deterministic (processing) and those in one only are noise.
+# Corroborating GRACE assessments with wells
 
-ce_ratt <- data.table::fread(file.path(ce_dir, "rolling_null",
-                                       "rolling_attribution_planets.csv"))
-ce_rrep <- data.table::fread(file.path(ce_dir, "rolling_null",
-                                       "rolling_attribution_replicates.csv"))
-ce_ratt[, pct_wrong := 100 * wrong_windows / windows]
-print(ce_ratt[, .(planet, rec_flip, truth_flip, rec_flip_truth_stable,
-                  wrong_windows, windows, pct_wrong = round(pct_wrong, 1),
-                  wrong_windows_spanning)])
-print(ce_rrep[, .(wrong_both_windows, wrong_one_windows,
-                  replicate_sign_agreement = round(replicate_sign_agreement, 3))])
+Period-matched comparisons with the wells of Jasechko et al. (2024) and with known truth on the control Earths.
+
+## Sign assessments
+
+```{r wc-load, dependson="prelim", cache.extra=file.mtime(list.files(here::here("datasets", "output", "well_corroboration"), pattern = "\\.csv", full.names = TRUE))}
+
+# LOAD THE WELL AND CONTROL-EARTH ASSESSMENTS ##################################
+
+# Read the prepared inputs -----------------------------------------------------
+
+wc_dir <- here::here("datasets", "output", "well_corroboration")
+wc_wells <- fread(file.path(wc_dir, "well_evidence.csv"))
+wc_grace <- fread(file.path(wc_dir, "grace_assessments.csv"))
+wc_truth <- fread(file.path(wc_dir, "truth_assessments.csv"))
+str(wc_wells)
+wc_wells[1:3]
+wc_bound <- c(TWS = 0.35, GWS_GLDAS = 0.30, GWS_ERA5 = 0.39)
+
+# Well coverage ------------------------------------------------------------------
+
+wc_cov <- wc_wells[, .(n_aquifers = .N, n_eligible = sum(eligible),
+                       n_clear = sum(eligible & evidence != "uncertain"),
+                       n_uncertain = sum(eligible & evidence == "uncertain"),
+                       n_wells = sum(n_wells[eligible])),
+                   by = window]
+print(wc_cov)
+setkey(wc_cov, window)
+stopifnot(wc_cov["matched", c(n_eligible, n_clear, n_uncertain)] == c(84, 48, 36))
+
+# Wells without a clear sign: both windows pooled (40%); matched window alone 36 of 84 (43%)
+
+wc_unc <- wc_cov[, .(n = sum(n_eligible), k = sum(n_uncertain))]
+stopifnot(wc_unc[, c(n, k)] == c(161, 64), sprintf("%.0f", 100 * wc_unc[, k / n]) == "40")
+
+# Assemble assessments: diagnostics, flags and the verdict --------------------
+
+wc_assemble <- function(g, truth_col = NULL) {
+  g <- copy(g)
+  g[, `:=`(verdict = sign(median_trend), m = abs(median_trend), s = consensus)]
+  key <- intersect(c("planet", "window", "Study_area"), names(g))
+  conf <- dcast(g[representation != "TWS"], as.formula(paste(paste(key, collapse = "+"),
+                                                             "~ representation")),
+                value.var = "verdict")
+  conf[, c := GWS_GLDAS != GWS_ERA5]
+  g <- merge(g, conf[, c(key, "c"), with = FALSE], by = key)
+  g[, flag_m := m < wc_bound[representation]]
+  g[, flag_s := s < 0.95]
+  g[, flag_c := representation != "TWS" & c]
+  g[, flag := flag_m | flag_s | flag_c]
+  g[]
+}
+wc_real <- wc_assemble(wc_grace)
+wc_real <- merge(wc_real, wc_wells[eligible == TRUE,
+                                   .(window, Study_area, evidence, well_sign, n_wells)],
+                 by = c("window", "Study_area"))
+wc_real[, agree := verdict == well_sign]
+wc_clear <- wc_real[window == "matched" & evidence != "uncertain"]
+stopifnot(wc_clear[, all(n_eligible == 1920)])
+wc_clear[, .N, by = representation]
 ```
+
+```{r wc-rule, dependson="wc-load"}
+
+# SIGN OF GRACE AGAINST THE SIGN OF THE WELLS ##################################
+
+# Agreement by recipe consensus, trend magnitude and land-model conflict ------
+
+wc_rule <- rbindlist(lapply(c("flag_s", "flag_m", "flag_c"), function(fc) {
+  wc_clear[!(representation == "TWS" & fc == "flag_c"),
+           .(condition = fc, n = .N, n_agree = sum(agree)),
+           keyby = .(representation, flagged = get(fc))]
+}))
+setkey(wc_rule, representation, condition, flagged)
+print(wc_rule)
+stopifnot(wc_rule[.("GWS_GLDAS", "flag_s", TRUE), c(n, n_agree)] == c(40, 31),
+          wc_rule[.("GWS_GLDAS", "flag_s", FALSE), c(n, n_agree)] == c(8, 8),
+          wc_rule[.("GWS_ERA5", "flag_s", FALSE), c(n, n_agree)] == c(10, 8))
+
+# Where GRACE and the wells disagree ----------------------------------------------
+
+wc_miss <- wc_clear[representation == "GWS_GLDAS" & agree == FALSE,
+                    .(n = .N, below_boundary = sum(flag_m), model_conflict = sum(flag_c),
+                      either = sum(flag_m | flag_c), recipes_disagree = sum(flag_s))]
+print(wc_miss)
+stopifnot(wc_miss[, c(n, below_boundary, model_conflict, either, recipes_disagree)] ==
+            c(9, 8, 6, 9, 9))
+```
+
+```{r wc-truth, dependson="wc-load"}
+
+# THE SAME ASSESSMENTS AGAINST KNOWN TRUTH #####################################
+
+wc_planets <- c("graded_balanced_v1", "graded_balanced_v2", "graded_balanced_v3")
+wc_ce <- wc_assemble(wc_truth)
+wc_ce[, correct := verdict == truth_sign]
+stopifnot(wc_ce[, all(n_eligible == 1920)], wc_ce[, all(truth_sign != 0)])
+
+# Sign recovery with the matched and the mismatched land model -------------------
+
+wc_ce_p <- wc_ce[planet %in% wc_planets]
+wc_ce_rec <- wc_ce_p[representation != "TWS", .(pct = round(100 * mean(correct))),
+                     by = .(planet, representation)]
+print(dcast(wc_ce_rec, planet ~ representation, value.var = "pct"))
+stopifnot(wc_ce_rec[representation == "GWS_GLDAS", pct] == c(82, 67, 64),
+          wc_ce_rec[representation == "GWS_ERA5", pct] == c(71, 59, 59))
+
+# Wrong sign where the recipes agree, ERA5-Land subtracted -----------------------
+
+wc_ce_cons <- rbindlist(lapply(c(0.95, 0.99), function(k) {
+  wc_ce_p[representation == "GWS_ERA5" & s >= k,
+          .(consensus = k, n = .N, n_wrong = sum(!correct))]
+}))
+print(wc_ce_cons)
+stopifnot(wc_ce_cons$n == c(52, 36), wc_ce_cons$n_wrong == c(11, 8))
+
+# Correct sign where the two land models return opposite signs -------------------
+
+wc_ce_conf <- wc_ce_p[representation != "TWS" & flag_c == TRUE,
+                      .(n = .N, n_correct = sum(correct)), keyby = representation]
+print(wc_ce_conf)
+stopifnot(wc_ce_conf$n == c(56, 56), wc_ce_conf["GWS_GLDAS", n_correct] == 37,
+          wc_ce_conf["GWS_ERA5", n_correct] == 19,
+          sprintf("%.0f", 100 * wc_ce_conf["GWS_GLDAS", n_correct / n]) == "66")
+```
+
+```{r wc-indus, dependson="wc-load"}
+
+# THE INDUS UNITS ##############################################################
+
+wc_indus <- merge(wc_assemble(wc_grace)[grepl("Indus", Study_area)],
+                  wc_wells[, .(window, Study_area, eligible, n_wells, p_loss,
+                               evidence)],
+                  by = c("window", "Study_area"), all.x = TRUE)
+wc_indus[, unit := sub(" \\(Indus Basin\\)", "", Study_area)]
+print(dcast(wc_indus, window + unit + n_wells + evidence + p_loss ~ representation,
+            value.var = "median_trend"), digits = 2)
+print(dcast(wc_indus, window + unit ~ representation, value.var = "flag"))
+stopifnot(wc_indus[, all(is.na(n_wells))],
+          wc_indus[window == "matched", all(verdict == -1)],
+          setequal(wc_indus[window == "matched" & representation == "GWS_GLDAS" &
+                              flag == TRUE, unit],
+                   c("Eastside Lower Indus Valley", "Thal Doab",
+                     "Westside Middle Indus Plain")))
+```
+
+## The North China Plain
+
+Rising levels after 2020 within the 2018 to 2024 well network, against GRACE on the same window.
+
+```{r ncp-wells, dependson="prelim", cache.extra=file.mtime(list.files(here::here("datasets", "output", "well_corroboration", "ncp"), full.names = TRUE))}
+
+# NORTH CHINA PLAIN WELLS AGAINST GRACE ########################################
+
+# Read the per-unit tables -----------------------------------------------------
+
+ncp_dir <- here::here("datasets", "output", "well_corroboration", "ncp")
+ncp_cov <- fread(file.path(ncp_dir, "ncp_coverage.csv"))
+ncp_n1 <- fread(file.path(ncp_dir, "ncp_n1_verdicts.csv"))
+ncp_gr <- fread(file.path(ncp_dir, "ncp_grace_verdicts.csv"))
+str(ncp_n1)
+ncp_n1[1:3]
+ncp_union <- "North China Plain union (4 units)"
+
+# Coverage ---------------------------------------------------------------------
+
+setkey(ncp_cov, group, network, stratum)
+print(ncp_cov[network == "new" & stratum == "all"])
+stopifnot(ncp_cov[.(ncp_union, "new", "all"), c(wells, qualifying, qualifying_cells)] ==
+            c(729, 693, 54))
+
+# Rising levels after 2020 -----------------------------------------------------
+
+print(ncp_n1[rule == "primary", .(group, stratum, n_wells, n_cells, share_cell,
+                                  share_well, verdict)], digits = 2)
+ncp_u1 <- ncp_n1[group == ncp_union & rule == "primary"]
+setkey(ncp_u1, stratum)
+stopifnot(ncp_n1[, all(eligible & verdict == "consistent_yes")],
+          ncp_u1["all", c(n_wells, n_cells)] == c(693, 54),
+          sprintf("%.2f", ncp_u1["all", c(share_cell, share_well)]) == c("0.85", "0.86"))
+
+# GRACE on the same window -----------------------------------------------------
+
+ncp_g <- dcast(ncp_gr[test == "N1" & estimator == "E1"], unit ~ representation,
+               value.var = "f_yes")
+print(ncp_g, digits = 3)
+stopifnot(ncp_g[unit == ncp_union, GWS_GLDAS == 1 & TWS == 1],
+          sprintf("%.0f", 100 * ncp_g[unit == ncp_union, GWS_ERA5]) == "83")
+```
+
+## India wells
+
+Sign of the well trends of the Indian national network (Kuruva et al. 2025) against the GRACE verdict for the Indian units of the cohort, in 2003 to 2022 and 2003 to 2016.
+
+```{r india-wells, dependson="wc-load", cache.extra=file.mtime(list.files(here::here("datasets", "output", "well_corroboration", "india"), full.names = TRUE))}
+
+# INDIA WELLS AGAINST GRACE ####################################################
+
+# Read the per-unit tables -----------------------------------------------------
+
+in_dir <- here::here("datasets", "output", "well_corroboration", "india")
+in_cov <- fread(file.path(in_dir, "india_coverage.csv"))
+in_ev <- fread(file.path(in_dir, "india_well_evidence.csv"))
+in_union <- fread(file.path(in_dir, "india_grace_union.csv"))
+str(in_ev)
+in_ev[1:3]
+in_case <- c("Trans Gangetic Plain", "Upper Gangetic Plain", "Middle Gangetic Plain")
+in_all <- c(in_case, "Indo-Gangetic Plain union")
+in_ev[, unit := sub(" \\(.*", "", Study_area)]
+in_cov[, unit := sub(" \\(.*", "", Study_area)]
+
+# Coverage ---------------------------------------------------------------------
+
+in_tot <- in_cov[role != "union", .(aquifers = .N, wells = sum(wells),
+                                    record_length = sum(record_length),
+                                    qualifying = sum(qualifying), signed = sum(signed),
+                                    eligible = sum(signed >= 10)), by = window]
+print(in_tot)
+setkey(in_tot, window)
+setkey(in_cov, window, unit)
+print(in_cov[.("matched", in_all), .(unit, wells, qualifying, signed, cells_in_mask,
+                                     cell_share, median_readings, dug, deep)], digits = 2)
+stopifnot(in_tot["matched", c(aquifers, wells, record_length, qualifying, eligible)] ==
+            c(44, 16034, 7072, 6402, 42),
+          in_tot["policy", c(record_length, qualifying, eligible)] == c(4986, 4627, 42),
+          in_cov[.("matched", in_case), qualifying] == c(760, 632, 449),
+          in_cov[.("policy", in_case), qualifying] == c(506, 549, 420),
+          in_cov[.("matched", in_case), c(dug, deep)] == c(357, 543, 449, 403, 89, 0),
+          in_cov[.("matched", in_case), all(cell_share >= 0.96)],
+          in_ev[rule == "final_product" & window == "matched" & role != "union",
+                c(sum(n_wells), sum(eligible))] == c(1163, 26))
+
+# Well evidence in the Indo-Gangetic units, primary rule -----------------------
+
+setkey(in_ev, window, rule, unit)
+print(in_ev[rule == "primary" & unit %in% in_all,
+            .(window, unit, n_wells, n_cells, p_loss, median_dtw_slope, evidence)],
+      digits = 2)
+stopifnot(in_ev[.("matched", "primary", in_all), n_wells] == c(757, 628, 438, 1823),
+          sprintf("%.2f", in_ev[.("matched", "primary", in_all), p_loss]) ==
+            c("0.69", "0.76", "0.52", "0.67"),
+          in_ev[.("matched", "primary", in_all), evidence] ==
+            c("clear_loss", "clear_loss", "uncertain", "clear_loss"),
+          sprintf("%.2f", in_ev[.("policy", "primary", in_all), p_loss]) ==
+            c("0.63", "0.76", "0.60", "0.67"),
+          in_ev[.("policy", "primary", in_all), evidence] ==
+            c("uncertain", "clear_loss", "uncertain", "clear_loss"),
+          sprintf("%.2f", in_ev[.("matched", "primary", in_case), median_dtw_slope]) ==
+            c("0.16", "0.06", "0.00"))
+
+# Sensitivities ----------------------------------------------------------------
+
+in_sens <- dcast(in_ev[unit %in% in_all], window + rule ~ unit, value.var = "evidence")
+print(in_sens)
+print(dcast(in_ev[unit %in% in_all], window + rule ~ unit, value.var = "p_loss"), digits = 2)
+print(dcast(in_ev[unit %in% in_all], window + rule ~ unit, value.var = "n_wells"))
+in_rob <- in_ev[unit %in% in_all & rule %in% c("primary", "final_product", "annual",
+                                               "cell_balanced"),
+                .(classes = uniqueN(evidence)), by = .(window, unit)]
+setkey(in_rob, window, unit)
+stopifnot(in_ev[unit == "Upper Gangetic Plain", all(evidence == "clear_loss")],
+          in_ev[unit == "Middle Gangetic Plain", all(evidence == "uncertain")],
+          in_rob[.("matched", in_all), classes] == c(2, 1, 1, 2),
+          in_ev[.("matched", c("final_product", "annual", "cell_balanced"),
+                  "Trans Gangetic Plain"), evidence] ==
+            c("uncertain", "uncertain", "clear_loss"),
+          sprintf("%.2f", in_ev[.("matched", c("final_product", "annual", "cell_balanced"),
+                                  "Trans Gangetic Plain"), p_loss]) ==
+            c("0.50", "0.58", "0.70"),
+          in_ev[.("matched", c("final_product", "annual", "cell_balanced"),
+                  "Indo-Gangetic Plain union"), all(evidence == "uncertain")],
+          in_ev[.("matched", c("deep", "dug"), "Trans Gangetic Plain"), n_wells] ==
+            c(403, 354),
+          sprintf("%.2f", in_ev[.("matched", c("deep", "dug"), "Trans Gangetic Plain"),
+                                p_loss]) == c("0.82", "0.55"),
+          in_ev[.("matched", c("deep", "dug"), "Trans Gangetic Plain"), evidence] ==
+            c("clear_loss", "uncertain"),
+          sprintf("%.2f", in_ev[.("policy", c("deep", "dug"), "Trans Gangetic Plain"),
+                                p_loss]) == c("0.79", "0.53"))
+
+# GRACE verdicts: frozen unit assessments and the union ------------------------
+
+in_g <- wc_assemble(rbind(wc_grace, in_union))
+in_g[, unit := sub(" \\(.*", "", Study_area)]
+print(dcast(in_g[unit %in% in_all], window + unit ~ representation,
+            value.var = "median_trend"), digits = 3)
+stopifnot(in_g[unit %in% in_all, .N] == 24,
+          in_g[unit %in% in_all, all(verdict == -1 & n_eligible == 1920 & !flag)],
+          in_g[unit %in% in_all, min(consensus)] > 0.998,
+          in_g[unit %in% setdiff(in_all, "Middle Gangetic Plain"), all(consensus == 1)])
+
+# Comparison -------------------------------------------------------------------
+
+in_x <- merge(in_g[unit %in% in_all],
+              in_ev[rule == "primary" & eligible == TRUE,
+                    .(window, Study_area, n_wells, p_loss, evidence, well_sign)],
+              by = c("window", "Study_area"))
+in_x[, outcome := fcase(evidence == "uncertain", "not resolved by wells",
+                        verdict == well_sign, "corroborated",
+                        default = "conflict")]
+print(dcast(in_x, window + unit ~ representation, value.var = "outcome"))
+stopifnot(nrow(in_x) == 24, in_x[, sum(outcome == "conflict")] == 0,
+          in_x[window == "matched" & unit == "Trans Gangetic Plain",
+               all(outcome == "corroborated")])
+```
+
+### A second well source for the Trans Gangetic Plain
+
+Annual well levels compiled by the British Geological Survey (MacAllister et al. 2021) against the GRACE verdict and against the national network, in 2003 to 2016 and 2003 to 2022.
+
+```{r india-wells-bgs, dependson=c("wc-load","india-wells"), cache.extra=file.mtime(list.files(here::here("datasets", "output", "well_corroboration", "india_bgs"), full.names = TRUE))}
+
+# A SECOND WELL SOURCE FOR THE TRANS GANGETIC PLAIN ############################
+
+# Read the tables ----------------------------------------------------------------
+
+ib_dir <- here::here("datasets", "output", "well_corroboration", "india_bgs")
+ib_cov <- fread(file.path(ib_dir, "india_bgs_coverage.csv"))
+ib_ev <- fread(file.path(ib_dir, "india_bgs_well_evidence.csv"))
+ib_cmp <- fread(file.path(ib_dir, "india_bgs_comparison.csv"))
+str(ib_ev)
+ib_ev[1:3]
+ib_unit <- "Trans Gangetic Plain (Indo-Gangetic Plain)"
+ib_rules <- c("primary", "cell_balanced", "strict", "far_from_a2")
+
+# Coverage -----------------------------------------------------------------------
+
+print(ib_cov)
+setkey(ib_cov, Study_area, window)
+stopifnot(ib_cov[.(ib_unit, "policy"), c(sites, qualifying, signed, cells,
+                                         mask_cells_with_wells, cells_in_mask)] ==
+            c(665, 189, 188, 37, 34, 40),
+          ib_cov[.(ib_unit, "policy"), c(median_values, last_year_min, last_year_max)] ==
+            c(13, 2013, 2016),
+          ib_cov[.(ib_unit, "matched"), c(qualifying, signed, last_year_max)] ==
+            c(189, 187, 2017),
+          ib_cov[Study_area != ib_unit, all(qualifying < 10)])
+
+# Well evidence, primary rule and sensitivities ----------------------------------
+
+setkey(ib_ev, window, rule)
+print(ib_ev[, .(window, rule, n_wells, n_cells, p_loss, median_dtw_slope, evidence)],
+      digits = 3)
+stopifnot(ib_ev[, all(eligible & evidence == "clear_loss")],
+          ib_ev[.("policy", ib_rules), n_wells] == c(188, 188, 173, 163),
+          sprintf("%.2f", ib_ev[.("policy", ib_rules), p_loss]) ==
+            c("0.74", "0.79", "0.74", "0.74"),
+          sprintf("%.2f", ib_ev[.("matched", ib_rules), p_loss]) ==
+            c("0.75", "0.79", "0.75", "0.75"),
+          sprintf("%.2f", ib_ev[.("policy", "primary"), median_dtw_slope]) == "0.26")
+
+# Comparison with GRACE and with the national network ----------------------------
+
+print(ib_cmp[, .(window, representation, median_trend, consensus, flag, evidence, outcome,
+                 a2_n_wells, a2_p_loss, a2_evidence)], digits = 3)
+ib_g <- merge(wc_assemble(wc_grace)[Study_area == ib_unit],
+              ib_ev[rule == "primary", .(window, well_sign)], by = "window")
+stopifnot(nrow(ib_cmp) == 6, ib_cmp[, all(outcome == "corroborated")],
+          ib_g[, all(verdict == well_sign & !flag & consensus == 1)],
+          ib_cmp[window == "policy", all(a2_evidence == "uncertain")],
+          ib_cmp[window == "matched", all(a2_evidence == "clear_loss")],
+          isTRUE(all.equal(ib_cmp[order(window, representation), a2_p_loss],
+                           in_ev[rule == "primary" & unit == "Trans Gangetic Plain"][
+                             rep(c("matched", "policy"), each = 3), on = "window", p_loss])))
+```
+
+## The Murray Basin
+
+Annual bore levels in the Riverine Plains of the Murray Basin (Fu 2024) against the GRACE verdict, in 2003 to 2016 and 2003 to 2022.
+
+```{r murray-wells, dependson="wc-load", cache.extra=file.mtime(list.files(here::here("datasets", "output", "well_corroboration", "murray"), full.names = TRUE))}
+
+# WELLS IN THE MURRAY BASIN AGAINST GRACE #####################################
+
+# Read the tables --------------------------------------------------------------
+
+mu_dir <- here::here("datasets", "output", "well_corroboration", "murray")
+mu_cov <- fread(file.path(mu_dir, "murray_coverage.csv"))
+mu_ev <- fread(file.path(mu_dir, "murray_well_evidence.csv"))
+mu_union <- fread(file.path(mu_dir, "murray_grace_union.csv"))
+mu_cmp <- fread(file.path(mu_dir, "murray_comparison.csv"))
+str(mu_ev)
+mu_ev[1:3]
+mu_units <- c("Southern Riverine Plains", "Eastern Riverine Plains",
+              "Northern Riverine Plains", "Riverine Plains union")
+mu_ev[, unit := sub(" \\(.*", "", Study_area)]
+mu_cov[, unit := sub(" \\(.*", "", Study_area)]
+
+# Coverage -----------------------------------------------------------------------
+
+setkey(mu_cov, window, unit)
+print(mu_cov[, .(window, unit, bores, qualifying, signed, cells, mask_cells_with_wells,
+                 cells_in_mask, median_values, last_year_median, shallow, deep)])
+stopifnot(mu_cov[.("policy", mu_units), bores] == c(154, 66, 29, 249),
+          mu_cov[.("policy", mu_units), qualifying] == c(132, 65, 29, 226),
+          mu_cov[.("matched", mu_units), qualifying] == c(133, 65, 29, 227),
+          mu_cov[, all(signed == qualifying)],
+          mu_cov[.("policy", mu_units[1:3]), mask_cells_with_wells] == c(9, 11, 4),
+          mu_cov[.("policy", mu_units[1:3]), cells_in_mask] == c(19, 14, 8),
+          mu_cov[.("policy", mu_units), c(shallow, deep)] == c(89, 15, 0, 104, 43, 50, 29, 122))
+
+# Well evidence, primary rule and sensitivities ----------------------------------
+
+setkey(mu_ev, window, rule, unit)
+print(dcast(mu_ev, window + rule ~ unit, value.var = "p_loss"), digits = 2)
+print(dcast(mu_ev, window + rule ~ unit, value.var = "evidence"))
+print(dcast(mu_ev, window + rule ~ unit, value.var = "n_wells"))
+stopifnot(sprintf("%.2f", mu_ev[.("policy", "primary", mu_units), p_loss]) ==
+            c("0.78", "0.55", "1.00", "0.74"),
+          mu_ev[.("policy", "primary", mu_units), evidence] ==
+            c("clear_loss", "uncertain", "clear_loss", "clear_loss"),
+          sprintf("%.2f", mu_ev[.("matched", "primary", mu_units), p_loss]) ==
+            c("0.83", "0.57", "1.00", "0.78"),
+          mu_ev[.("matched", "primary", mu_units), evidence] ==
+            c("clear_loss", "uncertain", "clear_loss", "clear_loss"),
+          mu_ev[rule %in% c("cell_balanced", "strict", "shallow") &
+                  unit %in% mu_units[c(1, 4)], all(evidence == "clear_loss")],
+          sprintf("%.2f", mu_ev[.("policy", c("cell_balanced", "strict", "shallow", "deep"),
+                                  "Riverine Plains union"), p_loss]) ==
+            c("0.69", "0.71", "0.86", "0.65"),
+          mu_ev[.("policy", "deep", mu_units[c(1, 4)]), all(evidence == "uncertain")],
+          mu_ev[.("matched", "deep", mu_units[c(1, 4)]), all(evidence == "clear_loss")],
+          mu_ev[unit == "Northern Riverine Plains" & eligible == TRUE,
+                all(evidence == "clear_loss" & p_loss == 1)],
+          mu_ev[unit == "Eastern Riverine Plains" & rule != "shallow",
+                all(evidence == "uncertain")],
+          mu_ev[.("policy", "shallow", "Eastern Riverine Plains"),
+                n_wells == 15 & evidence == "clear_loss"],
+          sprintf("%.2f", mu_ev[.("policy", "primary", "Riverine Plains union"),
+                                median_dtw_slope]) == "0.08")
+
+# GRACE verdicts and the comparison ----------------------------------------------
+
+mu_g <- wc_assemble(rbind(wc_grace, mu_union))
+mu_g[, unit := sub(" \\(.*", "", Study_area)]
+mu_g <- mu_g[unit %in% mu_units]
+print(dcast(mu_g, window + unit ~ representation, value.var = "median_trend"), digits = 2)
+print(dcast(mu_g, window + unit ~ representation, value.var = "frac_pos"), digits = 2)
+mu_x <- merge(mu_g, mu_ev[rule == "primary", .(window, Study_area, p_loss, evidence,
+                                              well_sign)], by = c("window", "Study_area"))
+mu_x[, outcome := fcase(evidence == "uncertain", "not resolved by wells",
+                        verdict == well_sign, "corroborated", default = "conflict")]
+print(dcast(mu_x, window + unit ~ representation, value.var = "outcome"))
+print(dcast(mu_x, window + unit ~ representation, value.var = "flag"))
+mu_tab <- dcast(mu_x[, .N, by = .(window, representation, outcome)],
+                window + representation ~ outcome, value.var = "N", fill = 0)
+print(mu_tab)
+setkey(mu_tab, window, representation)
+setkey(mu_x, window, representation, unit)
+stopifnot(nrow(mu_x) == 24,
+          isTRUE(all.equal(mu_x[order(window, Study_area, representation), outcome],
+                           mu_cmp[order(window, Study_area, representation), outcome])),
+          mu_x[representation == "TWS", all(verdict == 1)],
+          mu_x[representation == "GWS_GLDAS", all(verdict == -1)],
+          mu_x[.("policy", "GWS_ERA5"), all(verdict == 1)],
+          mu_tab[.("policy", c("GWS_GLDAS", "TWS", "GWS_ERA5")), corroborated] == c(3, 0, 0),
+          mu_tab[.("policy", c("GWS_GLDAS", "TWS", "GWS_ERA5")), conflict] == c(0, 3, 3),
+          mu_tab[.("matched", c("GWS_GLDAS", "TWS", "GWS_ERA5")), corroborated] == c(3, 0, 3),
+          mu_tab[.("matched", c("GWS_GLDAS", "TWS", "GWS_ERA5")), conflict] == c(0, 3, 0),
+          mu_tab[, all(`not resolved by wells` == 1)],
+          mu_x[flag == FALSE, .N] == 1,
+          mu_x[flag == FALSE, window == "policy" & representation == "TWS" &
+                 unit == "Northern Riverine Plains" & outcome == "conflict" &
+                 consensus == 1],
+          sprintf("%.2f", mu_x[.("policy", "TWS", mu_units), frac_pos]) ==
+            c("0.83", "0.92", "1.00", "0.91"),
+          sprintf("%.2f", mu_x[.("policy", "GWS_GLDAS", mu_units), 1 - frac_pos]) ==
+            c("0.92", "0.92", "0.87", "0.94"),
+          sprintf("%.2f", mu_x[.("policy", "GWS_ERA5", mu_units), frac_pos]) ==
+            c("0.67", "0.71", "0.57", "0.65"))
+```
+
+\newpage
+
+# Published findings and management cases
+
+GRACE assessments on the areas of the management cases, and the summary of the published claims and of the cases against the checks of the study.
+
+```{r case-assessments, dependson=c("wc-load","published-findings-audit"), cache.extra=file.mtime(c(here::here("datasets", "output", "cases", "case_assessments.csv"), here::here("datasets", "output", "robustness", "well_grace_sign_validation.csv")))}
+
+# CASE ASSESSMENTS ON THE FOOTPRINTS OF THE MANAGEMENT CASES ###################
+
+# Read the footprint assessments -------------------------------------------------
+
+ca <- fread(here::here("datasets", "output", "cases", "case_assessments.csv"))
+str(ca)
+ca[1:3]
+setkey(ca, case, period, representation)
+ca_reps <- c("TWS", "GWS_GLDAS", "GWS_ERA5")
+stopifnot(ca[, all(n_recipes == 1920)])
+
+# Northwestern India: the footprint of Rodell et al. (2009) --------------------------
+
+print(ca["india_trans"], digits = 3)
+stopifnot(ca["india_trans", all(share_loss == 1)],
+          au[paper_id == 131L, full_share == 1 & gws_share == 1 & record_share == 1])
+
+# Pakistan: the seven aquifers of the Indus plain -------------------------------------
+
+print(ca["pakistan_indus"], digits = 3)
+ca_ind <- wc_grace[grepl("Indus", Study_area) & window == "matched" &
+                     representation == "GWS_GLDAS"][order(-frac_pos)]
+print(ca_ind[, .(Study_area, frac_pos, consensus)], digits = 2)
+stopifnot(ca[.("pakistan_indus", "claim", "GWS_GLDAS"), round(share_gain * n_recipes)] == 359,
+          sprintf("%.0f", 100 * ca[.("pakistan_indus", "claim", "GWS_GLDAS"), share_gain]) ==
+            "19",
+          sprintf("%.2f", ca[.("pakistan_indus", "claim", ca_reps), share_loss]) ==
+            c("0.76", "0.81", "0.87"),
+          ca[.("pakistan_indus", "longer", c("GWS_GLDAS", "GWS_ERA5")), all(share_gain == 0)],
+          sprintf("%.3f", ca[.("pakistan_indus", "longer", "TWS"), share_loss]) == "0.998",
+          ca_ind[consensus < 0.95, .N] == 3, ca_ind[consensus >= 0.95, all(consensus == 1)],
+          sprintf("%.2f", ca_ind[1:3, frac_pos]) == c("0.29", "0.24", "0.20"))
+
+# Published well statistics (Jasechko et al. 2024): median well deepens in one of six ------
+
+ca_jw <- fread(here::here("datasets", "output", "robustness",
+                          "well_grace_sign_validation.csv"))[grepl("Indus Basin", Study_area)]
+print(ca_jw[, .(Study_area, n_wells, trend_m_yr, well_storage_sign)])
+stopifnot(nrow(ca_jw) == 6L,
+          ca_jw[well_storage_sign == -1, Study_area] == "Bari Doab (Indus Basin)",
+          ca_jw[well_storage_sign == -1, all(trend_m_yr > 0)])
+
+# Murray-Darling: the footprint of Leblanc et al. (2009) ----------------------------
+
+print(ca["murray"], digits = 3)
+stopifnot(ca[.("murray", "claim"), all(share_loss == 1)],
+          sprintf("%.2f", ca[.("murray", "full", ca_reps), share_gain]) ==
+            c("0.76", "0.53", "0.59"),
+          abs(ca[.("murray", "full", "TWS"), share_loss] -
+                au[paper_id == 322L, record_share]) < 0.005,
+          au[paper_id == 322L, full_share == 1 & gws_share == 1])
+```
+
+\renewcommand{\thefigure}{5}
+
+```{r fig-evidence-summary, dependson=c("case-assessments","india-wells","india-wells-bgs","murray-wells","ncp-wells","published-findings-audit"), fig.width=5.5, fig.height=3.9, fig.cap=fig_cap[["fig-evidence-summary"]]}
+
+# FIG: PUBLISHED CLAIMS AND FOUR CASES AGAINST THE RECIPE ENSEMBLE ##############
+# One rule throughout: a tile is blue when at least 95% of recipes (two thirds of
+# wells) return the published sign.
+
+ev_lev <- c("At least 95% of recipes (2/3 of wells) return the published sign",
+            "Fewer do", "Not tested")
+ev_col <- stats::setNames(c("#7aa7d4", "#e85d2f", "grey85"), ev_lev)
+
+# Panel a: the 32 published claims, one square each ----------------------------
+
+ev_reg <- c(IGP = "Indo-Gangetic Plain", Indus = "Indus Basin", Murray = "Murray Basin",
+            Arabian = "Arabian Peninsula", `High Plains` = "High Plains",
+            Guarani = "Guarani Aquifer")
+ev_chk <- c(full_share = "Own area and period:\ntotal water storage",
+            gws_share = "Own area and period:\ngroundwater",
+            record_share = "Full record (2002-2025):\ntotal water storage")
+ev_au <- melt(au[, .(paper_id, region_label, full_share, gws_share, record_share)],
+              id.vars = c("paper_id", "region_label"), variable.name = "check",
+              value.name = "share")
+ev_au[, pass := share >= 0.95]
+setorder(ev_au, check, region_label, -pass, -share)
+ev_au[, x := seq_len(.N), by = .(check, region_label)]
+ev_au[, `:=`(region = factor(ev_reg[region_label], levels = rev(ev_reg)),
+             check = factor(ev_chk[as.character(check)], levels = ev_chk),
+             answer = factor(fifelse(pass, ev_lev[1], ev_lev[2]), levels = ev_lev))]
+ev_n <- ev_au[, .(k = sum(pass), n = .N), by = .(check, region)]
+print(dcast(ev_n, region ~ check, value.var = "k"))
+stopifnot(!anyNA(ev_au$region), ev_n[, sum(n), by = check][, all(V1 == 32)],
+          ev_n[, sum(k), keyby = check]$V1 == c(27, 26, 22),
+          ev_n[region == "Indo-Gangetic Plain", all(k == 14)],
+          ev_n[region == "Murray Basin", k] == c(5, 5, 0),
+          ev_n[region == "Arabian Peninsula", k] == c(2, 0, 0),
+          ev_n[region == "Indus Basin", k] == c(4, 5, 7))
+ev_fail <- au[gws_share < 0.95]
+stopifnot(nrow(ev_fail) == 6L, au[claim_sign != "depleting", region_label] == "Guarani",
+          setequal(ev_fail$region_label, c("Arabian", "Indus")),
+          sprintf("%.0f", 100 * range(1 - ev_fail[region_label == "Arabian", gws_share])) ==
+            c("9", "22"),
+          sprintf("%.0f", 100 * range(1 - ev_fail[region_label == "Indus", gws_share])) ==
+            c("16", "20"))
+plot_ev_claims <- ggplot(ev_au, aes(x = x, y = region)) +
+  geom_tile(aes(fill = answer), width = 0.86, height = 0.72) +
+  geom_text(data = ev_n, aes(x = n + 0.9, label = paste0(k, "/", n)), size = 2.1,
+            hjust = 0) +
+  facet_wrap(~check, ncol = 3) +
+  scale_fill_manual(values = ev_col, limits = ev_lev, drop = FALSE, guide = "none") +
+  scale_x_continuous(limits = c(0.4, 17.6), expand = c(0, 0)) +
+  labs(x = "Published claims (one square each)", y = NULL) +
+  theme_AP() +
+  theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(),
+        strip.text.x = element_text(size = 6.5, lineheight = 0.85),
+        plot.margin = margin(t = 2, r = 4, b = 2, l = 12))
+
+# Panel b: the four cases ------------------------------------------------------
+# Share of recipes returning the sign of the claim on its area and period (TWS,
+# GWS-GLDAS, GWS-ERA5), the same in TWS over a longer record, and the share of
+# wells whose trend has that sign.
+
+ev_three <- c("india_trans", "pakistan_indus", "murray")
+ev_ncp <- ncp_gr[test == "N1" & estimator == "E1" & unit == ncp_union]
+setkey(ev_ncp, representation)
+ev_rows <- c("Northwestern India\nloss, 2002-2008", "Pakistan, Indus plain\nloss, 2003-2016",
+             "Murray-Darling\nloss, 2002-2008", "North China Plain\ngain, 2020-2024")
+ev_checks <- c("Total water\nstorage", "Groundwater\n(GLDAS-Noah)",
+               "Groundwater\n(ERA5-Land)", "Longer record,\ntotal storage",
+               "with the\npublished sign")
+ev_grp <- c("Share of recipes returning the published sign", "Share of wells")
+ev_w <- data.table(
+  case = factor(ev_rows, levels = rev(ev_rows)),
+  tws = c(ca[.(ev_three, "claim", "TWS"), share_loss], ev_ncp["TWS", f_yes]),
+  gldas = c(ca[.(ev_three, "claim", "GWS_GLDAS"), share_loss], ev_ncp["GWS_GLDAS", f_yes]),
+  era5 = c(ca[.(ev_three, "claim", "GWS_ERA5"), share_loss], ev_ncp["GWS_ERA5", f_yes]),
+  longer = c(ca[.("india_trans", "full", "TWS"), share_loss],
+             ca[.("pakistan_indus", "longer", "TWS"), share_loss],
+             ca[.("murray", "full", "TWS"), share_loss], NA),
+  longer_period = c("2002-2025", "2003-2022", "2002-2025", NA),
+  wells = c(in_ev[.("matched", "primary", "Trans Gangetic Plain"), p_loss], NA,
+            mu_ev[.("policy", "primary", "Riverine Plains union"), p_loss],
+            ncp_n1[group == ncp_union & rule == "primary" & stratum == "all", share_cell]),
+  wells2 = c(ib_ev[.("policy", "primary"), p_loss], NA, NA, NA),
+  wells_period = c(NA, NA, "2003-2016", NA))
+print(ev_w, digits = 3)
+ev_cases <- rbind(
+  ev_w[, .(case, check = ev_checks[1], share = tws, label = sprintf("%.0f%%", 100 * tws))],
+  ev_w[, .(case, check = ev_checks[2], share = gldas,
+           label = sprintf("%.0f%%", 100 * gldas))],
+  ev_w[, .(case, check = ev_checks[3], share = era5, label = sprintf("%.0f%%", 100 * era5))],
+  ev_w[, .(case, check = ev_checks[4], share = longer,
+           label = fifelse(is.na(longer), "too recent",
+                           sprintf("%.0f%%\n(%s)", 100 * longer, longer_period)))])
+ev_cases[, answer := fcase(is.na(share), ev_lev[3], share >= 0.95, ev_lev[1],
+                           default = ev_lev[2])]
+ev_cases <- rbind(
+  ev_cases[, .(case, check, answer, label, group = ev_grp[1])],
+  ev_w[, .(case, check = ev_checks[5],
+           answer = fcase(is.na(wells), ev_lev[3],
+                          wells >= 2 / 3 & (is.na(wells2) | wells2 >= 2 / 3), ev_lev[1],
+                          default = ev_lev[2]),
+           label = fcase(is.na(wells), "no records",
+                         !is.na(wells2), sprintf("%.0f%%*, %.0f%%", 100 * wells, 100 * wells2),
+                         !is.na(wells_period), sprintf("%.0f%%\n(%s)", 100 * wells,
+                                                       wells_period),
+                         default = sprintf("%.0f%%", 100 * wells)),
+           group = ev_grp[2])])
+ev_cases[, `:=`(check = factor(check, levels = ev_checks),
+                answer = factor(answer, levels = ev_lev),
+                group = factor(group, levels = ev_grp))]
+print(dcast(ev_cases, case ~ check, value.var = "label"))
+setkey(ev_cases, case, check)
+stopifnot(ev_cases[.(ev_rows[1]), all(answer == ev_lev[1])],
+          match(ev_cases[.(ev_rows[2]), answer], ev_lev) == c(2, 2, 2, 1, 3),
+          match(ev_cases[.(ev_rows[3]), answer], ev_lev) == c(1, 1, 1, 2, 1),
+          match(ev_cases[.(ev_rows[4]), answer], ev_lev) == c(1, 1, 2, 3, 1),
+          sprintf("%.2f", ev_w$tws) == c("1.00", "0.76", "1.00", "1.00"),
+          sprintf("%.2f", ev_w$gldas) == c("1.00", "0.81", "1.00", "1.00"),
+          sprintf("%.2f", ev_w$era5) == c("1.00", "0.87", "1.00", "0.83"),
+          sprintf("%.2f", ev_w$longer[1:3]) == c("1.00", "1.00", "0.24"),
+          sprintf("%.2f", ev_w$wells[c(1, 3, 4)]) == c("0.69", "0.74", "0.85"),
+          sprintf("%.2f", ev_w$wells2[1]) == "0.74",
+          in_ev[.("matched", "primary", "Trans Gangetic Plain"), evidence] == "clear_loss",
+          ib_ev[.("policy", "primary"), evidence] == "clear_loss",
+          mu_ev[.("policy", "primary", "Riverine Plains union"), evidence] == "clear_loss",
+          ncp_n1[group == ncp_union & rule == "primary" & stratum == "all", verdict] ==
+            "consistent_yes")
+plot_ev_cases <- ggplot(ev_cases, aes(x = check, y = case, fill = answer)) +
+  geom_tile(colour = "white", linewidth = 0.8) +
+  geom_text(aes(label = label), size = 2.2, lineheight = 0.85) +
+  facet_grid(. ~ group, scales = "free_x", space = "free_x") +
+  scale_fill_manual(values = ev_col, limits = ev_lev, drop = FALSE, name = NULL) +
+  scale_x_discrete(position = "top", expand = c(0, 0)) +
+  scale_y_discrete(expand = c(0, 0)) +
+  labs(x = NULL, y = NULL) +
+  theme_AP() +
+  theme(legend.position = "bottom", legend.margin = margin(t = 0),
+        legend.box.spacing = unit(3, "pt"), strip.placement = "outside",
+        panel.border = element_blank(), axis.ticks = element_blank(),
+        axis.text.x = element_text(size = 6.5, lineheight = 0.85),
+        axis.text.y = element_text(size = 6.5, lineheight = 0.85),
+        strip.text.x = element_text(size = 6.5),
+        legend.text = element_text(size = 6.5),
+        plot.margin = margin(t = 2, r = 4, b = 0, l = 12))
+
+plot_grid(plot_ev_claims, plot_ev_cases, ncol = 1, labels = "auto",
+          rel_heights = c(0.37, 0.63))
+```
+
+\newpage
+
+# Numbers in the Discussion
+
+Aquifers whose verdict holds under every check, wrong groundwater signs on the control Earths where the recipes split, stability of the list of the ten fastest-depleting aquifers, and the grid of the Discussion figure.
+
+```{r discussion-numbers, dependson=c("gws-strata","wc-truth"), cache.extra=file.mtime(list.files(here::here("datasets", "output", "well_corroboration"), pattern = "(well_evidence|_coverage)\\.csv$", recursive = TRUE, full.names = TRUE))}
+
+# NUMBERS IN THE DISCUSSION ####################################################
+
+# Aquifers with a robust verdict ------------------------------------------------
+
+.cons <- function(v) max(mean(v > 0), mean(v < 0))
+disc_aq <- gsx[!is.na(trend_cm_yr), .(
+  med_t = median(trend_cm_yr), med_g = median(gws_g), med_e = median(gws_e),
+  s_t = .cons(trend_cm_yr), s_g = .cons(gws_g), s_e = .cons(gws_e)),
+  by = Study_area]
+disc_robust <- disc_aq[abs(med_t) >= 0.35 & s_t >= 0.95 & s_g >= 0.95 &
+                         s_e >= 0.95 & sign(med_g) == sign(med_e)]
+print(disc_robust[order(med_g), .(Study_area, med_t, med_g, med_e)])
+disc_lose <- disc_robust[med_g < 0, Study_area]
+stopifnot(nrow(disc_robust) == 11L, length(disc_lose) == 7L,
+          disc_robust[med_g > 0, .N] == 4L,
+          setequal(sub(".*\\((.*)\\)$", "\\1", disc_lose[grepl("\\(", disc_lose)]),
+                   c("Ram-Saq Aquifer System", "Indus Basin", "Indo-Gangetic Plain",
+                     "High Plains")),
+          "Wadi As-Sirhan Basin" %in% disc_lose)
+
+# Wrong groundwater signs on the control Earths by recipe agreement -------------
+
+disc_ce <- wc_ce_p[representation == "GWS_GLDAS",
+                   .(n_wrong = sum(!correct), n_wrong_split = sum(!correct & s < 0.95))]
+print(disc_ce)
+stopifnot(disc_ce$n_wrong == 63L, disc_ce$n_wrong_split == 61L)
+
+# Ten fastest-depleting aquifers per fully corrected recipe ---------------------
+
+.rk <- c("centre", "truncation", "filter", "gia_model", "c20_treatment",
+         "c30_treatment", "geocenter")
+disc_top <- rbindlist(lapply(c(GWS_GLDAS = "gws_g", GWS_ERA5 = "gws_e"), function(v) {
+  t10 <- gsx[fully == TRUE][order(get(v)), head(.SD, 10L), by = .rk,
+                            .SDcols = "Study_area"]
+  n_rec <- nrow(unique(t10[, .rk, with = FALSE]))
+  t10[, .N, by = Study_area][, .(n_recipes = n_rec, n_listed = .N,
+                                 n_every = sum(N == n_rec))]
+}), idcol = "representation")
+print(disc_top)
+stopifnot(disc_top$n_recipes == c(180L, 180L), disc_top$n_listed == c(19L, 22L),
+          disc_top$n_every == c(5L, 3L))
+
+# Discussion figure: aquifers by boundary and by usable well records -------------
+
+# Wells available: at least 10 wells, each with at least 10 annual values spanning
+# at least 10 years in 2003-2022, in any of the well sources analysed.
+.wd <- here::here("datasets", "output", "well_corroboration")
+disc_wells <- rbindlist(list(
+  fread(file.path(.wd, "well_evidence.csv"))[window == "matched",
+                                             .(Study_area, q = n_wells)],
+  fread(file.path(.wd, "india", "india_coverage.csv"))[window == "matched",
+                                                       .(Study_area, q = qualifying)],
+  fread(file.path(.wd, "india_bgs", "india_bgs_coverage.csv"))[window == "matched",
+                                                               .(Study_area, q = qualifying)],
+  fread(file.path(.wd, "murray", "murray_coverage.csv"))[window == "matched",
+                                                         .(Study_area, q = qualifying)]))
+disc_aq[, `:=`(above = abs(med_t) >= 0.35,
+               wells = Study_area %in% disc_wells[q >= 10L, Study_area])]
+disc_grid <- disc_aq[, .N, keyby = .(above, wells)]
+print(dcast(disc_grid, above ~ wells, value.var = "N"))
+stopifnot(disc_grid[.(TRUE, TRUE), N] == 14L, disc_grid[.(TRUE, FALSE), N] == 13L,
+          disc_grid[.(FALSE, TRUE), N] == 17L, disc_grid[.(FALSE, FALSE), N] == 29L,
+          round(10 * 29 / 73) == 4)
+```
+
+\newpage
 
 # Numbers in the text
 
-Every assertion below is a value printed in the manuscript or the SM. A
-failed assertion
+Every assertion below is a value printed in the manuscript or the SM. A failed assertion
 aborts the knit.
 
-```{r assert-numbers, dependson=c("ce-rolling-attribution", "leakage-median", "common-months", "noise-boundary", "sign-paradox-stats","boundary-ci","sa-boundary-ci","well-binomial","tier2-stats","aquifer-decomp","ce-load","global-counts","literature-stats","claims-gws","corpus-recipe-prevalence","robustness-lit-weights","aquifer-regimes","policy-context-stats","gws-strata","gws-strata-report","gws-exposure")}
+```{r assert-numbers, dependson=c("leakage-median", "common-months", "noise-boundary", "sign-paradox-stats","boundary-ci","sa-boundary-ci","well-binomial","tier2-stats","aquifer-decomp","ce-load","literature-stats","claims-gws","corpus-recipe-prevalence","robustness-lit-weights","aquifer-regimes","policy-uptake-stats","policy-context-stats","gws-strata","gws-strata-report","gws-exposure","load-section1","load-tier-a-276","case-assessments","rolling-windows","robustness-1deg-gain","tab-paradox-robustness","fig-tier2-size-check")}
 
 # ASSERTIONS ##################################################################
 
@@ -4611,29 +4544,18 @@ stopifnot(round(100 * mean(u_a$dissent)) == 21L,
 # Control Earth (MS + SM) -----------------------------------------------------
 stopifnot(all(ce_gate$pass))
 
-## Recovery crossings on the sign-imbalanced graded planet (69 depleting,
-## 4 recovering). The 95% crossing lies beyond the planted 0.05-3.0 range.
+## 90% recovery crossing on the sign-imbalanced graded planet (69 depleting,
+## 4 recovering).
 
-stopifnot(round(ce_floor$s50, 2)    == 0.04,
-          round(ce_floor$s50_lo, 2) == 0.01,
-          round(ce_floor$s50_hi, 2) == 0.07,
-          round(ce_floor$s90, 2)    == 0.75,
+stopifnot(round(ce_floor$s90, 2)    == 0.75,
           round(ce_floor$s90_lo, 2) == 0.47,
-          round(ce_floor$s90_hi, 2) == 1.50,
-          round(ce_floor$s95, 1)    == 2.1,
-          round(ce_floor$s95_lo, 1) == 1.1,
-          round(ce_floor$s95_hi, 1) == 8.4)
+          round(ce_floor$s90_hi, 2) == 1.50)
 ## Attenuation on the sign-imbalanced graded planet.
 att <- ce_score[abs(tau_true) > 0.5, median(median_rec / tau_true)]
 stopifnot(round(att, 2) == 0.43)
-brk <- ce_score[, mean(tau_true >= q25 & tau_true <= q75)]
-stopifnot(round(brk, 2) == 0.40)
 stopifnot(round(ce_bnd, 2) == c(0.34, 0.41, 0.30))
-stopifnot(ce_roll[dataset == "real_earth", win_flip] == 68,
-          ce_roll[dataset != "real_earth", sort(win_flip)] == c(62, 69, 72))
 vv <- ce_vvmc[planet == "graded_floor_v3" & sy == 0.15]
-stopifnot(round(vv[metric == "false_valid_pct", mean])  == 1,
-          round(vv[metric == "missed_valid_pct", mean]) == 72,
+stopifnot(round(vv[metric == "missed_valid_pct", mean]) == 72,
           round(vv[metric == "well_wrong_gw_pct", mean]) == 20)
 vva <- ce_vvaq[!is.na(agree), .(pct = round(100 * mean(agree)), .N),
                by = grace_detectable]
@@ -4641,9 +4563,7 @@ stopifnot(vva[grace_detectable == TRUE, pct]  == 69,
           vva[grace_detectable == FALSE, pct] == 54)
 stopifnot(max(ce_skill$acc_sub) < 0.95,
           round(max(ce_skill$acc_sub), 3)    == 0.939,
-          round(median(ce_skill$acc_sub), 3) == 0.816,
-          sum(ce_skill$fully_corrected)      == 180,
-          round(mean(ce_split$acc_holdout), 3) == 0.746)
+          sum(ce_skill$fully_corrected)      == 180)
 
 # Repeated split-half CV (MS; 200 stratified splits, seed 71) ------------------
 .rcv <- function(qn, cl) ce_rcv[quantity == qn][[cl]]
@@ -4654,7 +4574,7 @@ stopifnot(round(.rcv("top20_holdout", "median"),   3) == 0.854,
           round(.rcv("baseline_holdout", "lo"),    3) == 0.743,
           round(.rcv("baseline_holdout", "hi"),    3) == 0.864)
 
-# Sign-balanced planets (MS + SM; amendment 01) --------------------------------
+# Sign-balanced planets (MS + SM) ----------------------------------------------
 # Same per-aquifer magnitudes as graded_floor_v3, signs re-randomised.
 
 .bal <- function(p, col) ce_bal[planet == p][[col]]
@@ -4663,16 +4583,13 @@ stopifnot(round(.rcv("top20_holdout", "median"),   3) == 0.854,
 ## 7 of 73 aquifers fall below R = 1.
 stopifnot(round(.bal("graded_balanced_v1", "boundary"), 2) == 0.35,
           round(.bal("graded_balanced_v2", "boundary"), 2) == 0.35,
-          is.na(.bal("graded_balanced_v3", "boundary")),
-          round(.bal("graded_balanced_v1_reversed", "boundary"), 2) == 0.32)
+          is.na(.bal("graded_balanced_v3", "boundary")))
 
-## Recovery, attenuation and class-neutral accuracy by sign layout.
+## Recovery (MS Fig. 4c) and attenuation by sign layout.
 stopifnot(round(vapply(c("graded_floor_v3", bal3), .bal, numeric(1),
                        col = "median_p_sign"), 2) == c(0.90, 0.77, 0.69, 0.62),
           round(vapply(c("graded_floor_v3", bal3), .bal, numeric(1),
-                       col = "attenuation"), 2) == c(0.43, 0.33, 0.23, 0.16),
-          round(vapply(c("graded_floor_v3", bal3), .bal, numeric(1),
-                       col = "balanced_acc"), 2) == c(0.72, 0.71, 0.64, 0.60))
+                       col = "attenuation"), 2) == c(0.43, 0.33, 0.23, 0.16))
 
 ## Sign recovery below 0.25 cm/yr.
 stopifnot(round(ce_bbins[planet == "graded_floor_v3" & bin == "<=0.25",
@@ -4687,14 +4604,11 @@ stopifnot(round(ce_bflr[subset == "graded_balanced_v1", s90], 2) == 2.40,
             c(1.10, 7.15),
           ce_bflr[subset %in% bal3[2:3], s90] > 3)
 
-## Sign interleaving, and the shift under a new noise draw against the shift
-## between sign layouts.
+## Sign interleaving, and the shift under a new noise draw.
 stopifnot(ce_intl[planet == "graded_floor_v3", n_within_500km] == 0L,
           ce_intl[planet %in% bal3, n_within_500km] == c(37L, 47L, 50L),
           round(abs(.bal("graded_balanced_v3", "median_p_sign") -
-                    .bal("graded_balanced_v3_noise2", "median_p_sign")), 2) == 0.03,
-          round(abs(.bal("graded_balanced_v1", "median_p_sign") -
-                    .bal("graded_balanced_v3", "median_p_sign")), 2) == 0.15)
+                    .bal("graded_balanced_v3_noise2", "median_p_sign")), 2) == 0.03)
 
 ## Groundwater subtraction. The planets' hydrology is GLDAS-Noah, so the GLDAS
 ## arm is correct by construction and is an upper bound.
@@ -4703,78 +4617,75 @@ aux_ok <- data.table::dcast(
   planet ~ estimator, value.var = "n")
 stopifnot(aux_ok[match(bal3, planet), era5]  == c(52L, 43L, 43L),
           aux_ok[match(bal3, planet), gldas] == c(60L, 49L, 47L),
-          aux_ok[match(bal3, planet), none]  == c(56L, 50L, 41L))
+          aux_ok[match(bal3, planet), none]  == c(56L, 50L, 41L),
+          round(100 * aux_ok[match(bal3, planet), none] / 73) == c(77, 68, 56))
+## Signs right with GLDAS-Noah and wrong with ERA5-Land, and those with a planted
+## groundwater trend below 0.5 cm/yr.
+aux_w <- data.table::dcast(ce_aux, planet + aquifer_idx + tau_gw ~ estimator,
+                           value.var = "median_sign_ok")
+stopifnot(aux_w[gldas & !era5, c(.N, sum(abs(tau_gw) < 0.5))] == c(37L, 34L))
 
-# Crossed planet: composition of the answer key --------------------------------
-# The planted groundwater layer is depleting on all 73 aquifers.
-stopifnot(ce_gwk[tau_gw_cm_yr < 0, .N] == 73L,
-          ce_gwk[tau_gw_cm_yr > 0, .N] == 0L)
+## Eight planets are scored. The graded planet has 69 depleting and 4 recovering
+## aquifers.
+stopifnot(data.table::uniqueN(c("pilot", "graded2", ce_bal$planet)) == 8L,
+          ce_score[, c(sum(tau_true < 0), sum(tau_true > 0))] == c(69L, 4L))
+## Boundary intervals per planet (MS Fig. 4a), and the aquifers below R = 1 on
+## the third balanced planet.
+stopifnot(round(ce_bnd_ci["lo", ], 2) == c(0.26, 0.27, 0.25),
+          round(ce_bnd_ci["hi", ], 2) == c(0.41, 0.68, 0.34),
+          round(ce_bal[match(bal3[1:2], planet), boundary_lo], 2) == c(0.28, 0.28),
+          round(ce_bal[match(bal3[1:2], planet), boundary_hi], 2) == c(0.43, 0.51),
+          ce_bal3[, sum((q75 - q25) / abs(median_rec) < 1)] == 7L)
+## Calibration gate (SM table of the gate).
+stopifnot(round(ce_gate$real, 2) == c(1, 0.45, 1, -0.20),
+          round(ce_gate$synthetic, 2) == c(1.04, 0.34, 1.19, -0.03))
+## Share of single recipes that the recipe-median beats below 0.75 cm/yr (SM).
+stopifnot(round(100 * mean(ce_skill$acc_sub < ce_score[
+  abs(tau_true) < 0.75, mean(sign(median_rec) == sign(tau_true))])) == 94)
 
 # Exterior ring per recipe (SM S1.4) ------------------------------------------
-stopifnot(abs(ring_med_abs - 0.015) < 5e-4, abs(ring_med_iqr - 0.043) < 1e-3,
-          ring_sign_diff == 2L, ring_same_90 == 68L)
+stopifnot(abs(ring_med_abs - 0.015) < 5e-4, ring_same_90 == 68L,
+          lmw73[, sum(sign_change_int, na.rm = TRUE)] == 2L,
+          setequal(lmw73[sign_change_int == TRUE, Study_area],
+                   c("Eastern Eromanga Basin (Great Artesian Basin)",
+                     "Eastside Lower Indus Valley (Indus Basin)")))
 
 # Common-month sensitivity (Methods; SM Table S1 row) -------------------------
-stopifnot(cm_n_months == 241L, cm_n_spans == 56L, cm_same_class, cm_sign_chg == 1L,
+stopifnot(cm_n_months == 241L, cm_n_spans == 56L, cm_same_class,
           round(cm_bnd$est, 2) == 0.35)
 
-# Noise criterion (SM S1.7): 2x2 heuristic counts and the both-signs count --
-stopifnot(nb_both == 38L, nb_none == 15L, nb_noise == 2L, nb_recipe == 18L,
-          nb_union == 58L, nb_both_signs == 39L, nb_one_sign == 33L,
-          nb_no_sig == 1L, round(nb_th_med, 2) == 0.24)
-
-# Rolling-window flips against the truth (D061; MS window paragraph, SM S1.8) --
-stopifnot(all(ce_ratt$rec_flip == c(62L, 72L, 69L, 71L, 72L)),
-          all(ce_ratt$truth_flip == c(27L, 54L, 47L, 53L, 53L)),
-          all(ce_ratt$rec_flip_truth_stable == c(36L, 19L, 23L, 19L, 20L)),
-          all(ce_ratt$windows == 1095L),
-          all(round(ce_ratt$pct_wrong) %in% 19:26),
-          all(ce_ratt$wrong_windows_spanning / ce_ratt$wrong_windows > 0.99),
-          ce_rrep$wrong_both_windows == 167L, ce_rrep$wrong_one_windows == 231L)
+# Noise criterion (SM text on stochastic trend error): 18, 15 and 39 aquifers ---
+stopifnot(nb_recipe == 18L, nb_none == 15L, nb_both_signs == 39L)
 
 # Bibliometric arm (MS Results/Methods + SM tables; adjudicated corpus) --------
 stopifnot(n_bib_unique == 375, n_prev == 97)
+# Policy uptake (MS Consequences; SM bibliometric text): 120 documents, 33 papers, 160
+# citations; the four management cases (IGP, Indus, Murray, North China Plain) hold half.
+pol_case <- pol_docs[grepl("igp|indus|murray|north_china_plain", region), .N]
+stopifnot(n_docs == 120L, n_papers == 33L, n_citations == 160L,
+          pol_case == 78L, round(100 * pol_case / n_citations) == 49)
 # One record per article, and only claims comparable with a window trend
 # (record_adjudication.csv).
 stopifnot(nrow(bib_in) == 62,
           data.table::uniqueN(bib_in$oa_id) == 62,
-          data.table::uniqueN(bib_in$data_window) == 45,
-          n_fp_papers == 54L, n_fp_outside == 8L, nrow(fp_keys) == 22L,
-          data.table::uniqueN(fp_members$Study_area) == 37L)
+          n_fp_papers == 54L)
 # Method support: the risk statistic is defined only where the recipe space can
 # represent the paper's stated method (method_adjudication.csv).
 stopifnot(sum(bib_in$method_supported) == 28L,
-          nrow(sign_flip_all) == 20L,
           nrow(sign_flip_unsupported) == 34L,
           n_directional == 12L)
-# Claim-relative sign-flip risk on each paper's own footprint (Results, Fig 5a).
-reg_med <- sign_flip_per_paper[!is.na(worst_risk), .(
-  n = .N, med = stats::median(worst_risk), n25 = sum(worst_risk >= 0.25)),
-  keyby = region_label]
-stopifnot(nrow(reg_med) == 4L, sum(reg_med$n) == 12L,
-          sum(reg_med$n25) == 0L,
-          sign_flip_per_paper[!is.na(worst_risk), sum(worst_risk == 0)] == 11L,
-          round(sign_flip_per_paper[!is.na(worst_risk), max(worst_risk)], 3) == 0.003,
-          sum(sign_flip_all$spans_zero, na.rm = TRUE) == 4L)
-# The records whose method the space cannot represent, against the full
-# ensemble (Results, Methods).
-stopifnot(sign_flip_unsupported[!is.na(sign_flip_risk), .N] == 20L,
-          sign_flip_unsupported[sign_flip_risk >= 0.25, .N] == 1L,
-          round(sign_flip_unsupported[region_label == "Indus" &
-                  !is.na(sign_flip_risk), stats::median(sign_flip_risk)], 2) == 0.17)
 # Rodell et al. 2009: every recipe of the full ensemble returns depletion on
 # the study's footprint and window (Results, policy uptake).
 stopifnot(sign_flip_unsupported[paper_id == 131L, n_matched] == 1920L,
           sign_flip_unsupported[paper_id == 131L, frac_neg] == 1)
-# The same statistic in groundwater space (Methods).
-stopifnot(gws_n == 12L, gws_n25 == 0L, gws_max < 0.01)
-# Murray example on Leblanc's footprint (Results, Fig 5d).
-stopifnot(length(we_polys) == 9L, round(we_gain) == 76, round(we_leb_dep) == 100)
+# Murray-Darling on Leblanc's footprint (MS Consequences; SM Fig. S9b).
+stopifnot(round(we_gain) == 76, round(we_leb_dep) == 100)
 stopifnot(all(prev_unrep_n == c(4, 26, 10, 62, 45, 88, 49)))
 stopifnot(round(as.numeric(lw_bnd[[2]]), 2) == 0.27,
           round(as.numeric(lw_bnd[[3]]), 2) == 0.41,
           lw_wmin == 8, lw_wmax == 66)
-stopifnot(n_A == 15, n_B == 33, n_C == 2, n_D == 23)
+# One in three aquifers lacks GRACE studies and is sign-paradoxical (MS Fig. 6).
+stopifnot(n_D == 23L, round(100 * n_D / 73) == 32)
 stopifnot(n_evid == 22, n_rec == 6)
 
 # Groundwater-stratified paradox (counts are bootstrap-free) ------------------
@@ -4782,58 +4693,111 @@ stopifnot(gws_strata_tab[universe == "full",  c(tws, gldas, era5, X, s3)] ==
             c(56, 50, 61, 48, 44),
           gws_strata_tab[universe == "fully", c(tws, gldas, era5, X, s3)] ==
             c(40, 37, 51, 32, 29),
-          gws_strata_tab[universe == "clean50", c(tws, gldas, era5, X, s3)] ==
-            c(52, 44, 57, 41, 36),
           gws_strata_tab[universe == "attested", c(tws, gldas, era5, X, s3)] ==
-            c(33, 33, 42, 28, 26),
-          gws_strata_tab[universe == "combo90", c(n_rec, tws, gldas, era5, X, s3)] ==
-            c(90, 27, 23, 35, 17, 14))
-stopifnot(round(gws_strata_tab$bnd_t, 2) == c(0.35, 0.15, 0.28, 0.14, 0.09),
-          round(gws_strata_tab$bnd_g, 2) == c(0.30, 0.17, 0.24, 0.18, 0.13),
-          round(gws_strata_tab$bnd_e, 2) == c(0.39, 0.16, 0.34, 0.19, 0.11))
-stopifnot(gws_severity[universe == "full",    c(X_05, s3_05, X_10, s3_10)] ==
-            c(38, 34, 30, 24),
-          gws_severity[universe == "fully",   c(X_05, s3_05, X_10, s3_10)] ==
-            c(21, 16, 16, 11),
-          gws_severity[universe == "clean50", c(X_05, s3_05, X_10, s3_10)] ==
-            c(33, 30, 25, 21),
-          gws_severity[universe == "attested", c(X_05, s3_05, X_10, s3_10)] ==
-            c(21, 19, 21, 19),
-          gws_severity[universe == "combo90", c(X_05, s3_05, X_10, s3_10)] ==
-            c(12, 12, 10, 9),
-          gws_severity$X_any == gws_strata_tab$X,
-          gws_severity$s3_any == gws_strata_tab$s3)
+            c(33, 33, 42, 28, 26))
+stopifnot(round(gws_strata_tab$bnd_t, 2) == c(0.35, 0.15, 0.14),
+          round(gws_strata_tab$bnd_g, 2) == c(0.30, 0.17, 0.18),
+          round(gws_strata_tab$bnd_e, 2) == c(0.39, 0.16, 0.19))
 stopifnot(nrow(attested_recipes) == 126L)
 stopifnot(est_glob$n == 140160L, round(100 * est_glob$agree, 1) == 97.6,
           est_glob$par[["ols"]] == 56L, est_glob$par[["theilsen"]] == 56L,
-          est_glob$par[["seasonal"]] == 55L, est_glob$n_aq_any == 56L)
-stopifnot(gws_expo[bound_cmyr >= 0.35, .N] == 28L,
-          gws_expo[bound_cmyr >= 0.10, .N] == 40L,
-          gws_screen[universe == "full",
-            c(X, s3, X_low035, s3_low035, X_low010, s3_low010,
-              X_immune, s3_immune, X_immune05, s3_immune05)] ==
-            c(48, 44, 31, 29, 22, 20, 29, 26, 18, 15),
-          gws_screen[universe == "fully",
-            c(X, s3, X_low035, s3_low035, X_immune, s3_immune,
-              X_immune05, s3_immune05)] ==
-            c(32, 29, 21, 19, 13, 10, 5, 2))
-stopifnot(gws_categories[order(-N), N] == c(48, 15, 7, 2, 1))
-stopifnot(round(stats::median(gws_pairflip$flip), 2) == 0.15,
-          sum(gws_pairflip$flip > 0.05) == 53,
-          sum(gws_pairflip$flip > 0.10) == 43)
-stopifnot(round(stats::median(gws_attrib$iqr_g), 2) == 0.34,
-          round(stats::median(gws_attrib$iqr_e), 2) == 0.33,
-          round(stats::median(gws_attrib$disp), 2)  == 0.17)
+          est_glob$par[["seasonal"]] == 55L)
+stopifnot(gws_screen[, c(s3, s3_low035)] == c(44, 29))
+
+# Example cell of the choice-space figure (MS) ---------------------------------
+# 777 of the 1,920 recipes return a negative trend.
+stopifnot(nrow(recipe_fam) == 1920L,
+          sum(recipe_fam$flip_trend_cm_yr < 0) == 777L,
+          round(100 * mean(recipe_fam$flip_trend_cm_yr < 0)) == 40,
+          round(range(recipe_fam$flip_trend_cm_yr), 1) == c(-0.5, 2.5))
+
+# Months of the record (Methods) ------------------------------------------------
+# Months with a solution at the three centres at degree 60, and months valid in
+# every recipe.
+months_ok <- merge(flip_ts, recipe_fam[, .(recipe, centre, truncation)],
+                   by = "recipe")[, .(ok = all(is.finite(ewh_cm))),
+                                  by = .(date, centre, truncation)]
+stopifnot(ca[period == "full", all(calendar_months == 272L)],
+          months_ok[truncation == 60, sum(ok), by = date][, sum(V1 == 3L)] == 250L,
+          months_ok[, all(ok), by = date][, sum(V1)] == 241L)
+
+# Sign paradox, further counts (MS + SM) ----------------------------------------
+stopifnot(.spans[area_km2 >= 1e5, c(sum(spans), .N)] == c(21L, 28L),
+          round(1 / stats::median(sign_paradox$sign_flips)) == 7,
+          sum(sign_paradox$sign_agree < 0.55) == 4L,
+          sprintf("%.3f", sort(sign_paradox$sign_agree)[1:4]) ==
+            c("0.502", "0.515", "0.518", "0.523"))
+
+# 276-aquifer cohort and leakage test (MS + SM) ---------------------------------
+stopifnot(nrow(gradient_data_276) == 276L,
+          sum(gradient_data_276$tier == "tier2") == 203L,
+          round(b_iqr, 3) == -0.085,
+          round(bfit_fp$b, 2) == -0.11, round(bfit_nf$b, 2) == -0.13,
+          lk$n == 159L, lk$pct_spans_zero == c(80.5, 80.5, 79.9),
+          lmw73[, sum(!sign_change_int)] == 71L,
+          round(as.numeric(bnd_ta_loess$est), 2) == 0.34,
+          round(as.numeric(bnd_ta_sa095_loess$est), 2) == 0.49)
+
+# Boundary intervals (MS Table 1; SM table of the robustness variants) ----------
+stopifnot(gws_strata_tab$n_rec == c(1920L, 180L, 126L),
+          round(gws_strata_tab$bnd_t_lo, 2) == c(0.28, 0.11, 0.09),
+          round(gws_strata_tab$bnd_t_hi, 2) == c(0.42, 0.24, 0.23),
+          round(gws_strata_tab$bnd_g_lo, 2) == c(0.24, 0.12, 0.12),
+          round(gws_strata_tab$bnd_g_hi, 2) == c(0.35, 0.26, 0.26),
+          round(gws_strata_tab$bnd_e_lo, 2) == c(0.30, 0.10, 0.10),
+          round(gws_strata_tab$bnd_e_hi, 2) == c(0.50, 0.34, 0.34),
+          round(c(cm_bnd$lo, cm_bnd$hi), 2) == c(0.29, 0.42),
+          sum(lw_aq$min_w > 0) == 56L, round(as.numeric(lw_bnd$est), 2) == 0.33,
+          rob_d1$n_par == 56L,
+          round(c(rob_d1$bnd, rob_d1$bnd_lo, rob_d1$bnd_hi), 2) == c(0.35, 0.28, 0.43),
+          rob_gn$n_par == 57L,
+          round(c(rob_gn$bnd, rob_gn$bnd_lo, rob_gn$bnd_hi), 2) == c(0.35, 0.29, 0.43),
+          round(.go / 100 * .nq) == 54L, round(.gfo / 100 * .nq) == 19L)
+
+# Well validation and rolling windows, further values (MS + SM) -----------------
+stopifnot(round(wbin$below$p, 2) == 0.46,
+          round(c(wbin$above$pct, wbin$below$pct)) == c(68, 51),
+          length(rw_grp_strong) == 37L, length(rw_grp_weak) == 36L)
+
+# Variance decomposition, further values (MS + SM) ------------------------------
+stopifnot(round(gm("gia_model") + gm("geocenter"), 2) == 0.46,
+          round(100 * decomp_long[term == "centre x filter", mean(frac)], 1) == 2.3)
+
+# Bibliometric arm, further counts (MS Methods; SM) ------------------------------
+bib_unique <- unique(bib_all, by = "oa_id")
+stopifnot(n_bib_all == 404L,
+          bib_unique[, c(sum(!is.na(doi) & doi != ""),
+                         sum(is.na(doi) | doi == ""))] == c(356L, 19L),
+          bib_unique[, .N, keyby = paper_category][
+            c("own-SHM", "mascon", "downstream-use", "review", "non-GRACE"), N] ==
+            c(97L, 139L, 117L, 8L, 14L),
+          n_bib_own_shm == 102L, n_bib_own_shm_in_cohort == 66L,
+          n_alias == 4L, n_inelig == 7L)
+
+# Policy uptake, further counts (MS Methods; SM) ---------------------------------
+stopifnot(fl_citations == 133L, round(100 * fl_citations / n_citations) == 83,
+          n_docs_ok == 116L,
+          pol[flagship == 1, sum(n_policy_documents)] == 133L,
+          sort(pol[flagship == 1 & n_policy_documents > 0, n_policy_documents],
+               decreasing = TRUE) ==
+            c(40, 12, 12, 11, 11, 10, 9, 7, 4, 3, 3, 3, 2, 2, 1, 1, 1, 1),
+          pol_docs[policy_publisher != "", .N, by = policy_publisher][
+            order(-N)][1:5, N] == c(40L, 17L, 14L, 14L, 10L))
+
+# Reporting of the recipe in the corpus (MS Methods; SM) -------------------------
+stopifnot(round(prev_unrep_pct) == c(4, 27, 10, 64, 46, 91, 51),
+          n_gia_explicit_none == 2L, n_c20_explicit_orig == 0L,
+          n_geo_explicit_none == 0L,
+          c(n_out_centre, n_out_trunc, n_out_filter, n_out_gia) ==
+            c(13L, 19L, 56L, 18L))
 
 cat("All in-text numbers reproduced.\n")
 ```
 
-Not asserted (visible in chunk output above): the aridity gradient, the
-one-axis-at-a-time reversal shares, the mascon comparison counts, the
-per-window sign-flip risks and the corpus counts. The control-Earth
-statistics are asserted from the banked outputs in
-`control_earth/datasets/output/` (per-planet scores, rolling-window null
-summaries, well-validation Monte Carlo, per-recipe skill).
+Numbers of the sections on wells and on the management cases are asserted in their own chunks
+above. The control-Earth statistics are asserted from the banked outputs in
+`control_earth/datasets/output/` (per-planet scores, well-validation Monte Carlo, per-recipe
+skill).
 
 \newpage
 

@@ -1,0 +1,9 @@
+Study_area,window,bores,qualifying,signed,cells,mask_cells_with_wells,cells_in_mask,median_values,last_year_median,shallow,deep
+Eastern Riverine Plains (Murray Basin),matched,66,65,65,12,11,14,15.0,2017.0,15,50
+Northern Riverine Plains (Murray Basin),matched,29,29,29,5,4,8,16.0,2018.0,0,29
+Riverine Plains union (3 units),matched,249,227,227,28,24,41,14.0,2017.0,104,123
+Southern Riverine Plains (Murray Basin),matched,154,133,133,11,9,19,11.0,2013.0,89,44
+Eastern Riverine Plains (Murray Basin),policy,66,65,65,12,11,14,14.0,2016.0,15,50
+Northern Riverine Plains (Murray Basin),policy,29,29,29,5,4,8,14.0,2016.0,0,29
+Riverine Plains union (3 units),policy,249,226,226,28,24,41,14.0,2016.0,104,122
+Southern Riverine Plains (Murray Basin),policy,154,132,132,11,9,19,11.0,2013.0,89,43

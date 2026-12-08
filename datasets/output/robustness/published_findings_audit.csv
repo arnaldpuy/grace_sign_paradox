@@ -1,0 +1,33 @@
+paper_id,first_author,year,citations,region,claim,footprint,n_polygons,window,scope,n_matched,disclosed_share,full_share,gws_share,record_share,outcome,period
+10,Ahmed Mohamed,2022,42,Arabian,depleting,FP01,3,2002-04_2016-07,disclosed method representable,12,1,0.976041666666667,0.866145833333333,0.934895833333333,"robust in total storage, conditional in groundwater",not settled over 2002-2025
+18,Hussein A. Mohasseb,2024,9,Arabian,depleting,FP01,3,2002-04_2023-06,disclosed method representable,16,1,0.925520833333333,0.906770833333333,0.934895833333333,robust under the disclosed method only,not settled over 2002-2025
+29,Yuhao Xiong,2025,1,Arabian,depleting,FP01,3,2002-04_2022-12,disclosed method representable,1,1,0.929166666666667,0.888020833333333,0.934895833333333,robust under the disclosed method only,not settled over 2002-2025
+137,Di Long,2016,277,IGP,depleting,FP09,1,2003-01_2010-12,disclosed method representable,32,1,1,1,1,robust across the full ensemble,holds over 2002-2025
+148,Khandu,2016,101,IGP,depleting,FP13,2,2002-08_2014-09,disclosed method representable,48,1,1,1,1,robust across the full ensemble,holds over 2002-2025
+152,Beas Barik,2017,80,IGP,depleting,FP11,3,2002-04_2014-03,disclosed method representable,32,1,1,1,1,robust across the full ensemble,holds over 2002-2025
+185,Param K. Gautam,2017,22,IGP,depleting,FP15,1,2003-01_2012-12,disclosed method representable,64,1,1,1,1,robust across the full ensemble,holds over 2002-2025
+160,Soumendra N. Bhanja,2020,51,IGP,depleting,FP13,2,2003-01_2014-12,disclosed method representable,12,1,1,1,1,robust across the full ensemble,holds over 2002-2025
+146,Tandrila Sarkar,2020,118,IGP,depleting,FP14,2,2003-01_2016-12,disclosed method representable,64,1,1,1,1,robust across the full ensemble,holds over 2002-2025
+251,Naveed Iqbal,2016,65,Indus,depleting,FP18,4,2003-01_2010-12,disclosed method representable,64,1,1,1,1,robust across the full ensemble,holds over 2002-2025
+269,Lilu Cui,2023,6,Indus,depleting,FP17,7,2003-01_2021-12,disclosed method representable,1920,0.996875,0.996875,0.999479166666667,0.996875,robust across the full ensemble,holds over 2002-2025
+326,Daniel Rieser,2010,61,Murray,depleting,FP22,10,2003-01_2006-12,disclosed method representable,32,1,1,1,0.2625,robust across the full ensemble,majority opposite over 2002-2025
+9,Othman Fallatah,2017,48,Arabian,depleting,FP02,2,2002-04_2015-04,disclosed method not representable,,,0.985416666666667,0.777604166666667,0.945833333333333,"robust in total storage, conditional in groundwater",not settled over 2002-2025
+91,Vanessa da Conceição Osório,2021,3,Guarani,recovering,FP03,2,2013-01_2015-12,disclosed method not representable,,,1,0.983333333333333,0.653125,robust across the full ensemble,not settled over 2002-2025
+114,Hansheng Wang,2021,26,High Plains,depleting,FP08,5,2002-04_2017-06,disclosed method not representable,,,0.991666666666667,0.967708333333333,0.98125,robust across the full ensemble,holds over 2002-2025
+131,Matthew Rodell,2009,2845,IGP,depleting,FP09,1,2002-08_2008-10,disclosed method not representable,,,1,1,1,robust across the full ensemble,holds over 2002-2025
+133,V. M. Tiwari,2009,817,IGP,depleting,FP10,9,2002-04_2008-06,disclosed method not representable,,,1,1,1,robust across the full ensemble,holds over 2002-2025
+186,Natthachet Tangdamrongsub,2011,21,IGP,depleting,FP16,10,2002-04_2009-07,disclosed method not representable,,,1,1,1,robust across the full ensemble,holds over 2002-2025
+138,Jianli Chen,2014,270,IGP,depleting,FP12,7,2003-01_2012-12,disclosed method not representable,,,1,1,1,robust across the full ensemble,holds over 2002-2025
+153,Aarti Soni,2015,71,IGP,depleting,FP13,2,2003-01_2012-12,disclosed method not representable,,,1,1,1,robust across the full ensemble,holds over 2002-2025
+164,Qiujie Chen,2020,42,IGP,depleting,FP09,1,2002-04_2016-12,disclosed method not representable,,,1,1,1,robust across the full ensemble,holds over 2002-2025
+170,Ajish P. Saji,2020,36,IGP,depleting,FP11,3,2004-01_2015-01,disclosed method not representable,,,1,1,1,robust across the full ensemble,holds over 2002-2025
+177,Hua Xie,2020,31,IGP,depleting,FP11,3,2002-07_2011-06,disclosed method not representable,,,1,1,1,robust across the full ensemble,holds over 2002-2025
+243,D. K. Panda,2015,164,Indus,depleting,FP11,3,2003-01_2014-05,disclosed method not representable,,,1,1,1,robust across the full ensemble,holds over 2002-2025
+254,Naveed Iqbal,2017,51,Indus,depleting,FP19,2,2003-01_2010-12,disclosed method not representable,,,1,1,1,robust across the full ensemble,holds over 2002-2025
+279,Yahya Sattar,2021,0,Indus,depleting,FP17,7,2005-01_2015-12,disclosed method not representable,,,0.718229166666667,0.797916666666667,0.996875,conditional,holds over 2002-2025
+260,Gulraiz Akhter,2021,26,Indus,depleting,FP18,4,2016-01_2016-07,disclosed method not representable,,,0.827083333333333,0.992708333333333,1,conditional,holds over 2002-2025
+267,Vasaw Tripathi,2022,8,Indus,depleting,FP17,7,2002-04_2016-12,disclosed method not representable,,,0.766666666666667,0.843229166666667,0.996875,conditional,holds over 2002-2025
+339,Marc Leblanc,2008,0,Murray,depleting,FP21,9,2002-08_2007-07,disclosed method not representable,,,1,1,0.239583333333333,robust across the full ensemble,majority opposite over 2002-2025
+322,Marc Leblanc,2009,381,Murray,depleting,FP21,9,2002-08_2008-04,disclosed method not representable,,,1,1,0.239583333333333,robust across the full ensemble,majority opposite over 2002-2025
+329,Maike Schumacher,2016,15,Murray,depleting,FP21,9,2003-01_2009-12,disclosed method not representable,,,1,1,0.239583333333333,robust across the full ensemble,majority opposite over 2002-2025
+323,Maike Schumacher,2017,145,Murray,depleting,FP21,9,2003-01_2010-12,disclosed method not representable,,,1,1,0.239583333333333,robust across the full ensemble,majority opposite over 2002-2025

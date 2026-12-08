@@ -5,7 +5,7 @@ tier_a_rolling_windows.py + the `rolling-windows` chunk of
 code_grace_uncertainty_clean.Rmd) finds that the recipe-median trend reverses
 sign across 10-year windows for 68 of 73 Tier-1 aquifers, and that the
 sign-paradox share falls from 77% on the full record to 26% on the GRACE-FO
-window (SM10 Table: paradox robustness). On the synthetic planets the truth
+window (SM, table of the robustness variants). On the synthetic planets the truth
 is LINEAR (trend + seasonal cycle): every window flip and every window-to-
 window paradox change is, by construction, noise + recipe arithmetic. This
 script therefore provides the NULL distribution for both real results.

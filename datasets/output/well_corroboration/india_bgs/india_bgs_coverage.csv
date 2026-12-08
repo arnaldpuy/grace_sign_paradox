@@ -1,0 +1,7 @@
+Study_area,window,sites,qualifying,signed,cells,mask_cells_with_wells,cells_in_mask,median_values,last_year_min,last_year_max
+Eastside Middle Indus Plain (Indus Basin),matched,21,6,6,3,,,15.0,2017,2017
+Trans Gangetic Plain (Indo-Gangetic Plain),matched,665,189,187,37,34.0,40.0,13.0,2013,2017
+Upper Gangetic Plain (Indo-Gangetic Plain),matched,1,1,1,1,,,13.0,2015,2015
+Eastside Middle Indus Plain (Indus Basin),policy,21,6,6,3,,,14.0,2016,2016
+Trans Gangetic Plain (Indo-Gangetic Plain),policy,665,189,188,37,34.0,40.0,13.0,2013,2016
+Upper Gangetic Plain (Indo-Gangetic Plain),policy,1,1,1,1,,,13.0,2015,2015

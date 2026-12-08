@@ -47,8 +47,7 @@ GIA_FILES: dict[str, Path] = {
     "Caron_2018":      AUX_DIR / "Tellus_GIA_L3_CARON-2018_0.5-DEG_v1.0.nc",
     "Peltier_ICE6G_D": AUX_DIR / "Tellus_GIA_L3_PELTIER_ICE6G-D_0.5-DEG_v1.0.nc",
 }
-# DDK kernels are not yet on disk — see register entry to be added when
-# download_grace_aux.py is extended.
+# DDK kernels are not vendored: download_ddk.py fetches them into this folder.
 DDK_KERNEL_DIR = AUX_DIR / "ddk"
 
 # Geocenter coefficient files. GravIS (Dahle/Murböck, GFZ) is the primary

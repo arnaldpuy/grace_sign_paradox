@@ -16,3 +16,5 @@ shapely==2.1.2
 xarray==2026.4.0
 # rasterstats (climate_zones.py only) was absent from the environment that
 # generated the other shipped outputs and was installed afterwards.
+# The BGS workbook read by grace_pipeline/tier_a_well_india_bgs.py.
+openpyxl==3.1.5

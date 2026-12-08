@@ -1,0 +1,91 @@
+Study_area,wells,record_length,qualifying,signed,cells,median_readings,dug,deep,mask_cells_with_wells,cells_in_mask,cell_share,window,role
+Bari Doab (Indus Basin),263,51,50,49,7.0,41.0,34.0,16.0,3.0,13,0.23076923076923078,matched,border
+Barind Tract and Central Floodplains (Bengal Basin),107,33,33,33,5.0,35.0,21.0,12.0,3.0,9,0.3333333333333333,matched,other
+Central Cambay Basin (Cambay Basin),212,111,102,102,11.0,48.0,23.0,77.0,7.0,7,1.0,matched,other
+Central Coromandel Fractured Charnockite and Gneiss Aquifers (Coromandel Coastal Plain),221,95,94,90,13.0,63.0,55.0,39.0,6.0,6,1.0,matched,other
+Central Dharwar Craton Banded Gneiss Complex (Dharwar Craton Banded Gneiss Complex),773,381,248,245,37.0,57.0,143.0,105.0,27.0,27,1.0,matched,other
+Eastern Deccan Basalt Plateau (Deccan Plateau),209,121,101,98,15.0,59.0,74.0,27.0,8.0,8,1.0,matched,other
+Eastern Malwa Plateau (Malwa Plateau),113,75,72,70,15.0,70.5,50.0,22.0,10.0,10,1.0,matched,other
+Eastern Malwa Plateau Alluvial Aquifer (Malwa Plateau),150,42,41,40,9.0,50.0,23.0,18.0,5.0,5,1.0,matched,other
+Eastern Satpura Basalt Aquifers (Satpura Basalts),48,33,32,31,8.0,68.5,28.0,4.0,5.0,5,1.0,matched,other
+Eastern Vindhyan Basin,113,84,79,75,15.0,70.0,57.0,22.0,9.0,9,1.0,matched,other
+Eastside Middle Indus Plain (Indus Basin),99,62,59,59,10.0,61.0,47.0,12.0,6.0,19,0.3157894736842105,matched,border
+Indo-Gangetic Plain union (3 units),5253,1916,1841,1823,185.0,56.0,1349.0,492.0,164.0,166,0.9879518072289156,matched,union
+Kurnool Basin (Cuddapah Sedimentary Basin),52,16,14,14,5.0,71.0,13.0,1.0,4.0,5,0.8,matched,other
+Madhupur Tract and Eastern Floodplains (Bengal Basin),1,0,0,0,0.0,0.0,0.0,0.0,0.0,6,0.0,matched,other
+Malwa Plateau Gneiss Complex (Malwa Plateau),548,315,315,311,18.0,24.0,292.0,23.0,9.0,9,1.0,matched,other
+Middle Gangetic Plain (Indo-Gangetic Plain),1187,473,449,438,61.0,60.0,449.0,0.0,51.0,53,0.9622641509433962,matched,case
+North Rewa Basin (Son-Mahandai Valley Basins),72,35,31,31,8.0,74.0,27.0,4.0,5.0,5,1.0,matched,other
+Northcentral Coromandel Schist Aquifers (Coromandel Coastal Plain),97,24,12,12,6.0,46.0,10.0,2.0,5.0,5,1.0,matched,other
+Northcentral Deccan Basalt Plateau (Deccan Plateau),360,159,140,138,27.0,63.0,119.0,21.0,19.0,19,1.0,matched,other
+Northeastern Deccan Basalt Plateau (Deccan Plateau),482,264,250,240,27.0,64.0,186.0,64.0,16.0,16,1.0,matched,other
+Northern Dharwar Craton Banded Gneiss Complex (Dharwar Craton Banded Gneiss Complex),1155,494,302,301,29.0,52.0,59.0,243.0,22.0,22,1.0,matched,other
+Northern Hirri Basin (Chhattisgarh Basin),350,124,123,114,10.0,62.0,94.0,26.0,6.0,6,1.0,matched,other
+Northern Piedmont and Tista Fan (Bengal Basin),280,92,92,92,15.0,42.5,82.0,10.0,9.0,10,0.9,matched,other
+Northern Saurashtra Deccan Trap Basalts (Saurashtra Deccan Trap Basalts),67,55,53,53,7.0,67.0,37.0,14.0,6.0,6,1.0,matched,other
+Northwestern Deccan Basalt Plateau (Deccan Plateau),137,83,77,76,14.0,65.0,66.0,11.0,7.0,7,1.0,matched,other
+Northwestern Malwa Plateau (Malwa Plateau),358,254,250,248,13.0,24.0,214.0,36.0,7.0,7,1.0,matched,other
+Rechna Doab (Indus Basin),102,81,78,77,3.0,60.0,78.0,0.0,2.0,14,0.14285714285714285,matched,border
+Southcentral Deccan Basalt Plateau (Deccan Plateau),359,242,205,199,32.0,63.0,179.0,26.0,18.0,18,1.0,matched,other
+Southcentral Floodplains (Bengal Basin),207,68,68,66,7.0,36.5,11.0,57.0,3.0,11,0.2727272727272727,matched,other
+Southeastern Bengal Basin (Bengal Basin),1,0,0,0,0.0,0.0,0.0,0.0,0.0,5,0.0,matched,other
+Southern Coromandel Fractured Charnockite and Gneiss Aquifers (Coromandel Coastal Plain),158,80,78,78,9.0,61.0,40.0,38.0,4.0,4,1.0,matched,other
+Southern Deccan Basalt Plateau (Deccan Plateau),191,119,99,96,14.0,67.0,86.0,13.0,8.0,8,1.0,matched,other
+Southern Dharwar Craton Banded Gneiss Complex (Dharwar Craton Banded Gneiss Complex),530,178,137,136,23.0,61.0,80.0,57.0,18.0,18,1.0,matched,other
+Southern Hirri Basin (Chhattisgarh Basin),289,104,102,97,8.0,69.0,80.0,21.0,4.0,4,1.0,matched,other
+Southern Malwa Plateau (Malwa Plateau),333,176,170,168,20.0,61.0,90.0,80.0,14.0,14,1.0,matched,other
+Southern Saurashtra Deccan Trap Basalts (Saurashtra Deccan Trap Basalts),205,164,153,148,22.0,66.0,106.0,45.0,9.0,9,1.0,matched,other
+Southwestern Bengal Basin (Bengal Basin),436,181,181,181,14.0,36.0,86.0,94.0,8.0,8,1.0,matched,other
+Sundarbans and Southern Delta (Bengal Basin),174,45,44,44,4.0,36.5,7.0,37.0,3.0,9,0.3333333333333333,matched,other
+Trans Gangetic Plain (Indo-Gangetic Plain),2841,767,760,757,48.0,50.0,357.0,403.0,40.0,40,1.0,matched,case
+Upper Cauvery Banded Gneiss Aquifers (Dharwar Craton Banded Gneiss Complex),521,250,216,215,17.0,62.0,156.0,60.0,11.0,11,1.0,matched,other
+Upper Gangetic Plain (Indo-Gangetic Plain),1225,676,632,628,86.0,59.0,543.0,89.0,73.0,73,1.0,matched,case
+Western Bengal Basin (Bengal Basin),594,230,230,228,13.0,36.0,102.0,128.0,6.0,6,1.0,matched,other
+Western Brahmaputra Basin Aquifer (Brahmaputra Basin Aquifer),241,116,116,114,18.0,45.0,115.0,1.0,12.0,14,0.8571428571428571,matched,other
+Western Cambay Basin (Cambay Basin),71,50,45,45,10.0,59.0,21.0,24.0,6.0,6,1.0,matched,other
+Western Satpura Basalt Aquifers (Satpura Basalts),102,69,69,66,13.0,71.0,54.0,15.0,7.0,7,1.0,matched,other
+Bari Doab (Indus Basin),263,30,29,27,6.0,47.0,28.0,1.0,3.0,13,0.23076923076923078,policy,border
+Barind Tract and Central Floodplains (Bengal Basin),107,26,26,26,5.0,34.0,18.0,8.0,3.0,9,0.3333333333333333,policy,other
+Central Cambay Basin (Cambay Basin),212,76,69,69,10.0,44.0,24.0,43.0,7.0,7,1.0,policy,other
+Central Coromandel Fractured Charnockite and Gneiss Aquifers (Coromandel Coastal Plain),221,92,92,89,13.0,46.0,54.0,38.0,6.0,6,1.0,policy,other
+Central Dharwar Craton Banded Gneiss Complex (Dharwar Craton Banded Gneiss Complex),773,253,183,179,34.0,48.0,119.0,64.0,27.0,27,1.0,policy,other
+Eastern Deccan Basalt Plateau (Deccan Plateau),209,80,74,71,14.0,48.0,61.0,13.0,8.0,8,1.0,policy,other
+Eastern Malwa Plateau (Malwa Plateau),113,69,66,60,15.0,51.0,50.0,16.0,10.0,10,1.0,policy,other
+Eastern Malwa Plateau Alluvial Aquifer (Malwa Plateau),150,35,34,34,9.0,43.5,22.0,12.0,5.0,5,1.0,policy,other
+Eastern Satpura Basalt Aquifers (Satpura Basalts),48,31,30,30,8.0,50.0,27.0,3.0,5.0,5,1.0,policy,other
+Eastern Vindhyan Basin,113,73,68,65,15.0,51.0,50.0,18.0,9.0,9,1.0,policy,other
+Eastside Middle Indus Plain (Indus Basin),99,59,57,57,10.0,45.0,47.0,10.0,6.0,19,0.3157894736842105,policy,border
+Indo-Gangetic Plain union (3 units),5253,1533,1475,1457,182.0,46.0,1250.0,225.0,163.0,166,0.9819277108433735,policy,union
+Kurnool Basin (Cuddapah Sedimentary Basin),52,16,14,13,5.0,51.0,13.0,1.0,4.0,5,0.8,policy,other
+Madhupur Tract and Eastern Floodplains (Bengal Basin),1,0,0,0,0.0,0.0,0.0,0.0,0.0,6,0.0,policy,other
+Malwa Plateau Gneiss Complex (Malwa Plateau),548,46,46,46,12.0,44.5,44.0,2.0,7.0,9,0.7777777777777778,policy,other
+Middle Gangetic Plain (Indo-Gangetic Plain),1187,436,420,410,60.0,46.0,420.0,0.0,51.0,53,0.9622641509433962,policy,case
+North Rewa Basin (Son-Mahandai Valley Basins),72,31,28,27,7.0,53.0,24.0,4.0,4.0,5,0.8,policy,other
+Northcentral Coromandel Schist Aquifers (Coromandel Coastal Plain),97,21,14,14,5.0,47.5,13.0,1.0,5.0,5,1.0,policy,other
+Northcentral Deccan Basalt Plateau (Deccan Plateau),360,137,119,113,26.0,47.0,104.0,15.0,19.0,19,1.0,policy,other
+Northeastern Deccan Basalt Plateau (Deccan Plateau),482,196,184,174,27.0,50.0,175.0,9.0,16.0,16,1.0,policy,other
+Northern Dharwar Craton Banded Gneiss Complex (Dharwar Craton Banded Gneiss Complex),1155,168,150,148,27.0,48.5,50.0,100.0,22.0,22,1.0,policy,other
+Northern Hirri Basin (Chhattisgarh Basin),350,82,81,75,9.0,55.0,68.0,10.0,6.0,6,1.0,policy,other
+Northern Piedmont and Tista Fan (Bengal Basin),280,74,74,70,14.0,35.0,66.0,8.0,8.0,10,0.8,policy,other
+Northern Saurashtra Deccan Trap Basalts (Saurashtra Deccan Trap Basalts),67,51,49,49,7.0,50.0,35.0,12.0,6.0,6,1.0,policy,other
+Northwestern Deccan Basalt Plateau (Deccan Plateau),137,73,67,64,13.0,48.0,58.0,9.0,7.0,7,1.0,policy,other
+Northwestern Malwa Plateau (Malwa Plateau),358,55,51,51,11.0,51.0,40.0,11.0,7.0,7,1.0,policy,other
+Rechna Doab (Indus Basin),102,50,49,48,3.0,46.0,49.0,0.0,2.0,14,0.14285714285714285,policy,border
+Southcentral Deccan Basalt Plateau (Deccan Plateau),359,201,170,162,31.0,47.0,154.0,16.0,18.0,18,1.0,policy,other
+Southcentral Floodplains (Bengal Basin),207,48,48,48,5.0,29.0,8.0,40.0,3.0,11,0.2727272727272727,policy,other
+Southeastern Bengal Basin (Bengal Basin),1,0,0,0,0.0,0.0,0.0,0.0,0.0,5,0.0,policy,other
+Southern Coromandel Fractured Charnockite and Gneiss Aquifers (Coromandel Coastal Plain),158,75,73,72,9.0,48.0,36.0,37.0,4.0,4,1.0,policy,other
+Southern Deccan Basalt Plateau (Deccan Plateau),191,108,88,87,13.0,49.5,77.0,11.0,8.0,8,1.0,policy,other
+Southern Dharwar Craton Banded Gneiss Complex (Dharwar Craton Banded Gneiss Complex),530,151,115,114,23.0,46.0,63.0,52.0,18.0,18,1.0,policy,other
+Southern Hirri Basin (Chhattisgarh Basin),289,71,69,67,7.0,54.0,62.0,6.0,4.0,4,1.0,policy,other
+Southern Malwa Plateau (Malwa Plateau),333,119,113,108,19.0,49.0,75.0,38.0,14.0,14,1.0,policy,other
+Southern Saurashtra Deccan Trap Basalts (Saurashtra Deccan Trap Basalts),205,157,146,138,22.0,49.0,105.0,39.0,9.0,9,1.0,policy,other
+Southwestern Bengal Basin (Bengal Basin),436,129,129,129,14.0,33.0,67.0,61.0,8.0,8,1.0,policy,other
+Sundarbans and Southern Delta (Bengal Basin),174,33,33,32,4.0,31.0,4.0,29.0,3.0,9,0.3333333333333333,policy,other
+Trans Gangetic Plain (Indo-Gangetic Plain),2841,512,506,503,46.0,45.0,318.0,188.0,40.0,40,1.0,policy,case
+Upper Cauvery Banded Gneiss Aquifers (Dharwar Craton Banded Gneiss Complex),521,177,159,157,17.0,48.0,108.0,51.0,11.0,11,1.0,policy,other
+Upper Gangetic Plain (Indo-Gangetic Plain),1225,585,549,544,83.0,48.0,512.0,37.0,72.0,73,0.9863013698630136,policy,case
+Western Bengal Basin (Bengal Basin),594,164,164,163,12.0,32.0,78.0,86.0,6.0,6,1.0,policy,other
+Western Brahmaputra Basin Aquifer (Brahmaputra Basin Aquifer),241,95,95,94,17.0,35.0,95.0,0.0,11.0,14,0.7857142857142857,policy,other
+Western Cambay Basin (Cambay Basin),71,38,33,33,10.0,49.0,20.0,13.0,6.0,6,1.0,policy,other
+Western Satpura Basalt Aquifers (Satpura Basalts),102,63,63,62,13.0,51.0,51.0,12.0,7.0,7,1.0,policy,other

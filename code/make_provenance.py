@@ -79,6 +79,12 @@ TRACK = {  # script -> what it needs beyond the repository
  "control_earth/code/15_boundary_balanced.R": "4 (synthetic per-recipe tables)", "control_earth/code/17_balanced_layouts.R": "1",
  "control_earth/code/18_aux_subtraction_balanced.R": "4 (synthetic per-recipe tables)", "control_earth/code/19_sign_interleaving.R": "1",
  "control_earth/code/06_boundary_overlay.R": "1",
+ "code/grace_pipeline/tier_a_well_corroboration.py": "5 (monthly series; Jasechko et al. 2024 wells; control-Earth tables)",
+ "code/grace_pipeline/tier_a_case_assessments.py": "5 (monthly series)",
+ "code/grace_pipeline/tier_a_well_india.py": "5 (monthly series; Kuruva et al. 2025 wells)",
+ "code/grace_pipeline/tier_a_well_india_bgs.py": "5 (MacAllister et al. 2021 wells)",
+ "code/grace_pipeline/tier_a_well_murray.py": "5 (monthly series; Fu 2024 wells)",
+ "code/grace_pipeline/tier_a_well_ncp.py": "5 (monthly series; North China Plain wells, of which 2018-2024 not public)",
 }
 INPUT_NOTE = {
  "datasets/bibliometric": "curated corpus table (retrieval and extraction pipeline not distributed; Supplementary Materials, bibliometric methods)",
@@ -124,6 +130,8 @@ OVERRIDE = {  # file (or basename prefix) -> ([writers], track)
  "trend_estimator_anchorcell.csv": (["`code_robustness_analysis.R` (private working repository, not distributed): estimator comparison on the anchor-cell series of the IGP recipe cube; the cohort-wide comparison is `trend_estimator_global.csv.gz`"], "3 (recipe cubes)"),
  "trend_window_sensitivity.csv": (["`code_robustness_analysis.R`: " + PRIV], "1"),
  "well_grace_sign_validation.csv": (["`code_robustness_analysis.R`: " + PRIV + " (`functions/fit_recipes_to_wells_fun.R`)"], "1"),
+ "well_evidence.csv": (["`code/grace_pipeline/tier_a_well_corroboration.py`"],
+                       "5 (monthly series; Jasechko et al. 2024 wells; control-Earth tables)"),
 }
 def override_for(bn):
     if bn in OVERRIDE: return OVERRIDE[bn]
@@ -134,7 +142,7 @@ rows = collections.OrderedDict()
 for f in data:
     bn = pathlib.Path(f).name
     ov = override_for(bn)
-    w = [] if ov else writers_of(bn); cw = chunk_writers(bn)
+    w = [] if ov else writers_of(bn); cw = [] if ov else chunk_writers(bn)
     gen = list(ov[0]) if ov else []; track = ov[1] if ov else ""
     for s in w:
         base = s.split(" (")[0]
@@ -151,7 +159,8 @@ out = ["# Provenance manifest", "",
  "One row per data file in the repository: the script or notebook chunk that writes it,",
  "the reproduction track it needs (README, *How to run*: 1 = the notebook and the shipped",
  "tables; 2 = the per-aquifer monthly series, rebuilt from the recipe cubes; 3 = the",
- "recipe cubes or another raw input; 4 = the control-Earth rebuild; input = a curated or",
+ "recipe cubes or another raw input; 4 = the control-Earth rebuild; 5 = the well",
+ "comparisons, from third-party well records that are not distributed; input = a curated or",
  "third-party input with no generator here), and the notebook chunks that read it. Every",
  "number in the paper is asserted from these files by the `assert-numbers` chunk of",
  "`code/code_main_analysis.Rmd`; the Supplementary Materials' *Code* boxes map each",

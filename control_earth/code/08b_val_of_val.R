@@ -1,7 +1,7 @@
 # 08b_val_of_val.R -- validation-of-validation (Phase 7, D034).
 #
 # The field's gold-standard check validates GRACE groundwater trends by sign
-# agreement with in-situ wells (MS16: 68% agreement above the detectability
+# agreement with in-situ wells (main text: 68% agreement above the detectability
 # boundary, 51% below). On a planet with known truth we can ask what that
 # check is worth: synthetic wells sample the TRUE groundwater layer at the
 # real Jasechko well locations, converted to depth-to-water via a prescribed
@@ -173,7 +173,7 @@ cat(sprintf("well aggregate itself wrong on total-truth sign: %d/%d aquifers\n",
 # trend and the synthetic wells, above and below each planet's own R = 1
 # boundary, as a function of the assumed specific yield (points: MC mean,
 # bars: 2.5-97.5% over 200 draws). Horizontal dashed lines: the REAL-Earth
-# values (68% above, 51% below the boundary, MS16). b) Error decomposition
+# values (68% above, 51% below the boundary, main text). b) Error decomposition
 # on the flagship graded planet: when GRACE and wells disagree, GRACE is
 # usually the one that is right (false rejection); when they agree, GRACE is
 # almost never wrong (false validation); the well aggregate itself carries

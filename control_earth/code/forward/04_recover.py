@@ -41,11 +41,8 @@ REPO_ROOT = CONTROL_ROOT.parent
 _PLANET = os.environ.get("CE_PLANET", "pilot")
 L2_DIR = CONTROL_ROOT / "datasets" / "synthetic_l2" / _PLANET
 AUX_DIR = L2_DIR / "auxiliary"
-# Synthetic cubes (~113 GB each) are written to the external cube volume, not
-# the internal system disk (D021). Time Machine snapshots only the internal
-# disk, so a cube on an external volume is never captured by a local snapshot and deleting
-# it reclaims space immediately -- the internal disk stays clear and the
-# snapshot-retention trap does not recur. External backups are untouched.
+# Synthetic cubes (~113 GB each) are written to GRACE_CE_CUBE_DIR, which can
+# point to an external volume (D021).
 CUBE_DIR = pathlib.Path(os.environ.get("GRACE_CE_CUBE_DIR",
                                        CONTROL_ROOT / "datasets" / "synthetic_l2"))
 TIER_A_OUT = CONTROL_ROOT / "datasets" / "output" / (

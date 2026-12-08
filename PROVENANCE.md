@@ -3,7 +3,8 @@
 One row per data file in the repository: the script or notebook chunk that writes it,
 the reproduction track it needs (README, *How to run*: 1 = the notebook and the shipped
 tables; 2 = the per-aquifer monthly series, rebuilt from the recipe cubes; 3 = the
-recipe cubes or another raw input; 4 = the control-Earth rebuild; input = a curated or
+recipe cubes or another raw input; 4 = the control-Earth rebuild; 5 = the well
+comparisons, from third-party well records that are not distributed; input = a curated or
 third-party input with no generator here), and the notebook chunks that read it. Every
 number in the paper is asserted from these files by the `assert-numbers` chunk of
 `code/code_main_analysis.Rmd`; the Supplementary Materials' *Code* boxes map each
@@ -34,15 +35,15 @@ README (*Provenance*).
 | `per_recipe_logistic_coefs.csv` | `control_earth/code/10_recipe_skill.R` | 4 (synthetic per-recipe tables) | - |
 | `per_recipe_skill_graded_floor_v3.csv` | `control_earth/code/10_recipe_skill.R` | 4 (synthetic per-recipe tables) | `ce-load` |
 | `repeated_cv_summary.csv` | `control_earth/code/11_repeated_cv.R` | 4 (synthetic per-recipe tables) | `ce-load` |
-| `split_half_replication.csv` | `control_earth/code/10_recipe_skill.R` | 4 (synthetic per-recipe tables) | `ce-load` |
+| `split_half_replication.csv` | `control_earth/code/10_recipe_skill.R` | 4 (synthetic per-recipe tables) | - |
 
 ## `control_earth/datasets/output/rolling_null/`
 
 | File | Written by | Track | Read by notebook chunk |
 |---|---|---|---|
-| `rolling_attribution_planets.csv` | `control_earth/code/07c_rolling_attribution.py` | 4 (truth fields) | `ce-rolling-attribution` |
-| `rolling_attribution_replicates.csv` | `control_earth/code/07c_rolling_attribution.py` | 4 (truth fields) | `ce-rolling-attribution` |
-| `rolling_null_summary.csv` | `control_earth/code/07b_rolling_null.R` | 4 (synthetic per-recipe tables) | `ce-load` |
+| `rolling_attribution_planets.csv` | `control_earth/code/07c_rolling_attribution.py` | 4 (truth fields) | - |
+| `rolling_attribution_replicates.csv` | `control_earth/code/07c_rolling_attribution.py` | 4 (truth fields) | - |
+| `rolling_null_summary.csv` | `control_earth/code/07b_rolling_null.R` | 4 (synthetic per-recipe tables) | - |
 | `rolling_truth_window_trends.csv` | `control_earth/code/07c_rolling_attribution.py` | 4 (truth fields) | - |
 | `rolling_window_signs_graded_balanced_v3.csv` | `control_earth/code/07_rolling_windows_null.py` | 4 (synthetic cubes) | - |
 | `rolling_window_signs_graded_balanced_v3_noise2.csv` | `control_earth/code/07_rolling_windows_null.py` | 4 (synthetic cubes) | - |
@@ -59,14 +60,14 @@ README (*Provenance*).
 | `score_graded_balanced_v1.csv` | `control_earth/code/05_score.R <planet>` | 4 (synthetic per-recipe tables) | - |
 | `score_graded_balanced_v1_reversed.csv` | `control_earth/code/05_score.R <planet>` | 4 (synthetic per-recipe tables) | - |
 | `score_graded_balanced_v2.csv` | `control_earth/code/05_score.R <planet>` | 4 (synthetic per-recipe tables) | - |
-| `score_graded_balanced_v3.csv` | `control_earth/code/05_score.R <planet>` | 4 (synthetic per-recipe tables) | - |
+| `score_graded_balanced_v3.csv` | `control_earth/code/05_score.R <planet>` | 4 (synthetic per-recipe tables) | `ce-load` |
 | `score_graded_balanced_v3_noise2.csv` | `control_earth/code/05_score.R <planet>` | 4 (synthetic per-recipe tables) | - |
 | `score_graded_floor_v2.csv` | `control_earth/code/05_score.R <planet>` | 4 (synthetic per-recipe tables) | `ce-load` |
 | `score_graded_floor_v3.csv` | `control_earth/code/05_score.R <planet>` | 4 (synthetic per-recipe tables) | `ce-load` |
-| `score_gws_crossed_era5_v1.csv` | `control_earth/code/12_score_crossed_gws.R` | 4 (synthetic per-recipe tables) | `ce-load` |
+| `score_gws_crossed_era5_v1.csv` | `control_earth/code/12_score_crossed_gws.R` | 4 (synthetic per-recipe tables) | - |
 | `score_pilot_uniform_depletion_v2.csv` | `control_earth/code/05_score.R <planet>` | 4 (synthetic per-recipe tables) | `ce-load` |
 | `sign_interleaving.csv` | `control_earth/code/19_sign_interleaving.R` | 1 | `ce-load` |
-| `truth_gw_aux_trends_crossed_era5_v1.csv` | `control_earth/code/forward/12_crossed_aux_trends.py (per planet)` |  | `ce-load` |
+| `truth_gw_aux_trends_crossed_era5_v1.csv` | `control_earth/code/forward/12_crossed_aux_trends.py (per planet)` |  | - |
 
 ## `control_earth/datasets/output/val_of_val/`
 
@@ -97,7 +98,7 @@ README (*Provenance*).
 | `truth_aquifer_trends_graded_floor_v3.csv` | `control_earth/code/forward/01_truth_builder.py (per planet)` |  | - |
 | `truth_aquifer_trends_pilot_uniform_depletion.csv` | `control_earth/code/forward/01_truth_builder.py (per planet)` |  | - |
 | `truth_aquifer_trends_pilot_uniform_depletion_v2.csv` | `control_earth/code/forward/01_truth_builder.py (per planet)` |  | - |
-| `truth_gw_aux_trends_crossed_era5_v1.csv` | `control_earth/code/forward/12_crossed_aux_trends.py (per planet)` |  | `ce-load` |
+| `truth_gw_aux_trends_crossed_era5_v1.csv` | `control_earth/code/forward/12_crossed_aux_trends.py (per planet)` |  | - |
 | `truth_gw_aux_trends_graded_balanced_v1.csv` | `control_earth/code/forward/12_crossed_aux_trends.py (per planet)` |  | - |
 | `truth_gw_aux_trends_graded_balanced_v2.csv` | `control_earth/code/forward/12_crossed_aux_trends.py (per planet)` |  | - |
 | `truth_gw_aux_trends_graded_balanced_v3.csv` | `control_earth/code/forward/12_crossed_aux_trends.py (per planet)` |  | - |
@@ -128,7 +129,7 @@ README (*Provenance*).
 
 | File | Written by | Track | Read by notebook chunk |
 |---|---|---|---|
-| `bibliometric_master_all.csv` | notebook chunk `gws-strata` | 1 | `robustness-lit-weights`, `gws-strata`, `corpus-recipe-prevalence`, `literature-stats`, `policy-synthesis-table` |
+| `bibliometric_master_all.csv` | notebook chunk `gws-strata` | 1 | `robustness-lit-weights`, `gws-strata`, `corpus-recipe-prevalence`, `literature-stats` |
 | `claim_signs.csv` | LLM claim-sign extraction plus 24 hand-coded papers (Supplementary Materials) | input | `literature-stats`, `worked-example-murray` |
 | `corpus_provenance.csv` | curated corpus table (retrieval and extraction pipeline not distributed; Supplementary Materials, bibliometric methods) | input | - |
 | `literature_candidate_basins.txt` | superseded basin list of the earlier region-level matching | input | - |
@@ -152,8 +153,8 @@ README (*Provenance*).
 | `policy_context_final_classification.csv` | curated corpus table (retrieval and extraction pipeline not distributed; Supplementary Materials, bibliometric methods) | input | `policy-context-stats`, `fig-consequences` |
 | `policy_context_retrieval.csv` | curated corpus table (retrieval and extraction pipeline not distributed; Supplementary Materials, bibliometric methods) | input | `policy-context-stats` |
 | `policy_documents_fullcorpus.csv` | curated corpus table (retrieval and extraction pipeline not distributed; Supplementary Materials, bibliometric methods) | input | `policy-uptake-stats` |
-| `policy_fullcorpus_by_region.csv` | curated corpus table (retrieval and extraction pipeline not distributed; Supplementary Materials, bibliometric methods) | input | `policy-uptake-stats`, `fig-consequences`, `policy-synthesis-table` |
-| `policy_triangulation_direct.csv` | curated corpus table (retrieval and extraction pipeline not distributed; Supplementary Materials, bibliometric methods) | input | `policy-triangulation-direct` |
+| `policy_fullcorpus_by_region.csv` | curated corpus table (retrieval and extraction pipeline not distributed; Supplementary Materials, bibliometric methods) | input | `policy-uptake-stats`, `fig-consequences` |
+| `policy_triangulation_direct.csv` | curated corpus table (retrieval and extraction pipeline not distributed; Supplementary Materials, bibliometric methods) | input | - |
 | `record_adjudication.csv` | curated: duplicate article records dropped and claims excluded from trend risk, one reason per row | input | `literature-stats`, `assert-numbers` |
 
 ## `datasets/jasechko_2024/`
@@ -163,8 +164,15 @@ README (*Provenance*).
 | `cell_masks_0p5deg.csv` | derived from Jasechko et al. (2024), doi:10.5281/zenodo.10003697 | input | - |
 | `cell_masks_0p5deg_276.csv` | derived from Jasechko et al. (2024), doi:10.5281/zenodo.10003697 | input | `literature-stats` |
 | `cell_masks_1p0deg.csv` | derived from Jasechko et al. (2024), doi:10.5281/zenodo.10003697 | input | - |
+| `cohort_10K_n276.csv` | derived from Jasechko et al. (2024), doi:10.5281/zenodo.10003697 | input | - |
 | `cohort_50K_n73.csv` | `code/grace_pipeline/polygon_masks.py` |  | `prelim` |
 | `cohort_climate_zones.csv` | `code/grace_pipeline/climate_zones.py` | 3 (climate raster) | `prelim` |
+
+## `datasets/output/cases/`
+
+| File | Written by | Track | Read by notebook chunk |
+|---|---|---|---|
+| `case_assessments.csv` | `code/grace_pipeline/tier_a_case_assessments.py` | 5 (monthly series) | `case-assessments` |
 
 ## `datasets/output/robustness/`
 
@@ -178,10 +186,11 @@ README (*Provenance*).
 | `literature_attested_recipes.csv` | notebook chunk `gws-strata` | 1 | `gws-strata` |
 | `mascon_vs_recipe_ensemble.csv` | `code_robustness_analysis.R`: analysis script of the private working repository (not distributed) run on the per-recipe tables of this repository | 1 | `fig-disagreement`, `assert-numbers` |
 | `nested_recipe_space_summary.csv` | `code_robustness_analysis.R`: analysis script of the private working repository (not distributed) run on the per-recipe tables of this repository (the attested-space rows are superseded by chunk `gws-strata`, see the folder README) | 1 | `full_first_figure2`, `gws-strata` |
-| `trend_estimator_anchorcell.csv` | `code_robustness_analysis.R` (private working repository, not distributed): estimator comparison on the anchor-cell series of the IGP recipe cube; the cohort-wide comparison is `trend_estimator_global.csv.gz` | 3 (recipe cubes) | `tab-paradox-robustness` |
+| `published_findings_audit.csv` | notebook chunk `published-findings-audit` | 1 | `published-findings-audit` |
+| `trend_estimator_anchorcell.csv` | `code_robustness_analysis.R` (private working repository, not distributed): estimator comparison on the anchor-cell series of the IGP recipe cube; the cohort-wide comparison is `trend_estimator_global.csv.gz` | 3 (recipe cubes) | - |
 | `trend_estimator_global.csv.gz` | `code/estimator_global.py` | 2 (monthly series) | `tab-paradox-robustness` |
 | `trend_window_sensitivity.csv` | `code_robustness_analysis.R`: analysis script of the private working repository (not distributed) run on the per-recipe tables of this repository | 1 | `tab-paradox-robustness` |
-| `well_grace_sign_validation.csv` | `code_robustness_analysis.R`: analysis script of the private working repository (not distributed) run on the per-recipe tables of this repository (`functions/fit_recipes_to_wells_fun.R`) | 1 | `full_first_figure2`, `well-binomial` |
+| `well_grace_sign_validation.csv` | `code_robustness_analysis.R`: analysis script of the private working repository (not distributed) run on the per-recipe tables of this repository (`functions/fit_recipes_to_wells_fun.R`) | 1 | `full_first_figure2`, `well-binomial`, `case-assessments` |
 
 ## `datasets/output/section1/`
 
@@ -194,14 +203,14 @@ README (*Provenance*).
 
 | File | Written by | Track | Read by notebook chunk |
 |---|---|---|---|
-| `fig_gradient_data.csv` | `tier_a_gradient_figure.R`: analysis script of the private working repository (not distributed) run on the per-recipe tables of this repository | 1 | `load-tier-a`, `sa-boundary-ci` |
+| `fig_gradient_data.csv` | `tier_a_gradient_figure.R`: analysis script of the private working repository (not distributed) run on the per-recipe tables of this repository | 1 | `load-tier-a` |
 | `grace_month_midpoints.csv` | `code/grace_pipeline/tier_a_window_trends.py --emit-monthly` (the month midpoints of the monthly series) | 2 (monthly series) | - |
 | `gws_aux_trends.csv` | `code/grace_pipeline/gws_aux_aquifer.py` | 2 (monthly series; GLDAS, ERA5-Land) | `robustness-gws` |
 | `gws_aux_trends_era5land.csv` | `code/grace_pipeline/gws_aux_aquifer.py --source era5land` | 2 (monthly series; ERA5-Land) | `robustness-gws` |
 | `gws_aux_window_trends_gldas.csv` | `code/grace_pipeline/gws_aux_aquifer.py --windows` | 2 (monthly series; GLDAS) | `claims-gws` |
-| `jasechko_per_recipe_trends.csv.gz` | `code/grace_pipeline/tier_a_per_aquifer.py` (one run per cohort and window, see `functions/resolve_tier_a_window.R`) | 3 (recipe cubes) | `load-tier-a`, `sa-boundary-ci`, `fig-tier2-sign-flip`, `worked-example-murray` |
+| `jasechko_per_recipe_trends.csv.gz` | `code/grace_pipeline/tier_a_per_aquifer.py` (one run per cohort and window, see `functions/resolve_tier_a_window.R`) | 3 (recipe cubes) | `load-tier-a`, `fig-tier2-sign-flip`, `worked-example-murray`, `published-findings-audit` |
 | `per_recipe_trend_se.csv.gz` | `code/grace_pipeline/tier_a_trend_se.py` | 2 (monthly series) | `noise-boundary` |
-| `recipe_stripe_index.csv` | `code/grace_pipeline/tier_a_stripe_index.py` | 2 (monthly series) | `robustness-stripes` |
+| `recipe_stripe_index.csv` | `code/grace_pipeline/tier_a_stripe_index.py` | 2 (monthly series) | - |
 | `rolling_window_signs.csv` | `code/grace_pipeline/tier_a_rolling_windows.py` | 2 (monthly series) | `rolling-windows` |
 | `sensitivity_1deg_per_recipe_trends.csv.gz` | `code/grace_pipeline/tier_a_1deg_gain.py` | 3 (recipe cubes; CLM4 gain grid) | `robustness-1deg-gain` |
 | `sensitivity_gain_per_recipe_trends.csv.gz` | `code/grace_pipeline/tier_a_1deg_gain.py` | 3 (recipe cubes; CLM4 gain grid) | `robustness-1deg-gain` |
@@ -212,7 +221,7 @@ README (*Provenance*).
 | File | Written by | Track | Read by notebook chunk |
 |---|---|---|---|
 | `gradient_data_276.csv` | `tier_a_two_tier_stats.R`: analysis script of the private working repository (not distributed) run on the per-recipe tables of this repository | 1 | `boundary-ci`, `sa-boundary-ci`, `full_first_figure2`, `load-tier-a-276` |
-| `jasechko_per_recipe_trends.csv.gz` | `code/grace_pipeline/tier_a_per_aquifer.py` (one run per cohort and window, see `functions/resolve_tier_a_window.R`) | 3 (recipe cubes) | `load-tier-a`, `sa-boundary-ci`, `fig-tier2-sign-flip`, `worked-example-murray` |
+| `jasechko_per_recipe_trends.csv.gz` | `code/grace_pipeline/tier_a_per_aquifer.py` (one run per cohort and window, see `functions/resolve_tier_a_window.R`) | 3 (recipe cubes) | `load-tier-a`, `fig-tier2-sign-flip`, `worked-example-murray`, `published-findings-audit` |
 | `sign_paradox_276.csv` | `tier_a_two_tier_stats.R`: analysis script of the private working repository (not distributed) run on the per-recipe tables of this repository | 1 | `sa-boundary-ci`, `full_first_figure2`, `load-tier-a-276` |
 | `size_check_per_aquifer.csv` | `tier_a_size_check.R`: analysis script of the private working repository (not distributed) run on the per-recipe tables of this repository | 1 | `merge_sign_flip`, `load-tier-a-276` |
 | `variance_decomp_276.csv` | `tier_a_two_tier_stats.R`: analysis script of the private working repository (not distributed) run on the per-recipe tables of this repository (`functions/aquifer_variance_decomp_fun.R`) | 1 | `load-tier-a-276`, `assert-numbers` |
@@ -222,17 +231,17 @@ README (*Provenance*).
 | File | Written by | Track | Read by notebook chunk |
 |---|---|---|---|
 | `aquifer_regimes.csv` | notebook chunk `aquifer-regimes` | 1 | `aquifer-regimes` |
-| `fig_gradient_data.csv` | `tier_a_gradient_figure.R`: analysis script of the private working repository (not distributed) run on the per-recipe tables of this repository | 1 | `load-tier-a`, `sa-boundary-ci` |
-| `global_top_bottom_recipes.csv` | `tier_a_well_skill.R`: analysis script of the private working repository (not distributed) run on the per-recipe tables of this repository (`functions/fit_recipes_to_wells_fun.R`) | 1 | `load-tier-a` |
+| `fig_gradient_data.csv` | `tier_a_gradient_figure.R`: analysis script of the private working repository (not distributed) run on the per-recipe tables of this repository | 1 | `load-tier-a` |
+| `global_top_bottom_recipes.csv` | `tier_a_well_skill.R`: analysis script of the private working repository (not distributed) run on the per-recipe tables of this repository (`functions/fit_recipes_to_wells_fun.R`) | 1 | - |
 | `jasechko_aquifer_metrics.csv` | `code/grace_pipeline/tier_a_per_aquifer.py` | 3 (recipe cubes) | `load-tier-a` |
-| `jasechko_per_recipe_trends.csv.gz` | `code/grace_pipeline/tier_a_per_aquifer.py` (one run per cohort and window, see `functions/resolve_tier_a_window.R`) | 3 (recipe cubes) | `load-tier-a`, `sa-boundary-ci`, `fig-tier2-sign-flip`, `worked-example-murray` |
-| `mascon_aquifer_metrics.csv` | `code/grace_pipeline/tier_a_mascon.py` | 3 (mascon products; wells) | `load-tier-a` |
-| `mascon_per_aquifer_trends.csv` | `code/grace_pipeline/tier_a_mascon.py` | 3 (mascon products; wells) | `load-tier-a` |
-| `mascon_well_level_skill.csv` | `code/grace_pipeline/tier_a_mascon.py` | 3 (mascon products; wells) | `load-tier-a` |
+| `jasechko_per_recipe_trends.csv.gz` | `code/grace_pipeline/tier_a_per_aquifer.py` (one run per cohort and window, see `functions/resolve_tier_a_window.R`) | 3 (recipe cubes) | `load-tier-a`, `fig-tier2-sign-flip`, `worked-example-murray`, `published-findings-audit` |
+| `mascon_aquifer_metrics.csv` | `code/grace_pipeline/tier_a_mascon.py` | 3 (mascon products; wells) | - |
+| `mascon_per_aquifer_trends.csv` | `code/grace_pipeline/tier_a_mascon.py` | 3 (mascon products; wells) | - |
+| `mascon_well_level_skill.csv` | `code/grace_pipeline/tier_a_mascon.py` | 3 (mascon products; wells) | - |
 | `per_recipe_global_skill.csv` | `tier_a_well_skill.R`: analysis script of the private working repository (not distributed) run on the per-recipe tables of this repository (`functions/fit_recipes_to_wells_fun.R`) | 1 | `load-tier-a` |
-| `well_level_global_best_worst.csv` | `code/grace_pipeline/tier_a_well_level.py` | 3 (wells) | `load-tier-a` |
-| `well_level_per_recipe_skill.csv` | `code/grace_pipeline/tier_a_well_level.py` | 3 (wells) | `load-tier-a` |
-| `wells_in_cohort.csv` | `code/grace_pipeline/well_aquifer_join.py` | 3 (Jasechko et al. 2024 wells) | `load-tier-a` |
+| `well_level_global_best_worst.csv` | `code/grace_pipeline/tier_a_well_level.py` | 3 (wells) | - |
+| `well_level_per_recipe_skill.csv` | `code/grace_pipeline/tier_a_well_level.py` | 3 (wells) | - |
+| `wells_in_cohort.csv` | `code/grace_pipeline/well_aquifer_join.py` | 3 (Jasechko et al. 2024 wells) | - |
 
 ## `datasets/output/tier_a_windows/`
 
@@ -293,6 +302,52 @@ README (*Provenance*).
 | `jasechko_per_recipe_trends__2009-01_2016-12.csv.gz` | `code/grace_pipeline/tier_a_window_trends.py --windows` (one table per distinct study window, restricted to the 37 footprint polygons) | 2 (monthly series) | `literature-stats` |
 | `jasechko_per_recipe_trends__2013-01_2015-12.csv.gz` | `code/grace_pipeline/tier_a_window_trends.py --windows` (one table per distinct study window, restricted to the 37 footprint polygons) | 2 (monthly series) | `literature-stats` |
 | `jasechko_per_recipe_trends__2016-01_2016-07.csv.gz` | `code/grace_pipeline/tier_a_window_trends.py --windows` (one table per distinct study window, restricted to the 37 footprint polygons) | 2 (monthly series) | `literature-stats` |
+
+## `datasets/output/well_corroboration/`
+
+| File | Written by | Track | Read by notebook chunk |
+|---|---|---|---|
+| `grace_assessments.csv` | `code/grace_pipeline/tier_a_well_corroboration.py` | 5 (monthly series; Jasechko et al. 2024 wells; control-Earth tables) | `wc-load` |
+
+## `datasets/output/well_corroboration/india/`
+
+| File | Written by | Track | Read by notebook chunk |
+|---|---|---|---|
+| `india_coverage.csv` | `code/grace_pipeline/tier_a_well_india.py` | 5 (monthly series; Kuruva et al. 2025 wells) | `india-wells`, `discussion-numbers` |
+| `india_grace_union.csv` | `code/grace_pipeline/tier_a_well_india.py` | 5 (monthly series; Kuruva et al. 2025 wells) | `india-wells` |
+| `india_well_evidence.csv` | `code/grace_pipeline/tier_a_well_india.py` | 5 (monthly series; Kuruva et al. 2025 wells) | `india-wells` |
+
+## `datasets/output/well_corroboration/india_bgs/`
+
+| File | Written by | Track | Read by notebook chunk |
+|---|---|---|---|
+| `india_bgs_comparison.csv` | `code/grace_pipeline/tier_a_well_india_bgs.py` | 5 (MacAllister et al. 2021 wells) | `india-wells-bgs` |
+| `india_bgs_coverage.csv` | `code/grace_pipeline/tier_a_well_india_bgs.py` | 5 (MacAllister et al. 2021 wells) | `india-wells-bgs`, `discussion-numbers` |
+| `india_bgs_well_evidence.csv` | `code/grace_pipeline/tier_a_well_india_bgs.py` | 5 (MacAllister et al. 2021 wells) | `india-wells-bgs` |
+
+## `datasets/output/well_corroboration/murray/`
+
+| File | Written by | Track | Read by notebook chunk |
+|---|---|---|---|
+| `murray_comparison.csv` | `code/grace_pipeline/tier_a_well_murray.py` | 5 (monthly series; Fu 2024 wells) | `murray-wells` |
+| `murray_coverage.csv` | `code/grace_pipeline/tier_a_well_murray.py` | 5 (monthly series; Fu 2024 wells) | `murray-wells`, `discussion-numbers` |
+| `murray_grace_union.csv` | `code/grace_pipeline/tier_a_well_murray.py` | 5 (monthly series; Fu 2024 wells) | `murray-wells` |
+| `murray_well_evidence.csv` | `code/grace_pipeline/tier_a_well_murray.py` | 5 (monthly series; Fu 2024 wells) | `murray-wells` |
+
+## `datasets/output/well_corroboration/ncp/`
+
+| File | Written by | Track | Read by notebook chunk |
+|---|---|---|---|
+| `ncp_coverage.csv` | `code/grace_pipeline/tier_a_well_ncp.py` | 5 (monthly series; North China Plain wells, of which 2018-2024 not public) | `ncp-wells` |
+| `ncp_grace_verdicts.csv` | `code/grace_pipeline/tier_a_well_ncp.py` | 5 (monthly series; North China Plain wells, of which 2018-2024 not public) | `ncp-wells` |
+| `ncp_n1_verdicts.csv` | `code/grace_pipeline/tier_a_well_ncp.py` | 5 (monthly series; North China Plain wells, of which 2018-2024 not public) | `ncp-wells` |
+
+## `datasets/output/well_corroboration/`
+
+| File | Written by | Track | Read by notebook chunk |
+|---|---|---|---|
+| `truth_assessments.csv` | `code/grace_pipeline/tier_a_well_corroboration.py` | 5 (monthly series; Jasechko et al. 2024 wells; control-Earth tables) | `wc-load` |
+| `well_evidence.csv` | `code/grace_pipeline/tier_a_well_corroboration.py` | 5 (monthly series; Jasechko et al. 2024 wells; control-Earth tables) | `wc-load`, `india-wells`, `india-wells-bgs`, `murray-wells`, `discussion-numbers` |
 
 ## `figures/`
 

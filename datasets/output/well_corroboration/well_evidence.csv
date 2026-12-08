@@ -1,0 +1,227 @@
+Study_area,n_wells,p_loss,median_dtw_slope,window,eligible,evidence,well_sign,system
+Alabama Coastal Lowlands (Gulf Coast Regional Aquifer System),1,0.0,-0.029464000000000008,matched,False,clear_gain,1,Gulf Coast Regional Aquifer System
+Alsatian Aquifer and Upper Rhine Valley,140,0.4785714285714286,-0.0012499999999999734,matched,True,uncertain,0,Alsatian Aquifer and Upper Rhine Valley
+Antlers Aquifer,2,0.5,-0.0027887748917749134,matched,False,uncertain,0,Antlers Aquifer
+Black Hills Uplift,15,0.0,-0.34730288888888894,matched,True,clear_gain,1,Black Hills Uplift
+Black Warrior River Aquifer System (Eutaw and McShan Formations and Tuscaloosa Group),2,0.0,-0.08739553846153837,matched,False,clear_gain,1,Eutaw and McShan Formations and Tuscaloosa Group
+Bluffton Till Plain (Central Lowland Till Plain),22,0.5454545454545454,0.0014519519230769226,matched,True,uncertain,0,Central Lowland Till Plain
+Catahoula Area (Gulf Coast Regional Aquifer System),1,0.0,-0.15667566666666666,matched,False,clear_gain,1,Gulf Coast Regional Aquifer System
+Central Allegheny Plateau (Appalachian Plateaus),17,0.23529411764705882,-0.019413415384615322,matched,True,clear_gain,1,Appalachian Plateaus
+Central Carrizo-Wilcox (Carrizo-Wilcox),182,0.6593406593406593,0.0651003666666666,matched,True,uncertain,0,Carrizo-Wilcox
+Central Cumberland Plateau and Sequatchie Valley (Appalachian Plateaus),2,1.0,0.059033833333333285,matched,False,clear_loss,-1,Appalachian Plateaus
+Central High Plains (High Plains),718,0.9331476323119777,0.40106500000000034,matched,True,clear_loss,-1,High Plains
+Central Minnesota Surficial and Buried Sand and Gravel Aquifers,217,0.027649769585253458,-0.007412272727272731,matched,True,clear_gain,1,Central Minnesota Surficial and Buried Sand and Gravel Aquifers
+Central Mississippi Embayment (Mississippi Embayment),1259,0.5639396346306592,0.013353142857142846,matched,True,uncertain,0,Mississippi Embayment
+Central Paris Basin (Paris Basin),106,0.41509433962264153,-0.01629464285714287,matched,True,uncertain,0,Paris Basin
+Central Piedmont Upland (Piedmont Plateau),16,0.3125,-0.01869709393939395,matched,True,clear_gain,1,Piedmont Plateau
+Central Wabash and Bloomington Ridged Plain (Central Lowland Till Plain),40,0.65,0.009902499999999037,matched,True,uncertain,0,Central Lowland Till Plain
+Dakota Aquifer System,46,0.2608695652173913,-0.019050000000000004,matched,True,clear_gain,1,Dakota Aquifer System
+Delmarva Peninsula (North Atlantic Coastal Plain),222,0.5,-1.5874999999988988e-05,matched,True,uncertain,0,North Atlantic Coastal Plain
+Denver Basin,119,0.5882352941176471,0.016725875000000067,matched,True,uncertain,0,Denver Basin
+Dougherty Plain and Marianna Lowlands (Floridan Aquifer System),94,0.6702127659574468,0.046307086363636396,matched,True,clear_loss,-1,Floridan Aquifer System
+Eastern Armorican Massif (Armorican Massif),65,0.36923076923076925,-0.01750000000000007,matched,True,uncertain,0,Armorican Massif
+Eastern C Aquifer (The C Aquifer),1,1.0,0.09601199999999999,matched,False,clear_loss,-1,The C Aquifer
+Eastern Cambrian-Ordovician Aquifers (Northern Midwest Aquifer System),47,0.0851063829787234,-0.045296666666666714,matched,True,clear_gain,1,Northern Midwest Aquifer System
+Eastern Carrizo-Wilcox (Carrizo-Wilcox),310,0.4096774193548387,-0.014890749999999993,matched,True,uncertain,0,Carrizo-Wilcox
+Eastern Dakota Aquifer,1,1.0,0.03583353846153841,matched,False,clear_loss,-1,Eastern Dakota Aquifer
+Eastern Flatwoods Southshores (Floridan Aquifer System),85,0.25882352941176473,-0.007828547368421045,matched,True,clear_gain,1,Floridan Aquifer System
+Eastern Mississippi Embayment (Mississippi Embayment),76,0.11842105263157894,-0.07231380000000003,matched,True,clear_gain,1,Mississippi Embayment
+Eastern Paris Basin (Paris Basin),99,0.26262626262626265,-0.03254166666666668,matched,True,clear_gain,1,Paris Basin
+Eastern Pennyroyal Plateau (Interior Low Plateaus),28,0.0,-0.09982374999999988,matched,True,clear_gain,1,Interior Low Plateaus
+Eastern Silurian-Devonian Aquifers (Northern Midwest Aquifer System),159,0.1949685534591195,-0.02019375000000001,matched,True,clear_gain,1,Northern Midwest Aquifer System
+Edwards Plateau (Edwards-Trinity Aquifer System),242,0.6983471074380165,0.040522321428571484,matched,True,clear_loss,-1,Edwards-Trinity Aquifer System
+Flint Hills Upland (Osage Cuestas Aquifer System),6,0.16666666666666666,-0.04044950000000001,matched,False,clear_gain,1,Osage Cuestas Aquifer System
+Great Bend Prairie (High Plains),322,0.7267080745341615,0.03483390476190464,matched,True,clear_loss,-1,High Plains
+Great Plains Dakota Aquifer,30,0.6333333333333333,0.03421379999999973,matched,True,uncertain,0,Great Plains Dakota Aquifer
+Gypsum Hills,2,1.0,0.29781114652014645,matched,False,clear_loss,-1,Gypsum Hills
+Hatfield Valley,4,0.0,-0.02826579861111112,matched,False,clear_gain,1,Hatfield Valley
+Hill Country (Edwards-Trinity Aquifer System),257,0.8715953307392996,0.1780026666666668,matched,True,clear_loss,-1,Edwards-Trinity Aquifer System
+Houston-Galveston Area (Gulf Coast Regional Aquifer System),625,0.4176,-0.06378999999999989,matched,True,uncertain,0,Gulf Coast Regional Aquifer System
+Intermediate Aquifer (Floridan Aquifer System),45,0.3333333333333333,-0.009390529411764692,matched,True,clear_gain,1,Floridan Aquifer System
+Lafayette Area (Gulf Coast Regional Aquifer System),222,0.2702702702702703,-0.037378510989011085,matched,True,clear_gain,1,Gulf Coast Regional Aquifer System
+Landes Plain (Aquitaine Basin),308,0.4253246753246753,-0.008532051282051308,matched,True,uncertain,0,Aquitaine Basin
+Lannemezan Plateau (Aquitaine Basin),85,0.4588235294117647,-0.004285714285714194,matched,True,uncertain,0,Aquitaine Basin
+Lower Athabasca (Lower Athabasca Basin),11,0.6363636363636364,0.0399440909090909,matched,True,uncertain,0,Lower Athabasca Basin
+Lower Coastal Plain (Floridan Aquifer System),23,0.34782608695652173,-0.0034289999999999043,matched,True,uncertain,0,Floridan Aquifer System
+Malm Valangnian Aquifer,4,0.75,0.049547619047619194,matched,False,clear_loss,-1,Malm Valangnian Aquifer
+Michigan Basin,25,0.24,-0.00999308571428571,matched,True,clear_gain,1,Michigan Basin
+Milk River,9,0.4444444444444444,-0.008859583333333514,matched,False,uncertain,0,Milk River
+Mississippi Delta (Gulf Coast Regional Aquifer System),3,0.3333333333333333,-0.03505969696969699,matched,False,clear_gain,1,Gulf Coast Regional Aquifer System
+Mississippian-Silurian-Devonian Carbonates (Northern Midwest Aquifer System),8,0.25,-0.01721152380952381,matched,False,clear_gain,1,Northern Midwest Aquifer System
+Mount Vernon Hill County (Central Lowland Till Plain),6,0.5,0.002790825,matched,False,uncertain,0,Central Lowland Till Plain
+New Jersey Coastal Plain (North Atlantic Coastal Plain),143,0.42657342657342656,-0.002056923076923134,matched,True,uncertain,0,North Atlantic Coastal Plain
+Newcastle Till Plain (Central Lowland Till Plain),129,0.5038759689922481,0.00024245454545448263,matched,True,uncertain,0,Central Lowland Till Plain
+North Carolina and Virginia Coastal Plain (North Atlantic Coastal Plain),272,0.39705882352941174,-0.007728857142856792,matched,True,uncertain,0,North Atlantic Coastal Plain
+North-central High Plains (High Plains),188,0.8936170212765957,0.1700212499999996,matched,True,clear_loss,-1,High Plains
+Northcentral Piedmont Upland (Piedmont Plateau),70,0.4714285714285714,-0.0009218083333333311,matched,True,uncertain,0,Piedmont Plateau
+Northcentral Valley and Ridge (Valley and Ridge Aquifer System),37,0.2702702702702703,-0.030534428571428535,matched,True,clear_gain,1,Valley and Ridge Aquifer System
+Northeast Missouri Carbonates (Northern Midwest Aquifer System),27,0.3333333333333333,-0.01564640000000003,matched,True,clear_gain,1,Northern Midwest Aquifer System
+Northeastern Judith River (Bearpaw-Judith River Aquifer System),6,0.0,-0.08948311111111111,matched,False,clear_gain,1,Bearpaw-Judith River Aquifer System
+Northern Allegheny Plateau (Appalachian Plateaus),47,0.425531914893617,-0.00820419999999999,matched,True,uncertain,0,Appalachian Plateaus
+Northern Aquitaine Basin (Aquitaine Basin),217,0.46543778801843316,-0.00555555555555556,matched,True,uncertain,0,Aquitaine Basin
+Northern Cambrian-Ordovician Aquifers (Northern Midwest Aquifer System),46,0.06521739130434782,-0.06255769318181827,matched,True,clear_gain,1,Northern Midwest Aquifer System
+Northern Columbia River Basin (Columbia Plateau Regional Aquifer System),8,0.625,0.010478377525252543,matched,False,uncertain,0,Columbia Plateau Regional Aquifer System
+Northern Cumberland Plateau and Mountains (Appalachian Plateaus),1,0.0,-0.030480000000000017,matched,False,clear_gain,1,Appalachian Plateaus
+Northern High Plains (High Plains),4710,0.3777070063694268,-0.01959428571428573,matched,True,uncertain,0,High Plains
+Northern Paris Basin (Paris Basin),100,0.21,-0.04850694444444441,matched,True,clear_gain,1,Paris Basin
+Northern Piedmont Upland (Piedmont Plateau),135,0.5111111111111111,0.0005959230769230559,matched,True,uncertain,0,Piedmont Plateau
+Northern San Juan Basin,3,1.0,1.4989377777777777,matched,False,clear_loss,-1,Northern San Juan Basin
+Northern Valley and Ridge (Valley and Ridge Aquifer System),52,0.5192307692307693,0.002225919230769241,matched,True,uncertain,0,Valley and Ridge Aquifer System
+Ocala Uplift (Floridan Aquifer System),11,0.36363636363636365,-0.0019797058823529208,matched,True,uncertain,0,Floridan Aquifer System
+Ozark Plateaus Aquifer System,181,0.22099447513812154,-0.09524999999999995,matched,True,clear_gain,1,Ozark Plateaus Aquifer System
+Palouse Slope (Columbia Plateau Regional Aquifer System),1,0.0,-0.014744999999999831,matched,False,clear_gain,1,Columbia Plateau Regional Aquifer System
+Paskapoo-Scollard,25,0.24,-0.008272250000000037,matched,True,clear_gain,1,Paskapoo-Scollard
+Pearl and Chattahoochee Aquifer System,20,0.7,0.05052909766081866,matched,True,clear_loss,-1,Pearl and Chattahoochee Aquifer System
+Pecos Valley,59,0.7627118644067796,0.05448333333333366,matched,True,clear_loss,-1,Pecos Valley
+Peedee and Black Creek and Cape Fear Aquifers,24,0.5416666666666666,0.004353169230769213,matched,True,uncertain,0,Peedee and Black Creek and Cape Fear Aquifers
+Powder River Basin (Northern Great Plains),8,0.25,-0.012569882478632225,matched,False,clear_gain,1,Northern Great Plains
+Ribstone Creek and Northern Judith River Aquifer (Bearpaw-Judith River Aquifer System),17,0.17647058823529413,-0.0394206666666668,matched,True,clear_gain,1,Bearpaw-Judith River Aquifer System
+Rio Grande Delta (Gulf Coast Regional Aquifer System),95,0.7473684210526316,0.06213884210526306,matched,True,clear_loss,-1,Gulf Coast Regional Aquifer System
+Rush Springs Aquifer,2,0.5,0.12935049999999937,matched,False,uncertain,0,Rush Springs Aquifer
+San Luis Valley (Middle Rio Grande),228,0.7763157894736842,0.029820576923076936,matched,True,clear_loss,-1,Middle Rio Grande
+Sea Island (Floridan Aquifer System),130,0.2076923076923077,-0.0346550562770563,matched,True,clear_gain,1,Floridan Aquifer System
+Seymour-Blaine Aquifer System,228,0.7412280701754386,0.0859366666666663,matched,True,clear_loss,-1,Seymour-Blaine Aquifer System
+South Platte Basin,12,0.25,-0.0155169809523808,matched,True,clear_gain,1,South Platte Basin
+South-central High Plains (High Plains),535,0.8523364485981308,0.11464636363636352,matched,True,clear_loss,-1,High Plains
+Southcentral Piedmont Upland (Piedmont Plateau),27,0.25925925925925924,-0.03429000000000001,matched,True,clear_gain,1,Piedmont Plateau
+Southeastern Allegheny Plateau (Appalachian Plateaus),4,0.5,-0.0020955000000000557,matched,False,uncertain,0,Appalachian Plateaus
+Southern Cumberland Plateau - Pottsville Aquifer (Appalachian Plateaus),2,0.0,-0.03506795138888909,matched,False,clear_gain,1,Appalachian Plateaus
+Southern High Plains (High Plains),2017,0.8254833911750123,0.14586857142857138,matched,True,clear_loss,-1,High Plains
+Southern Hills (Gulf Coast Regional Aquifer System),137,0.35766423357664234,-0.02844800000000003,matched,True,uncertain,0,Gulf Coast Regional Aquifer System
+Southern Paris Basin (Paris Basin),105,0.44761904761904764,-0.0052941176470588155,matched,True,uncertain,0,Paris Basin
+Southern Piedmont Upland (Piedmont Plateau),60,0.3,-0.029298162121211998,matched,True,clear_gain,1,Piedmont Plateau
+Southern St. Lawrence Lowlands (St. Lawrence Lowlands),5,0.8,0.01885950000000003,matched,False,clear_loss,-1,St. Lawrence Lowlands
+Southern Valley and Ridge (Valley and Ridge Aquifer System),8,0.25,-0.04036117293233082,matched,False,clear_gain,1,Valley and Ridge Aquifer System
+Southwestern Allegheny Plateau (Appalachian Plateaus),13,0.15384615384615385,-0.015292916666666632,matched,True,clear_gain,1,Appalachian Plateaus
+Southwestern Flatwoods (Floridan Aquifer System),159,0.4025157232704403,-0.0033337500000000003,matched,True,uncertain,0,Floridan Aquifer System
+Springfield Plain (Central Lowland Till Plain),21,0.42857142857142855,-0.017105085714285716,matched,True,uncertain,0,Central Lowland Till Plain
+Stockton Plateau (Edwards-Trinity Aquifer System),86,0.6395348837209303,0.07648223333333351,matched,True,uncertain,0,Edwards-Trinity Aquifer System
+Tifton Upland (Floridan Aquifer System),27,0.2222222222222222,-0.029654500000000035,matched,True,clear_gain,1,Floridan Aquifer System
+Tipton Till Plain (Central Lowland Till Plain),3,0.6666666666666666,0.01861457142857148,matched,False,clear_loss,-1,Central Lowland Till Plain
+Transboundary Odanah Shale,7,0.5714285714285714,0.004191,matched,False,uncertain,0,Transboundary Odanah Shale
+Trinity Aquifer System (Edwards-Trinity Aquifer System),377,0.5994694960212201,0.036576000000000164,matched,True,uncertain,0,Edwards-Trinity Aquifer System
+Upper Carbonate Aquifer (Northern Midwest Aquifer System),2,1.0,0.015392400000000004,matched,False,clear_loss,-1,Northern Midwest Aquifer System
+Upper Deschutes Basin,2,0.0,-0.05029279999999972,matched,False,clear_gain,1,Upper Deschutes Basin
+Upper Peninsula Jacobsville Sandstone and Cambrian-Ordovician and Silurian-Devonian Aquifers (Northern Midwest Aquifer System),3,0.6666666666666666,0.006640285714285713,matched,False,clear_loss,-1,Northern Midwest Aquifer System
+Victoria Area (Gulf Coast Regional Aquifer System),268,0.7276119402985075,0.06392319444444436,matched,True,clear_loss,-1,Gulf Coast Regional Aquifer System
+Vidalia Upland (Floridan Aquifer System),13,0.7692307692307693,0.145669,matched,True,clear_loss,-1,Floridan Aquifer System
+Western Allegheny Plateau (Appalachian Plateaus),24,0.2916666666666667,-0.017868900000000007,matched,True,clear_gain,1,Appalachian Plateaus
+Western Armorican Massif (Armorican Massif),40,0.625,0.0055104166666666374,matched,True,uncertain,0,Armorican Massif
+Western C Aquifer (The C Aquifer),16,1.0,0.032659718614718815,matched,True,clear_loss,-1,The C Aquifer
+Western Cambrian-Ordovician Aquifers (Northern Midwest Aquifer System),46,0.34782608695652173,-0.0076744285714285525,matched,True,uncertain,0,Northern Midwest Aquifer System
+Western Carrizo-Wilcox (Carrizo-Wilcox),243,0.7942386831275721,0.29070300000000004,matched,True,clear_loss,-1,Carrizo-Wilcox
+Western Mississippi Embayment (Mississippi Embayment),165,0.16363636363636364,-0.12039599999999995,matched,True,clear_gain,1,Mississippi Embayment
+Western Paris Basin (Paris Basin),144,0.3541666666666667,-0.014226190476190554,matched,True,uncertain,0,Paris Basin
+Williston Basin (Northern Great Plains),57,0.22807017543859648,-0.02218266666666667,matched,True,clear_gain,1,Northern Great Plains
+Wisconsin Precambrian Aquifer,32,0.03125,-0.034705636363636355,matched,True,clear_gain,1,Wisconsin Precambrian Aquifer
+Alabama Coastal Lowlands (Gulf Coast Regional Aquifer System),1,0.0,-0.016764,policy,False,clear_gain,1,Gulf Coast Regional Aquifer System
+Alsatian Aquifer and Upper Rhine Valley,136,0.11764705882352941,-0.018958333333333376,policy,True,clear_gain,1,Alsatian Aquifer and Upper Rhine Valley
+Antlers Aquifer,2,1.0,0.07221782142857146,policy,False,clear_loss,-1,Antlers Aquifer
+Black Hills Uplift,14,0.0,-0.42075083333333335,policy,True,clear_gain,1,Black Hills Uplift
+Black Warrior River Aquifer System (Eutaw and McShan Formations and Tuscaloosa Group),2,0.5,-0.03729989999999997,policy,False,uncertain,0,Eutaw and McShan Formations and Tuscaloosa Group
+Bluffton Till Plain (Central Lowland Till Plain),7,0.7142857142857143,0.014477999999999991,policy,False,clear_loss,-1,Central Lowland Till Plain
+Catahoula Area (Gulf Coast Regional Aquifer System),1,0.0,-0.046482000000000134,policy,False,clear_gain,1,Gulf Coast Regional Aquifer System
+Central Allegheny Plateau (Appalachian Plateaus),11,0.2727272727272727,-0.0161925,policy,True,clear_gain,1,Appalachian Plateaus
+Central Carrizo-Wilcox (Carrizo-Wilcox),91,0.9340659340659341,0.1985012499999998,policy,True,clear_loss,-1,Carrizo-Wilcox
+Central Cumberland Plateau and Sequatchie Valley (Appalachian Plateaus),2,1.0,0.059033833333333285,policy,False,clear_loss,-1,Appalachian Plateaus
+Central High Plains (High Plains),639,0.9436619718309859,0.4443046153846152,policy,True,clear_loss,-1,High Plains
+Central Minnesota Surficial and Buried Sand and Gravel Aquifers,152,0.7960526315789473,0.005418666666666686,policy,True,clear_loss,-1,Central Minnesota Surficial and Buried Sand and Gravel Aquifers
+Central Mississippi Embayment (Mississippi Embayment),945,0.7619047619047619,0.07874000000000003,policy,True,clear_loss,-1,Mississippi Embayment
+Central Paris Basin (Paris Basin),94,0.35106382978723405,-0.029545454545454417,policy,True,uncertain,0,Paris Basin
+Central Piedmont Upland (Piedmont Plateau),8,0.875,0.06610894285714283,policy,False,clear_loss,-1,Piedmont Plateau
+Central Wabash and Bloomington Ridged Plain (Central Lowland Till Plain),25,0.84,0.03718599999999981,policy,True,clear_loss,-1,Central Lowland Till Plain
+Dakota Aquifer System,45,0.35555555555555557,-0.01884680000000001,policy,True,uncertain,0,Dakota Aquifer System
+Delmarva Peninsula (North Atlantic Coastal Plain),188,0.5957446808510638,0.009252857142857118,policy,True,uncertain,0,North Atlantic Coastal Plain
+Denver Basin,85,0.6,0.02285999999999966,policy,True,uncertain,0,Denver Basin
+Dougherty Plain and Marianna Lowlands (Floridan Aquifer System),84,0.7380952380952381,0.0892951325757573,policy,True,clear_loss,-1,Floridan Aquifer System
+Eastern Armorican Massif (Armorican Massif),39,0.20512820512820512,-0.029999999999999954,policy,True,clear_gain,1,Armorican Massif
+Eastern Cambrian-Ordovician Aquifers (Northern Midwest Aquifer System),33,0.21212121212121213,-0.03570514285714278,policy,True,clear_gain,1,Northern Midwest Aquifer System
+Eastern Carrizo-Wilcox (Carrizo-Wilcox),187,0.6684491978609626,0.041887424242424295,policy,True,clear_loss,-1,Carrizo-Wilcox
+Eastern Dakota Aquifer,1,0.0,-0.029633333333333352,policy,False,clear_gain,1,Eastern Dakota Aquifer
+Eastern Flatwoods Southshores (Floridan Aquifer System),70,0.3142857142857143,-0.005406571428571425,policy,True,clear_gain,1,Floridan Aquifer System
+Eastern Mississippi Embayment (Mississippi Embayment),62,0.3387096774193548,-0.023505630341880367,policy,True,uncertain,0,Mississippi Embayment
+Eastern Paris Basin (Paris Basin),85,0.16470588235294117,-0.05666666666666684,policy,True,clear_gain,1,Paris Basin
+Eastern Pennyroyal Plateau (Interior Low Plateaus),19,0.0,-0.05315000000000006,policy,True,clear_gain,1,Interior Low Plateaus
+Eastern Silurian-Devonian Aquifers (Northern Midwest Aquifer System),103,0.18446601941747573,-0.02285999999999999,policy,True,clear_gain,1,Northern Midwest Aquifer System
+Edwards Plateau (Edwards-Trinity Aquifer System),151,0.8543046357615894,0.07750628571428567,policy,True,clear_loss,-1,Edwards-Trinity Aquifer System
+Flint Hills Upland (Osage Cuestas Aquifer System),6,0.3333333333333333,-0.013076766666666635,policy,False,clear_gain,1,Osage Cuestas Aquifer System
+Great Bend Prairie (High Plains),322,0.7267080745341615,0.03483390476190464,policy,True,clear_loss,-1,High Plains
+Great Plains Dakota Aquifer,29,0.7586206896551724,0.03185160000000001,policy,True,clear_loss,-1,Great Plains Dakota Aquifer
+Gypsum Hills,2,1.0,0.3072133333333332,policy,False,clear_loss,-1,Gypsum Hills
+Hatfield Valley,4,0.0,-0.04810312499999999,policy,False,clear_gain,1,Hatfield Valley
+Hill Country (Edwards-Trinity Aquifer System),193,0.8652849740932642,0.3103418181818185,policy,True,clear_loss,-1,Edwards-Trinity Aquifer System
+Houston-Galveston Area (Gulf Coast Regional Aquifer System),532,0.45864661654135336,-0.04952962499999993,policy,True,uncertain,0,Gulf Coast Regional Aquifer System
+Intermediate Aquifer (Floridan Aquifer System),42,0.35714285714285715,-0.013171714285714283,policy,True,uncertain,0,Floridan Aquifer System
+Lafayette Area (Gulf Coast Regional Aquifer System),150,0.6333333333333333,0.021097875000000134,policy,True,uncertain,0,Gulf Coast Regional Aquifer System
+Landes Plain (Aquitaine Basin),278,0.4028776978417266,-0.013484848484848426,policy,True,uncertain,0,Aquitaine Basin
+Lannemezan Plateau (Aquitaine Basin),85,0.4235294117647059,-0.004999999999999982,policy,True,uncertain,0,Aquitaine Basin
+Lower Athabasca (Lower Athabasca Basin),9,0.6666666666666666,0.03191394444444443,policy,False,clear_loss,-1,Lower Athabasca Basin
+Lower Coastal Plain (Floridan Aquifer System),23,0.391304347826087,-0.0034289999999999043,policy,True,uncertain,0,Floridan Aquifer System
+Michigan Basin,23,0.391304347826087,-0.014732000000000004,policy,True,uncertain,0,Michigan Basin
+Milk River,9,0.3333333333333333,-0.014000000000002899,policy,False,clear_gain,1,Milk River
+Mississippi Delta (Gulf Coast Regional Aquifer System),3,0.3333333333333333,-0.03505969696969699,policy,False,clear_gain,1,Gulf Coast Regional Aquifer System
+Mississippian-Silurian-Devonian Carbonates (Northern Midwest Aquifer System),3,0.0,-0.04457699999999987,policy,False,clear_gain,1,Northern Midwest Aquifer System
+Mount Vernon Hill County (Central Lowland Till Plain),6,0.3333333333333333,-0.0016255999999999677,policy,False,clear_gain,1,Central Lowland Till Plain
+New Jersey Coastal Plain (North Atlantic Coastal Plain),142,0.44366197183098594,-0.006466214285714221,policy,True,uncertain,0,North Atlantic Coastal Plain
+Newcastle Till Plain (Central Lowland Till Plain),76,0.7631578947368421,0.013281071428571347,policy,True,clear_loss,-1,Central Lowland Till Plain
+North Carolina and Virginia Coastal Plain (North Atlantic Coastal Plain),232,0.5172413793103449,0.004572000000000009,policy,True,uncertain,0,North Atlantic Coastal Plain
+North-central High Plains (High Plains),186,0.8924731182795699,0.1666868749999997,policy,True,clear_loss,-1,High Plains
+Northcentral Piedmont Upland (Piedmont Plateau),51,0.7254901960784313,0.011811000000000016,policy,True,clear_loss,-1,Piedmont Plateau
+Northcentral Valley and Ridge (Valley and Ridge Aquifer System),27,0.37037037037037035,-0.010498888888888934,policy,True,uncertain,0,Valley and Ridge Aquifer System
+Northeast Missouri Carbonates (Northern Midwest Aquifer System),7,0.42857142857142855,-0.012276666666666615,policy,False,uncertain,0,Northern Midwest Aquifer System
+Northeastern Judith River (Bearpaw-Judith River Aquifer System),6,0.0,-0.10180859090909095,policy,False,clear_gain,1,Bearpaw-Judith River Aquifer System
+Northern Allegheny Plateau (Appalachian Plateaus),34,0.5294117647058824,0.0019376571428572614,policy,True,uncertain,0,Appalachian Plateaus
+Northern Aquitaine Basin (Aquitaine Basin),158,0.5316455696202531,0.005363247863247874,policy,True,uncertain,0,Aquitaine Basin
+Northern Cambrian-Ordovician Aquifers (Northern Midwest Aquifer System),39,0.10256410256410256,-0.02826272727272716,policy,True,clear_gain,1,Northern Midwest Aquifer System
+Northern Columbia River Basin (Columbia Plateau Regional Aquifer System),8,0.75,0.08088599999999997,policy,False,clear_loss,-1,Columbia Plateau Regional Aquifer System
+Northern High Plains (High Plains),4506,0.5051043053706169,0.0007618333333333875,policy,True,uncertain,0,High Plains
+Northern Paris Basin (Paris Basin),96,0.13541666666666666,-0.10250000000000004,policy,True,clear_gain,1,Paris Basin
+Northern Piedmont Upland (Piedmont Plateau),89,0.6404494382022472,0.012445999999999994,policy,True,uncertain,0,Piedmont Plateau
+Northern San Juan Basin,2,1.0,2.066908750000001,policy,False,clear_loss,-1,Northern San Juan Basin
+Northern Valley and Ridge (Valley and Ridge Aquifer System),36,0.7777777777777778,0.025874133333333344,policy,True,clear_loss,-1,Valley and Ridge Aquifer System
+Ocala Uplift (Floridan Aquifer System),10,0.5,0.0020745555555555695,policy,True,uncertain,0,Floridan Aquifer System
+Ozark Plateaus Aquifer System,131,0.19083969465648856,-0.1517468571428571,policy,True,clear_gain,1,Ozark Plateaus Aquifer System
+Palouse Slope (Columbia Plateau Regional Aquifer System),1,0.0,-0.009334999999999871,policy,False,clear_gain,1,Columbia Plateau Regional Aquifer System
+Paskapoo-Scollard,15,0.13333333333333333,-0.017854222222222216,policy,True,clear_gain,1,Paskapoo-Scollard
+Pearl and Chattahoochee Aquifer System,18,0.9444444444444444,0.09736583333333332,policy,True,clear_loss,-1,Pearl and Chattahoochee Aquifer System
+Pecos Valley,43,0.813953488372093,0.0598175000000003,policy,True,clear_loss,-1,Pecos Valley
+Peedee and Black Creek and Cape Fear Aquifers,22,0.5454545454545454,0.010117666666666624,policy,True,uncertain,0,Peedee and Black Creek and Cape Fear Aquifers
+Powder River Basin (Northern Great Plains),7,0.2857142857142857,-0.017780416666666334,policy,False,clear_gain,1,Northern Great Plains
+Ribstone Creek and Northern Judith River Aquifer (Bearpaw-Judith River Aquifer System),17,0.17647058823529413,-0.05043040000000012,policy,True,clear_gain,1,Bearpaw-Judith River Aquifer System
+Rio Grande Delta (Gulf Coast Regional Aquifer System),68,0.7794117647058824,0.08343899999999996,policy,True,clear_loss,-1,Gulf Coast Regional Aquifer System
+Rush Springs Aquifer,1,1.0,0.4373900000000006,policy,False,clear_loss,-1,Rush Springs Aquifer
+San Luis Valley (Middle Rio Grande),223,0.8295964125560538,0.03831771428571429,policy,True,clear_loss,-1,Middle Rio Grande
+Sea Island (Floridan Aquifer System),104,0.2980769230769231,-0.030035500000000017,policy,True,clear_gain,1,Floridan Aquifer System
+Seymour-Blaine Aquifer System,152,0.8552631578947368,0.18262599999999996,policy,True,clear_loss,-1,Seymour-Blaine Aquifer System
+South Platte Basin,11,0.18181818181818182,-0.020319999999999894,policy,True,clear_gain,1,South Platte Basin
+South-central High Plains (High Plains),433,0.8545034642032333,0.12192000000000007,policy,True,clear_loss,-1,High Plains
+Southcentral Piedmont Upland (Piedmont Plateau),12,0.9166666666666666,0.038195250000000014,policy,True,clear_loss,-1,Piedmont Plateau
+Southeastern Allegheny Plateau (Appalachian Plateaus),2,0.5,-0.022568064935065055,policy,False,uncertain,0,Appalachian Plateaus
+Southern Cumberland Plateau - Pottsville Aquifer (Appalachian Plateaus),1,0.0,-0.0005712500000001342,policy,False,clear_gain,1,Appalachian Plateaus
+Southern High Plains (High Plains),1846,0.8282773564463706,0.1524000000000001,policy,True,clear_loss,-1,High Plains
+Southern Hills (Gulf Coast Regional Aquifer System),110,0.5181818181818182,0.002670999999998591,policy,True,uncertain,0,Gulf Coast Regional Aquifer System
+Southern Paris Basin (Paris Basin),97,0.17525773195876287,-0.03833333333333341,policy,True,clear_gain,1,Paris Basin
+Southern Piedmont Upland (Piedmont Plateau),35,0.6,0.014042571428571413,policy,True,uncertain,0,Piedmont Plateau
+Southern St. Lawrence Lowlands (St. Lawrence Lowlands),5,0.8,0.02144683636363636,policy,False,clear_loss,-1,St. Lawrence Lowlands
+Southern Valley and Ridge (Valley and Ridge Aquifer System),6,0.16666666666666666,-0.031242819696969668,policy,False,clear_gain,1,Valley and Ridge Aquifer System
+Southwestern Allegheny Plateau (Appalachian Plateaus),3,0.6666666666666666,0.011345555555555522,policy,False,clear_loss,-1,Appalachian Plateaus
+Southwestern Flatwoods (Floridan Aquifer System),114,0.49122807017543857,-0.0008889999999999811,policy,True,uncertain,0,Floridan Aquifer System
+Springfield Plain (Central Lowland Till Plain),15,0.4666666666666667,-0.024214666666666593,policy,True,uncertain,0,Central Lowland Till Plain
+Stockton Plateau (Edwards-Trinity Aquifer System),42,0.5476190476190477,0.03970024999999988,policy,True,uncertain,0,Edwards-Trinity Aquifer System
+Tifton Upland (Floridan Aquifer System),8,0.75,0.023494999999999874,policy,False,clear_loss,-1,Floridan Aquifer System
+Tipton Till Plain (Central Lowland Till Plain),3,0.6666666666666666,0.017220999999999976,policy,False,clear_loss,-1,Central Lowland Till Plain
+Transboundary Odanah Shale,7,0.14285714285714285,-0.009270833333333192,policy,False,clear_gain,1,Transboundary Odanah Shale
+Trinity Aquifer System (Edwards-Trinity Aquifer System),217,0.7557603686635944,0.09982200000000008,policy,True,clear_loss,-1,Edwards-Trinity Aquifer System
+Upper Deschutes Basin,2,0.0,-0.12967579999999987,policy,False,clear_gain,1,Upper Deschutes Basin
+Upper Peninsula Jacobsville Sandstone and Cambrian-Ordovician and Silurian-Devonian Aquifers (Northern Midwest Aquifer System),2,1.0,0.025327428571428598,policy,False,clear_loss,-1,Northern Midwest Aquifer System
+Victoria Area (Gulf Coast Regional Aquifer System),182,0.8351648351648352,0.11334722222222235,policy,True,clear_loss,-1,Gulf Coast Regional Aquifer System
+Vidalia Upland (Floridan Aquifer System),11,1.0,0.2014445454545456,policy,True,clear_loss,-1,Floridan Aquifer System
+Western Allegheny Plateau (Appalachian Plateaus),3,0.3333333333333333,-0.0010885714285714307,policy,False,clear_gain,1,Appalachian Plateaus
+Western Armorican Massif (Armorican Massif),40,0.6,0.017002164502164498,policy,True,uncertain,0,Armorican Massif
+Western C Aquifer (The C Aquifer),16,1.0,0.0342824999999987,policy,True,clear_loss,-1,The C Aquifer
+Western Cambrian-Ordovician Aquifers (Northern Midwest Aquifer System),10,0.3,-0.012573000000000056,policy,True,clear_gain,1,Northern Midwest Aquifer System
+Western Carrizo-Wilcox (Carrizo-Wilcox),114,0.8947368421052632,0.37010937500000013,policy,True,clear_loss,-1,Carrizo-Wilcox
+Western Mississippi Embayment (Mississippi Embayment),123,0.21138211382113822,-0.11277600000000003,policy,True,clear_gain,1,Mississippi Embayment
+Western Paris Basin (Paris Basin),121,0.38016528925619836,-0.017142857142857158,policy,True,uncertain,0,Paris Basin
+Williston Basin (Northern Great Plains),57,0.21052631578947367,-0.04571999999999998,policy,True,clear_gain,1,Northern Great Plains
+Wisconsin Precambrian Aquifer,30,0.16666666666666666,-0.020574500000000117,policy,True,clear_gain,1,Wisconsin Precambrian Aquifer

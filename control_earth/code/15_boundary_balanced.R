@@ -48,7 +48,7 @@ res <- rbindlist(lapply(c("graded_floor_v3", "graded_balanced_v1"),
 stopifnot(abs(res[planet == "graded_floor_v3", est] - 0.299) < 0.005)
 
 cat("=== Data-space boundary (R = 1), unchanged empirical protocol ===\n")
-cat("real Earth: 0.347 [0.286, 0.423] (MS16, fixed reference)\n")
+cat("real Earth: 0.347 [0.286, 0.423] (fixed reference)\n")
 for (i in seq_len(nrow(res))) {
   cat(sprintf("%-20s %.3f [%.3f, %.3f] cm/yr\n",
               res$planet[i], res$est[i], res$lo[i], res$hi[i]))

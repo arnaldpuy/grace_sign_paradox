@@ -1,0 +1,7 @@
+Study_area,window,representation,n_eligible,median_trend,frac_pos,consensus,system
+Indo-Gangetic Plain union (3 units),matched,TWS,1920.0,-1.7447197077483425,0.0,1.0,Indo-Gangetic Plain
+Indo-Gangetic Plain union (3 units),matched,GWS_GLDAS,1920.0,-1.7741253303135303,0.0,1.0,Indo-Gangetic Plain
+Indo-Gangetic Plain union (3 units),matched,GWS_ERA5,1920.0,-1.8877409478594804,0.0,1.0,Indo-Gangetic Plain
+Indo-Gangetic Plain union (3 units),policy,TWS,1920.0,-1.664673482205313,0.0,1.0,Indo-Gangetic Plain
+Indo-Gangetic Plain union (3 units),policy,GWS_GLDAS,1920.0,-1.5924541282045026,0.0,1.0,Indo-Gangetic Plain
+Indo-Gangetic Plain union (3 units),policy,GWS_ERA5,1920.0,-1.9013088736288635,0.0,1.0,Indo-Gangetic Plain

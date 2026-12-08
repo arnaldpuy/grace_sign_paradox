@@ -1,0 +1,37 @@
+group,rule,stratum,n_wells,n_cells,eligible,share_cell,share_well,median_La,verdict,verdict_wellweighted
+Central Alluvial-Laucustrine Plain (North China Plain),primary,all,270,26,True,0.8711483400963039,0.8851851851851852,0.74,consistent_yes,consistent_yes
+Central Alluvial-Laucustrine Plain (North China Plain),primary,unconfined,136,25,True,0.8640793650793651,0.875,0.35749999999999993,consistent_yes,consistent_yes
+Central Alluvial-Laucustrine Plain (North China Plain),primary,confined,134,25,True,0.8717142857142858,0.8955223880597015,1.2808333333333337,consistent_yes,consistent_yes
+Central Alluvial-Laucustrine Plain (North China Plain),strict,all,247,26,True,0.8649919446823764,0.8825910931174089,0.7037500000000001,consistent_yes,consistent_yes
+Central Alluvial-Laucustrine Plain (North China Plain),strict,unconfined,127,25,True,0.8530793650793652,0.8661417322834646,0.3549999999999999,consistent_yes,consistent_yes
+Central Alluvial-Laucustrine Plain (North China Plain),strict,confined,120,25,True,0.8704265010351966,0.9,1.274583333333334,consistent_yes,consistent_yes
+Central Littoral Plain (North China Plain),primary,all,164,10,True,0.8569871293580971,0.7987804878048781,0.22312500000000007,consistent_yes,consistent_yes
+Central Littoral Plain (North China Plain),primary,unconfined,89,10,True,0.7364468864468864,0.651685393258427,0.04833333333333327,consistent_yes,mixed
+Central Littoral Plain (North China Plain),primary,confined,75,8,True,0.9636363636363636,0.9733333333333334,1.3800000000000001,consistent_yes,consistent_yes
+Central Littoral Plain (North China Plain),strict,all,140,10,True,0.8352861952861954,0.7785714285714286,0.17500000000000004,consistent_yes,consistent_yes
+Central Littoral Plain (North China Plain),strict,unconfined,74,10,True,0.7082251082251082,0.6081081081081081,0.03916666666666671,consistent_yes,mixed
+Central Littoral Plain (North China Plain),strict,confined,66,8,True,0.9636363636363636,0.9696969696969697,1.340833333333334,consistent_yes,consistent_yes
+Northcentral Piedmont Plain (North China Plain),primary,all,109,16,True,0.9111607142857143,0.963302752293578,1.762500000000001,consistent_yes,consistent_yes
+Northcentral Piedmont Plain (North China Plain),primary,unconfined,80,13,True,0.8974358974358974,0.975,1.7733333333333325,consistent_yes,consistent_yes
+Northcentral Piedmont Plain (North China Plain),primary,confined,29,12,True,0.9305555555555555,0.9310344827586207,1.762500000000001,consistent_yes,consistent_yes
+Northcentral Piedmont Plain (North China Plain),strict,all,100,16,True,0.9104166666666667,0.97,1.8431250000000001,consistent_yes,consistent_yes
+Northcentral Piedmont Plain (North China Plain),strict,unconfined,73,13,True,0.8846153846153846,0.9726027397260274,1.82875,consistent_yes,consistent_yes
+Northcentral Piedmont Plain (North China Plain),strict,confined,27,12,True,0.9722222222222222,0.9629629629629629,1.9049999999999994,consistent_yes,consistent_yes
+Yellow River Alluvial Plain (North China Plain),primary,all,150,18,True,0.7659221497456792,0.8066666666666666,0.22624999999999992,consistent_yes,consistent_yes
+Yellow River Alluvial Plain (North China Plain),primary,unconfined,106,17,True,0.8014005602240896,0.8113207547169812,0.1870833333333333,consistent_yes,consistent_yes
+Yellow River Alluvial Plain (North China Plain),primary,confined,44,17,True,0.723529411764706,0.7954545454545454,0.29750000000000004,consistent_yes,consistent_yes
+Yellow River Alluvial Plain (North China Plain),strict,all,149,18,True,0.7659221497456792,0.8053691275167785,0.2249999999999998,consistent_yes,consistent_yes
+Yellow River Alluvial Plain (North China Plain),strict,unconfined,105,17,True,0.8014005602240896,0.8095238095238095,0.1866666666666666,consistent_yes,consistent_yes
+Yellow River Alluvial Plain (North China Plain),strict,confined,44,17,True,0.723529411764706,0.7954545454545454,0.29750000000000004,consistent_yes,consistent_yes
+North China Plain union (4 units),primary,all,693,54,True,0.8485941419662167,0.86002886002886,0.55625,consistent_yes,consistent_yes
+North China Plain union (4 units),primary,unconfined,411,51,True,0.8283019812431577,0.829683698296837,0.2683333333333334,consistent_yes,consistent_yes
+North China Plain union (4 units),primary,confined,282,48,True,0.8681547619047619,0.9042553191489362,1.2250000000000003,consistent_yes,consistent_yes
+North China Plain union (4 units),strict,all,636,54,True,0.8432028948014788,0.8553459119496856,0.5479166666666668,consistent_yes,consistent_yes
+North China Plain union (4 units),strict,unconfined,379,51,True,0.816199180363267,0.820580474934037,0.2787500000000005,consistent_yes,consistent_yes
+North China Plain union (4 units),strict,confined,257,48,True,0.8743292788129745,0.9066147859922179,1.2174999999999994,consistent_yes,consistent_yes
+Study domain (Long et al. 2025),primary,all,1149,71,True,0.8345493793190096,0.8685813751087903,0.7249999999999996,consistent_yes,consistent_yes
+Study domain (Long et al. 2025),primary,unconfined,656,69,True,0.8342941788721839,0.8414634146341463,0.3839583333333333,consistent_yes,consistent_yes
+Study domain (Long et al. 2025),primary,confined,493,64,True,0.8341906791125541,0.9046653144016227,1.3533333333333322,consistent_yes,consistent_yes
+Study domain (Long et al. 2025),strict,all,1063,71,True,0.8318608574077466,0.8682972718720602,0.73,consistent_yes,consistent_yes
+Study domain (Long et al. 2025),strict,unconfined,609,69,True,0.8270432968602305,0.8407224958949097,0.39999999999999913,consistent_yes,consistent_yes
+Study domain (Long et al. 2025),strict,confined,454,64,True,0.8390997391421984,0.9052863436123348,1.3312500000000005,consistent_yes,consistent_yes

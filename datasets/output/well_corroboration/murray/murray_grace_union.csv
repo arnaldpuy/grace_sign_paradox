@@ -1,0 +1,7 @@
+Study_area,window,representation,n_eligible,median_trend,frac_pos,consensus,system
+Riverine Plains union (3 units),matched,TWS,1920.0,0.15835393258541358,0.80625,0.80625,Murray Basin
+Riverine Plains union (3 units),matched,GWS_GLDAS,1920.0,-0.07845231175716809,0.29791666666666666,0.7020833333333333,Murray Basin
+Riverine Plains union (3 units),matched,GWS_ERA5,1920.0,-0.018531144371044223,0.48020833333333335,0.5197916666666667,Murray Basin
+Riverine Plains union (3 units),policy,TWS,1920.0,0.264473215901704,0.9072916666666667,0.9072916666666667,Murray Basin
+Riverine Plains union (3 units),policy,GWS_GLDAS,1920.0,-0.26580717236232065,0.06458333333333334,0.9354166666666667,Murray Basin
+Riverine Plains union (3 units),policy,GWS_ERA5,1920.0,0.10425470675010295,0.653125,0.653125,Murray Basin

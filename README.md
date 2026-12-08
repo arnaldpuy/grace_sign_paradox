@@ -1,15 +1,15 @@
 <!-- [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXXX) — minted at release -->
 
-# One satellite record yields opposite groundwater trends
+# One satellite record yields opposite groundwater trends in most of the world's largest aquifers
 
-[Arnald Puy](https://www.arnaldpuy.com), Samuel Flinders, Seth N. Linga, Carmen Aguiló-Rivera, Ana-Maria Crețu
+[Arnald Puy](https://www.arnaldpuy.com), Seth N. Linga, Carmen Aguiló-Rivera, Ana-Maria Crețu
 
 R and Python code accompanying the paper *One satellite record yields opposite
-groundwater trends*, whose abstract is the following:
+groundwater trends in most of the world's largest aquifers*, whose abstract is the following:
 
 ## Abstract
 
-*The sign of satellite-gravity groundwater trends (depletion or recovery) anchors global water security. Whether this sign is set by the aquifers or by the processing that produces it remains unknown. Here we evaluate 1,920 pre-processing recipes across the full GRACE record (2002–2025) for 73 of the world's largest aquifer systems and show that these choices can change whether three in four aquifers are reported as gaining or losing water. A detectability boundary near 0.35 cm yr⁻¹ equivalent water height marks the regime where the sign of a GRACE trend is defined by pre-processing choices rather than by the aquifer. Eight control Earths with known trends reproduce this boundary wherever it can be estimated and show that there is no universal threshold guaranteeing correct recovery of the storage trend. Such underdetermination matters for policy: although most published estimates are consistent with the trend of the admissible recipe ensemble, one third of aquifers lack GRACE studies and admit both depletion and recovery narratives under admissible processing choices. Our results distinguish robust trends from those conditioned by pre-processing choices and provide a framework for carrying this uncertainty into groundwater assessments and policy making.*
+*The sign of satellite-gravity groundwater trends (depletion or recovery) anchors global water security. Whether this sign is set by the aquifers or by the processing that produces it remains unknown. Here we evaluate 1,920 pre-processing recipes across the full GRACE record (2002–2025) for the world's largest aquifer systems and show that these choices can change whether three in four aquifers are reported as gaining or losing water. A detectability boundary near 0.35 cm yr⁻¹ equivalent water height marks the regime where the sign of a GRACE trend is defined by pre-processing choices rather than by the aquifer. Eight control Earths with known trends reproduce this boundary wherever it can be estimated and show that there is no universal threshold guaranteeing correct recovery of the storage trend. Although the sign of most published aquifer trends is robust against pre-processing choices, policy inferences often are not and may conflict with well observations. Our results distinguish robust trends from those conditioned by analytical decisions and provide a framework for carrying this uncertainty into groundwater assessments and policy making.*
 
 ## Contents
 
@@ -27,7 +27,7 @@ pipeline that built the underlying 1,920-recipe trend ensembles.
 - [Provenance](#provenance)
 - [Not distributed](#not-distributed)
 - [Citation](#citation)
-- [License](#license)
+- [Licenses and acknowledgements](#licenses-and-acknowledgements)
 
 ## Background
 
@@ -53,13 +53,13 @@ grace_sign_paradox/
 ├── code/
 │   ├── code_main_analysis.Rmd       # THE notebook: every figure, table and number
 │   ├── code_main_analysis.pdf       # its knitted certificate (assertions passed)
-│   ├── grace_pipeline/              # Python: Level-2 archives -> 1,920-recipe cubes -> tables
+│   ├── grace_pipeline/              # Python: Level-2 archives -> 1,920-recipe cubes -> tables; well comparisons
 │   ├── estimator_global.py, surface_water_exposure.R, make_provenance.py, check_imports.py
 ├── functions/                       # 14 R helpers sourced by the notebook
 ├── datasets/
 │   ├── jasechko_2024/               # aquifer cohorts, climate zones, cell masks
 │   ├── bibliometric/                # curated literature/policy corpus tables
-│   └── output/                      # the pre-reduced analysis tables the notebook reads
+│   └── output/                      # the pre-reduced analysis tables the notebook reads (wells: aggregates by aquifer only)
 ├── control_earth/                   # the synthetic-truth experiment (see control_earth/README.md)
 │   ├── code/forward/                # truth builder, forward model, recovery driver, planet specs, launch scripts
 │   ├── code/                        # calibration gate, scoring and every analysis behind the summary tables
@@ -101,6 +101,7 @@ Minimum R version: 4.5. The notebook installs `sensobol` if absent and loads
 the rest through `sensobol::load_packages()`. The Python pipeline (tracks 2–3
 below) needs Python ≥ 3.12 and the packages pinned in `requirements.txt`
 (`pip install -r requirements.txt`), plus a free NASA Earthdata account.
+The well comparisons (track 5) add `openpyxl`, to read one workbook.
 `python code/check_imports.py` verifies the installation.
 
 ### Versions used for the published results
@@ -146,7 +147,7 @@ pre-registration, so a planet can be rebuilt from its specification alone.
 
 ## How to run
 
-Four tracks, by increasing depth:
+Five tracks:
 
 1. **Fast (under an hour).** Set the working directory to the repository root
    and knit the notebook:
@@ -201,6 +202,29 @@ Four tracks, by increasing depth:
    regenerates the summary tables. Synthetic Level-2 files and cubes go to
    `GRACE_CE_CUBE_DIR` (default `control_earth/datasets/synthetic_l2/`).
    Details in `control_earth/README.md`.
+
+5. **Well comparisons (minutes, after track 2).** The tables under
+   `datasets/output/well_corroboration/` and `datasets/output/cases/` are
+   built from the per-aquifer monthly series of track 2 and from third-party
+   well records, which are not distributed here (sources and licences under
+   [Licenses and acknowledgements](#licenses-and-acknowledgements)). Each
+   script names in its header the files it expects, under
+   `datasets/jasechko_2024/` for the wells of Jasechko et al. (2024) and under
+   `$GRACE_DATA_ROOT/raw/wells/` for the others. From `code/`:
+
+   ```bash
+   python -m grace_pipeline.tier_a_well_corroboration --step wells --out_dir ../datasets/output/well_corroboration
+   ```
+
+   and likewise `--step grace` and `--step truth` (the last needs the
+   per-recipe tables of the control Earths, track 4);
+   `grace_pipeline.tier_a_case_assessments` (the management cases);
+   `grace_pipeline.tier_a_well_india`, `tier_a_well_india_bgs`,
+   `tier_a_well_murray` and `tier_a_well_ncp` (one output subfolder each).
+   The scripts also write per-well tables and, for the North China Plain,
+   per-cell tables. These are not distributed and `.gitignore` keeps them out
+   of the repository. The 2018–2024 well records of the North China Plain are
+   not public, so `tier_a_well_ncp` cannot be rerun without them.
 
 The pipeline reads and writes a GRACE data tree (`raw/`, `processed/`)
 located by the environment variable `GRACE_DATA_ROOT`; it defaults to `data/`
@@ -301,6 +325,23 @@ trends[, .(spans_zero = min(trend_cm_yr) < 0 & max(trend_cm_yr) > 0),
        by = Study_area][spans_zero == TRUE]
 ```
 
+### Well comparisons and management cases
+
+Every table is aggregated by aquifer unit. No record of an individual well is
+distributed.
+
+| Table | Contents |
+|---|---|
+| `datasets/output/well_corroboration/well_evidence.csv` | per aquifer and window: wells that meet the rule, share with falling levels and evidence class (wells of Jasechko et al. 2024) |
+| `datasets/output/well_corroboration/grace_assessments.csv` | per aquifer, window and quantity (total storage, groundwater with GLDAS-Noah subtracted, groundwater with ERA5-Land subtracted): eligible recipes, median trend, share of positive trends |
+| `datasets/output/well_corroboration/truth_assessments.csv` | the same assessments on the balanced control Earths, with the planted sign |
+| `datasets/output/well_corroboration/india/` | Indian national network (Kuruva et al. 2025): coverage, well evidence under the primary rule and its sensitivities, and the GRACE assessment of the union of the three Indo-Gangetic units |
+| `datasets/output/well_corroboration/india_bgs/` | second source for the Trans Gangetic Plain (MacAllister et al. 2021): coverage, well evidence and comparison with GRACE |
+| `datasets/output/well_corroboration/murray/` | Riverine Plains of the Murray Basin (Fu 2024): coverage, well evidence, GRACE assessment of the union and comparison |
+| `datasets/output/well_corroboration/ncp/` | North China Plain (Xu, Long and Cui; Long et al. 2025): coverage and share of wells with rising levels by aquifer unit, and the GRACE verdicts on the same windows |
+| `datasets/output/cases/case_assessments.csv` | per management case, period and quantity: share of the 1,920 recipes that return a loss or a gain |
+| `datasets/output/robustness/published_findings_audit.csv` | each published claim of depletion or recovery with a cohort footprint: share of recipes that return the claimed sign under each check |
+
 ### Control-Earth specifications and answer keys
 
 | File | Contents |
@@ -352,6 +393,10 @@ chunk and script behind each supplementary item.
 | Synthetic Level-2 records, recovered cubes, truth fields and per-recipe tables of the control Earths | about 113 GB per centre and planet | track 4 (about 14.5 h per planet) |
 | Raw GRACE/GRACE-FO Level-2 archives, mascon products, GLDAS, ERA5-Land, SLR and GIA series | tens of GB | the `download_*.py` scripts and the sources named in `config.py` and `io_aux.py` |
 | Well records of Jasechko et al. (2024) beyond the shipped cohort join | | their deposit (doi:10.5281/zenodo.10003697) |
+| Well records of the Indian national network (Kuruva et al. 2025), of MacAllister et al. (2021) and of Fu (2024) | | their deposits (DOIs under [Licenses and acknowledgements](#licenses-and-acknowledgements)) |
+| Well records of the North China Plain, 2005–2017 (Xu, Long and Cui) | | doi:10.5281/zenodo.17799537 |
+| Well records of the North China Plain, 2018–2024 (Long et al. 2025) | | not public; provided by D. Long for this study. Only results aggregated by aquifer unit are distributed here |
+| Per-well trend tables of all well sources and per-cell tables of the North China Plain | | written by the well scripts of track 5 |
 | Policy-document PDFs and the bibliometric retrieval and extraction scripts | | publisher copyright; `policy_context_retrieval.csv` carries every source URL, the extraction procedure is declared in the Supplementary Materials |
 
 ## Citation
@@ -378,6 +423,32 @@ This project is released under the **MIT License** (see `LICENSE`).
   groundwater decline and some cases of recovery in aquifers globally*
   (data: CC BY 4.0, https://doi.org/10.5281/zenodo.10003697). Their public
   deposit covers the ~59% of well records they had permission to repost.
+- The tables under `datasets/output/well_corroboration/` are our own
+  aggregates, by aquifer unit, of third-party well records (share of wells
+  with falling or rising levels, counts of wells and cells). The records
+  themselves are not redistributed. Sources:
+  - Jasechko et al. (2024), as above (CC BY 4.0).
+  - Kuruva et al. (2025), *Scientific Data* 12, 1609,
+    https://doi.org/10.1038/s41597-025-05899-5; data:
+    https://doi.org/10.6084/m9.figshare.29293877.v3 (CC BY 4.0).
+  - MacAllister, D.J., Krishan, G., Basharat, M., MacDonald, A.M. (2021), *A
+    century of groundwater accumulation in Pakistan and northwest India -
+    dataset*, NERC EDS National Geoscience Data Centre,
+    https://doi.org/10.5285/150c95f7-18bf-4f66-880b-8364b7257b26 (Open
+    Government Licence). Contains data supplied by permission of the Natural
+    Environment Research Council 2021.
+  - Fu, G., Gonzalez, D., Clark, S., Rojas, R., Janardhanan, S. (2024),
+    *Groundwater level and its trend/cluster analysis results in the
+    Murray-Darling Basin*, CSIRO Data Collection,
+    https://doi.org/10.25919/6fkm-9a54 (CC BY 4.0; © CSIRO 2024).
+  - Xu, Y., Long, D. and Cui, Y., North China Plain wells of 2005–2017,
+    https://doi.org/10.5281/zenodo.17799537 (CC BY 4.0).
+  - North China Plain wells of 2018–2024: Long et al. (2025), *Nature
+    Communications* 16, 7296, and Xu et al. (2026), *Water Resources
+    Research* 62, e2025WR043052. These records are not public. They were
+    provided by D. Long, who permitted the publication of results aggregated
+    by grid cell or aquifer; the repository carries aggregates by aquifer
+    unit only.
 - The policy-document corpus was discovered through Altmetric
   (https://www.altmetric.com); the shipped tables keep only factual, curated
   fields. Policy PDFs are not redistributed (publisher copyright);
