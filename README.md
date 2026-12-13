@@ -1,4 +1,4 @@
-<!-- [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXXX) — minted at release -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22825300.svg)](https://doi.org/10.5281/zenodo.22825300)
 
 # One satellite record yields opposite groundwater trends in most of the world's largest aquifers
 
@@ -401,8 +401,14 @@ chunk and script behind each supplementary item.
 
 ## Citation
 
-If you use this material, please cite the paper and, for the control-Earth
-design record:
+If you use this material, please cite the paper and this repository:
+
+> Puy, A., Linga, S. N., Aguiló-Rivera, C. and Crețu, A.-M. (2026). *Code and
+> datasets of One satellite record yields opposite groundwater trends in most of
+> the world's largest aquifers*. Zenodo. doi:
+> [10.5281/zenodo.22825300](https://doi.org/10.5281/zenodo.22825300).
+
+For the control-Earth design record:
 
 > Puy, A. (2026). *Control Earth: frozen design, pre-registration and decision
 > register of a synthetic-truth test of the GRACE groundwater processing
@@ -412,8 +418,6 @@ and, for the amendment that specifies the sign-balanced planets:
 
 > Puy, A. (2026). *Control Earth: analysis amendment 01, sign-balanced planets*.
 > Zenodo. doi: [10.5281/zenodo.21819495](https://doi.org/10.5281/zenodo.21819495).
-
-<!-- Repo citation: add the Zenodo release DOI when minted. -->
 
 ## Licenses and acknowledgements
 

@@ -8,8 +8,8 @@ Files:
 
 - `per_recipe_skill_graded_floor_v3.csv` — one row per recipe (1,920):
   sign-accuracy below and above 0.75 cm/yr in the planted trend (the weak
-  stratum holds 49 of the 73 aquifers), per-recipe logistic s90 (unstable, do
-  not headline), axis metadata, fully-corrected flag.
+  stratum holds 49 of the 73 aquifers), per-recipe logistic s90 (unstable; not
+  reported in the paper), axis metadata, fully-corrected flag.
 - `split_half_replication.csv` — per-recipe weak-stratum accuracy on the
   selection half vs the held-out half (seed 71).
 - `per_recipe_logistic_coefs.csv`, `median_estimator_coefs.csv` — logistic
